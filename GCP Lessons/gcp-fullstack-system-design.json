@@ -1,0 +1,1247 @@
+{
+    "schema_version": 2,
+    "title": "GCP Full-Stack System Design: Architect, Scale & Operate",
+    "description": "A hands-on system design module for mid-level engineers covering edge routing, Cloud Run auto-scaling, Cloud SQL, Memorystore for Valkey, and Cloud Pub/Sub using the OrderFlow e-commerce architecture.",
+    "difficulty": "intermediate",
+    "icon_emoji": "☁️",
+    "accent_color": "#1A73E8",
+    "biome": "alpine",
+    "learning_goal": "Design, provision, scale, and troubleshoot a production full-stack application on Google Cloud Platform with proper VPC boundaries, load balancing, caching, and async messaging.",
+    "activity_mode": "auto",
+    "tags": [
+        "gcp",
+        "system-design",
+        "cloud-run",
+        "cloud-sql",
+        "pub-sub",
+        "valkey",
+        "load-balancing"
+    ],
+    "units": [
+        {
+            "order_index": 1,
+            "title": "Unit 1: Architecture & Edge Routing",
+            "description": "Separate static delivery, edge security, auto-scaling compute, persistence, caching, and async messaging using GCP services.",
+            "color_theme": "blue",
+            "building_type": "lighthouse",
+            "learning_objectives": [
+                "Map each tier of a modern full-stack application to its purpose-built GCP service.",
+                "Explain how Global External Application Load Balancer routes traffic via URL maps and Serverless NEGs.",
+                "Decide when Firebase Hosting or Cloud Run built-in ingress is sufficient versus adding a dedicated Cloud Load Balancer with Cloud Armor."
+            ],
+            "levels": [
+                {
+                    "order_index": 1,
+                    "title": "Mental Model & OrderFlow Architecture",
+                    "subtitle": "Six-layer cloud-native separation of concerns",
+                    "level_type": "lesson",
+                    "difficulty": "easy",
+                    "xp_reward": 20,
+                    "content_json": {
+                        "concept_cards": [
+                            {
+                                "id": "c1",
+                                "title": "The Core System Design Problem",
+                                "body": "Throughout this module we build OrderFlow, an e-commerce order and inventory platform. A resilient full-stack architecture separates six concerns: static asset delivery, edge load balancing and WAF security, stateless auto-scaling compute, relational ACID persistence, low-latency in-memory caching, and asynchronous event decoupling. Coupling these into a single VM creates a scaling bottleneck and a single point of failure.",
+                                "key_takeaway": "Separating static delivery, edge routing, stateless compute, stateful databases, caching, and async messaging lets each tier scale and fail independently.",
+                                "mnemonic": "Edge -> Compute -> Cache/DB -> Queue: keep the hot path stateless and push slow work off the request thread."
+                            },
+                            {
+                                "id": "c2",
+                                "title": "Mapping OrderFlow to GCP Services",
+                                "body": "In OrderFlow, static React assets live in Cloud Storage behind Cloud CDN (or Firebase Hosting for simpler SPA setups). A Global External Application Load Balancer terminates TLS and enforces Cloud Armor WAF rules. Containerized API and worker services run on Cloud Run from Artifact Registry images, reading from Memorystore for Valkey and Cloud SQL for PostgreSQL over a private VPC, while emitting order events to Cloud Pub/Sub.",
+                                "key_takeaway": "Each GCP managed service owns one architectural responsibility without requiring you to patch OS kernels or manage Kubernetes control planes.",
+                                "example": "Client -> GLB + Cloud Armor -> /* (Cloud Storage + CDN) | /api/* (Cloud Run API) -> Valkey / Cloud SQL / Pub/Sub -> Cloud Run Worker"
+                            },
+                            {
+                                "id": "c3",
+                                "title": "End-to-End Architecture Diagram",
+                                "blocks": [
+                                    {
+                                        "id": "b1",
+                                        "type": "heading",
+                                        "text": "OrderFlow Reference Topology",
+                                        "level": 2
+                                    },
+                                    {
+                                        "id": "b2",
+                                        "type": "code",
+                                        "language": "mermaid",
+                                        "caption": "Public ingress via GLB/CDN, private VPC access to Cloud SQL & Valkey, and async Pub/Sub worker flow.",
+                                        "code": "flowchart LR\n  User[Browser / Mobile] -->|HTTPS| GLB[Global External ALB + Cloud Armor]\n  GLB -->|/| CDN[Cloud CDN + GCS Bucket / Firebase Hosting]\n  GLB -->|/api/ Serverless NEG| API[Cloud Run: orderflow-api]\n  subgraph VPC [Custom VPC + Direct VPC Egress]\n    API -->|Cache-Aside| Valkey[(Memorystore for Valkey)]\n    API -->|Private IP| SQL[(Cloud SQL PostgreSQL)]\n  end\n  API -->|Publish order.created| PubSub[Cloud Pub/Sub Topic]\n  PubSub -->|Push/Pull + Flow Control| Worker[Cloud Run: orderflow-worker]\n  Worker -->|Update Fulfillment| SQL\n  PubSub -.->|Max Attempts Exceeded| DLQ[Dead-Letter Topic]"
+                                    },
+                                    {
+                                        "id": "b3",
+                                        "type": "callout",
+                                        "variant": "takeaway",
+                                        "title": "Security Boundary",
+                                        "content": "Only the Global External Application Load Balancer sits on the public internet. Cloud SQL and Memorystore for Valkey have no public IPs and are reachable only inside the VPC via Direct VPC Egress and Private Services Access."
+                                    }
+                                ]
+                            }
+                        ],
+                        "exercises": [
+                            {
+                                "id": "ex1",
+                                "type": "match_pairs",
+                                "prompt": "Match each OrderFlow architectural layer to the primary GCP service.",
+                                "pairs": [
+                                    {
+                                        "left": "Containerized REST API & Workers",
+                                        "right": "Cloud Run + Artifact Registry"
+                                    },
+                                    {
+                                        "left": "ACID Order & Inventory Ledger",
+                                        "right": "Cloud SQL for PostgreSQL"
+                                    },
+                                    {
+                                        "left": "Sub-millisecond Product & Session Cache",
+                                        "right": "Memorystore for Valkey"
+                                    },
+                                    {
+                                        "left": "Async Order Fulfillment Decoupling",
+                                        "right": "Cloud Pub/Sub"
+                                    },
+                                    {
+                                        "left": "Global Anycast Ingress & WAF",
+                                        "right": "Global External ALB + Cloud Armor"
+                                    }
+                                ],
+                                "explanation": "Each GCP service maps cleanly to one layer: Cloud Run handles stateless compute, Cloud SQL handles relational ACID state, Valkey handles low-latency caching, Pub/Sub decouples async events, and the Global External ALB + Cloud Armor handles global edge ingress and security."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "multiple_choice",
+                                "prompt": "Why does OrderFlow place Cloud SQL and Memorystore for Valkey inside a private VPC without public IP addresses?",
+                                "options": [
+                                    "Cloud Run cannot connect to services that have public IP addresses.",
+                                    "It shrinks the attack surface by preventing direct internet exposure while keeping traffic on Google's private backbone.",
+                                    "Private IPs automatically double PostgreSQL query throughput.",
+                                    "Cloud Armor only protects databases that have public IPs."
+                                ],
+                                "correct_index": 1,
+                                "explanation": "Keeping stateful stores on Private IP inside the VPC eliminates internet exposure, avoids public egress/ingress hops, and pairs with Direct VPC Egress from Cloud Run.",
+                                "misconception_note": "Private IP is a network isolation and latency boundary, not a compute performance multiplier."
+                            },
+                            {
+                                "id": "ex3",
+                                "type": "order_sequence",
+                                "prompt": "Order the path of a POST /api/orders request in OrderFlow from client to async fulfillment.",
+                                "items": [
+                                    "Client sends HTTPS request to Global External Application Load Balancer",
+                                    "Cloud Armor evaluates WAF and rate-limiting rules at the edge",
+                                    "URL map routes /api/* via Serverless NEG to Cloud Run orderflow-api",
+                                    "orderflow-api writes the order to Cloud SQL and invalidates/updates Valkey",
+                                    "orderflow-api publishes an order.created event to Cloud Pub/Sub",
+                                    "Cloud Run orderflow-worker processes the Pub/Sub message asynchronously"
+                                ],
+                                "explanation": "Edge security runs before traffic reaches Cloud Run. The API handles synchronous transactional state in Cloud SQL and returns quickly after publishing to Pub/Sub, leaving slow downstream work to the worker."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "order_index": 2,
+                    "title": "Global Load Balancing, CDN & Cloud Armor",
+                    "subtitle": "URL maps, Serverless NEGs, and Firebase Hosting trade-offs",
+                    "level_type": "lesson",
+                    "difficulty": "medium",
+                    "xp_reward": 25,
+                    "content_json": {
+                        "concept_cards": [
+                            {
+                                "id": "c1",
+                                "title": "How GCP Global External Application Load Balancer Works",
+                                "body": "GCP's Global External Application Load Balancer (GLB) exposes a single Anycast IPv4/IPv6 address worldwide. It terminates TLS at Google's edge using Google-managed SSL certificates, inspects HTTP(S) headers and paths via a URL map, and routes requests to backend services. For static files, /* routes to a Cloud Storage backend bucket with Cloud CDN enabled; for dynamic APIs, /api/* routes to Serverless Network Endpoint Groups (NEGs) backed by Cloud Run.",
+                                "key_takeaway": "A single Anycast GLB gives you global TLS termination, path-based routing, Cloud CDN caching, and multi-region Serverless NEG failover under one IP.",
+                                "example": "URL Map: /* -> backend-bucket (GCS + Cloud CDN) | /api/* -> backend-service (Serverless NEG -> Cloud Run)"
+                            },
+                            {
+                                "id": "c2",
+                                "title": "Serverless NEGs & Cloud Armor WAF",
+                                "body": "A Serverless Network Endpoint Group (NEG) bridges the GLB to serverless backends like Cloud Run without managing VM instance groups. You can attach multiple regional Serverless NEGs (e.g., us-central1 and europe-west1) to one backend service for automatic proximity routing and regional failover. Attaching a Cloud Armor security policy to that backend service adds OWASP Top 10 WAF rules, geo-blocking, and per-IP rate limiting at the edge before requests ever spin up a Cloud Run container.",
+                                "key_takeaway": "Blocking abusive traffic in Cloud Armor saves Cloud Run compute and protects downstream Cloud SQL connections from DDoS or scraping bursts."
+                            },
+                            {
+                                "id": "c3",
+                                "title": "Firebase Hosting vs. Cloud Storage + GLB",
+                                "body": "Firebase Hosting provides zero-config global CDN, free managed SSL, atomic rollbacks, preview channels, and simple JSON rewrites to Cloud Run. Cloud Run also includes a built-in .run.app HTTPS endpoint with automatic load balancing. Choose Firebase Hosting + Cloud Run ingress for fast MVPs, single-team SPAs, and low ops overhead. Upgrade to Cloud Storage + GLB when you need Cloud Armor WAF/rate limiting, custom Anycast IP/multi-region NEG failover, shared VPC/IAP integration, or strict enterprise compliance.",
+                                "key_takeaway": "Start with Firebase Hosting when speed and simplicity matter; choose GLB + Cloud CDN + Cloud Armor when you need WAF, rate limiting, or multi-region NEG control."
+                            }
+                        ],
+                        "exercises": [
+                            {
+                                "id": "ex1",
+                                "type": "categorize",
+                                "prompt": "Categorize each requirement by whether Firebase Hosting + built-in Cloud Run ingress is sufficient or whether you need a dedicated Global External ALB.",
+                                "categories": [
+                                    "Firebase Hosting + Cloud Run Ingress",
+                                    "Dedicated Global External ALB"
+                                ],
+                                "items": [
+                                    {
+                                        "text": "Enforce Cloud Armor WAF rules and per-IP rate limiting at the edge",
+                                        "category_index": 1
+                                    },
+                                    {
+                                        "text": "Deploy an SPA quickly with preview channels and simple /api/* rewrites",
+                                        "category_index": 0
+                                    },
+                                    {
+                                        "text": "Route /api/* to multi-region Cloud Run Serverless NEGs with automatic failover",
+                                        "category_index": 1
+                                    },
+                                    {
+                                        "text": "Serve a static React bundle with zero load balancer configuration",
+                                        "category_index": 0
+                                    }
+                                ],
+                                "explanation": "Firebase Hosting excels at zero-config static hosting and basic Cloud Run rewrites, whereas Cloud Armor WAF, custom rate limiting, and multi-region Serverless NEG failover require the Global External Application Load Balancer."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "fill_blank",
+                                "prompt": "Complete how the GLB connects to Cloud Run.",
+                                "sentence_parts": [
+                                    "The Global External ALB uses a ",
+                                    " to route /api/* traffic to a ",
+                                    " backed by Cloud Run, while ",
+                                    " blocks abusive IPs at the edge."
+                                ],
+                                "correct_answers": [
+                                    "URL map",
+                                    "Serverless NEG",
+                                    "Cloud Armor"
+                                ],
+                                "word_bank": [
+                                    "URL map",
+                                    "Serverless NEG",
+                                    "Cloud Armor",
+                                    "VPC Peering",
+                                    "Cloud NAT"
+                                ],
+                                "explanation": "URL maps evaluate host/path rules, Serverless NEGs point backend services to Cloud Run, and Cloud Armor enforces WAF and rate-limiting policies at the edge."
+                            },
+                            {
+                                "id": "ex3",
+                                "type": "true_false_spot",
+                                "prompt": "Evaluate this statement about Cloud Armor and Cloud Run.",
+                                "statement": "Cloud Armor evaluates rate-limiting rules inside the Cloud Run container after the request finishes.",
+                                "is_true": false,
+                                "flawed_segment": "inside the Cloud Run container after the request finishes",
+                                "correction": "at Google's network edge before traffic reaches Cloud Run",
+                                "explanation": "Cloud Armor runs at Google's global edge on the Load Balancer backend service, dropping malicious or rate-limited requests before they trigger Cloud Run scaling or billing."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "order_index": 3,
+                    "title": "Edge Routing & Service Mapping Drill",
+                    "subtitle": "Reinforce ingress, caching, and failure boundaries",
+                    "level_type": "practice",
+                    "difficulty": "medium",
+                    "xp_reward": 25,
+                    "content_json": {
+                        "concept_cards": [
+                            {
+                                "id": "c1",
+                                "title": "Edge Failure Modes to Watch",
+                                "body": "Two common edge failures occur in production: (1) Missing or misconfigured URL map path matchers, causing /api/* requests to hit the static bucket and return 404 HTML; and (2) Caching API responses or index.html aggressively in Cloud CDN, serving stale deployments or leaking user-specific responses.",
+                                "key_takeaway": "Keep Cloud CDN enabled on static asset buckets, disable or scope caching on /api/, and verify URL map path precedence."
+                            }
+                        ],
+                        "exercises": [
+                            {
+                                "id": "ex1",
+                                "type": "multiple_choice",
+                                "prompt": "Your OrderFlow frontend loads, but every call to /api/orders returns a 404 XML NoSuchKey error from Cloud Storage. What is the most likely cause?",
+                                "options": [
+                                    "Cloud SQL is out of connections.",
+                                    "The GLB URL map is missing or misordering the /api/ path rule, so requests fall through to the default static GCS backend bucket.",
+                                    "Memorystore for Valkey evicted the route table.",
+                                    "Artifact Registry deleted the Cloud Run image."
+                                ],
+                                "correct_index": 1,
+                                "explanation": "A GCS NoSuchKey XML error means the request reached the Cloud Storage backend bucket instead of the Cloud Run Serverless NEG, which happens when the URL map lacks or misconfigures /api/."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "multi_select",
+                                "prompt": "Which capabilities are provided directly by attaching a Global External Application Load Balancer in front of Cloud Run?",
+                                "options": [
+                                    "Global Anycast IP with Google-managed SSL termination",
+                                    "Cloud Armor WAF and per-IP rate limiting",
+                                    "Automatic PostgreSQL schema migrations",
+                                    "Path-based routing between GCS static assets and Cloud Run APIs"
+                                ],
+                                "correct_indices": [
+                                    0,
+                                    1,
+                                    3
+                                ],
+                                "explanation": "The Global External ALB handles Anycast TLS termination, Cloud Armor security policies, and URL-map path routing. Schema migrations belong in your CI/CD pipeline or a Cloud Run Job."
+                            },
+                            {
+                                "id": "ex3",
+                                "type": "short_answer",
+                                "prompt": "What GCP resource type connects a Global External Application Load Balancer backend service to a Cloud Run service?",
+                                "accepted_answers": [
+                                    "Serverless NEG",
+                                    "Serverless Network Endpoint Group",
+                                    "serverless neg"
+                                ],
+                                "case_sensitive": false,
+                                "normalize_whitespace": true,
+                                "explanation": "A Serverless Network Endpoint Group (Serverless NEG) is the bridge resource that lets a Cloud Load Balancer target Cloud Run, App Engine, or Cloud Functions."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "order_index": 4,
+                    "title": "Unit 1 Boss Review: Edge & Ingress Design",
+                    "subtitle": "Diagnose routing and ingress architecture scenarios",
+                    "level_type": "boss_review",
+                    "difficulty": "hard",
+                    "xp_reward": 40,
+                    "content_json": {
+                        "concept_cards": [
+                            {
+                                "id": "c1",
+                                "title": "Boss Briefing: Edge Architecture Decisions",
+                                "body": "Before advancing to compute and data scaling, make sure you can diagnose URL map errors, choose between Firebase Hosting and GLB, and explain how edge rate limiting protects downstream services.",
+                                "key_takeaway": "Edge architecture is your first line of defense for latency, cost control, and DDoS resilience."
+                            }
+                        ],
+                        "exercises": [
+                            {
+                                "id": "ex1",
+                                "type": "spot_error",
+                                "prompt": "Identify the misconfiguration in this conceptual GLB URL map setup for OrderFlow.",
+                                "segments": [
+                                    "defaultService: projects/orderflow/global/backendBuckets/static-site",
+                                    "pathMatcher: api-matcher",
+                                    "pathRule: paths: ['/static/'] -> backendService: cloud-run-api-neg",
+                                    "sslCertificate: orderflow-managed-cert"
+                                ],
+                                "error_index": 2,
+                                "fix_options": [
+                                    "pathRule: paths: ['/api/'] -> backendService: cloud-run-api-neg",
+                                    "pathRule: paths: ['/'] -> backendService: cloud-run-api-neg"
+                                ],
+                                "correct_fix_index": 0,
+                                "explanation": "Routing /static/* to Cloud Run sends static asset requests to your API container while /api/* falls through to the GCS static bucket. /api/* should route to the Cloud Run Serverless NEG."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "multiple_choice",
+                                "prompt": "A startup launches OrderFlow on Firebase Hosting with a rewrite to Cloud Run. Six months later, a botnet floods /api/checkout with 50,000 req/s, spiking Cloud Run bills and exhausting DB connections. What is the cleanest architectural upgrade?",
+                                "options": [
+                                    "Move the React app to Cloud SQL.",
+                                    "Place a Global External ALB with Cloud Armor rate-limiting and WAF policies in front of a Cloud Run Serverless NEG (and set Cloud Run ingress to internal-and-cloud-load-balancing).",
+                                    "Increase Cloud Run max-instances to 1,000 so it absorbs the botnet.",
+                                    "Disable HTTPS so TLS handshakes are faster."
+                                ],
+                                "correct_index": 1,
+                                "explanation": "Migrating ingress to GLB + Cloud Armor lets you drop botnet traffic at the edge with rate limiting, and restricting Cloud Run ingress to internal-and-cloud-load-balancing prevents attackers from bypassing the GLB via the raw .run.app URL."
+                            },
+                            {
+                                "id": "ex3",
+                                "type": "feynman_explain",
+                                "prompt": "Explain why restricting Cloud Run ingress to 'internal-and-cloud-load-balancing' is essential when using Cloud Armor on a Global External ALB.",
+                                "rubric_points": [
+                                    "Cloud Run generates a public .run.app URL by default",
+                                    "Attackers could hit .run.app directly and bypass Cloud Armor WAF/rate limits",
+                                    "Setting ingress to internal-and-cloud-load-balancing forces external traffic through the GLB"
+                                ],
+                                "sample_answer": "By default, Cloud Run exposes a public .run.app endpoint. If you leave ingress open to all traffic, attackers can bypass your Global External ALB and Cloud Armor rules by calling the .run.app URL directly. Restricting ingress to internal-and-cloud-load-balancing ensures all external requests must pass through the load balancer and Cloud Armor first.",
+                                "explanation": "Always pair Cloud Armor on a GLB with restricted Cloud Run ingress so the edge security layer cannot be bypassed."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "order_index": 2,
+            "title": "Unit 2: Compute, Data & Auto-Scaling Deep Dive",
+            "description": "Master service trade-offs, failure modes, and auto-scaling behavior across Cloud Run, Cloud SQL, Memorystore for Valkey, and Cloud Pub/Sub.",
+            "color_theme": "green",
+            "building_type": "forge",
+            "learning_objectives": [
+                "Compare Cloud Run vs. GKE, Cloud SQL vs. AlloyDB, Pub/Sub vs. Managed Kafka, and Memorystore for Valkey vs. Redis.",
+                "Tune Cloud Run concurrency, min-instances, and max-instances to balance cold starts, cost, and database protection.",
+                "Explain how scaling behaves at the database, cache, and messaging tiers."
+            ],
+            "levels": [
+                {
+                    "order_index": 1,
+                    "title": "Cloud Run & Auto-Scaling Mechanics",
+                    "subtitle": "Concurrency, cold starts, and protecting downstream databases",
+                    "level_type": "lesson",
+                    "difficulty": "medium",
+                    "xp_reward": 25,
+                    "content_json": {
+                        "concept_cards": [
+                            {
+                                "id": "c1",
+                                "title": "Why Cloud Run (and Cloud Run vs. GKE)",
+                                "body": "Cloud Run runs stateless containers packaged in Artifact Registry with zero cluster management and per-100ms billing. Compared to GKE (Google Kubernetes Engine), Cloud Run eliminates node upgrades, control-plane overhead, and pod bin-packing complexity. Choose GKE only when you need custom Kubernetes operators, stateful DaemonSets, multi-cloud portability, or specialized GPU/kernel tuning.",
+                                "key_takeaway": "Use Cloud Run for HTTP APIs and event-driven workers; reserve GKE for workloads that truly need Kubernetes primitives."
+                            },
+                            {
+                                "id": "c2",
+                                "title": "Request-Driven vs. CPU-Driven Scaling & Concurrency",
+                                "body": "In Cloud Run's default request-based billing mode, containers receive CPU only while processing requests and scale based on concurrent requests per instance (--concurrency, default 80). Raising concurrency lets one instance handle many I/O-bound requests (like waiting on Cloud SQL or Valkey) concurrently, reducing instance count. In instance-based billing (always-allocated CPU), Cloud Run can also scale on CPU utilization for background loops or worker threads.",
+                                "key_takeaway": "For I/O-bound APIs, higher --concurrency packs more requests per container; for CPU-heavy tasks, lower concurrency prevents CPU starvation."
+                            },
+                            {
+                                "id": "c3",
+                                "title": "min-instances vs. max-instances",
+                                "body": "Setting --min-instances=0 saves money at idle but causes cold starts (container startup + runtime init + DB pool warmup) on the first request. Setting --min-instances=1 or 2 keeps warm containers ready for latency-sensitive endpoints. Equally critical is --max-instances: capping max-instances puts a ceiling on both sudden cloud spend and the maximum number of concurrent database connections your API can open against Cloud SQL.",
+                                "key_takeaway": "min-instances fights cold starts; max-instances caps cost and protects Cloud SQL from connection exhaustion.",
+                                "example": "Math check: 50 max-instances x 10 DB pool connections per instance = 500 max connections needed on Cloud SQL."
+                            }
+                        ],
+                        "exercises": [
+                            {
+                                "id": "ex1",
+                                "type": "multiple_choice",
+                                "prompt": "Your Node.js OrderFlow API spends 90% of each request waiting on Cloud SQL and Valkey I/O. Setting --concurrency=1 instead of --concurrency=80 will most likely:",
+                                "options": [
+                                    "Eliminate all cold starts automatically.",
+                                    "Force Cloud Run to spin up up to 80x more instances for the same traffic, increasing cold starts, cost, and DB connections.",
+                                    "Make PostgreSQL queries execute 80x faster.",
+                                    "Disable Artifact Registry image caching."
+                                ],
+                                "correct_index": 1,
+                                "explanation": "Because the API is I/O-bound, one instance can easily multiplex 40–80 concurrent requests. Setting concurrency=1 wastes memory/CPU and multiplies instance count and DB connection pools.",
+                                "misconception_note": "Low concurrency is for CPU-bound or single-threaded blocking workloads, not async I/O APIs."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "fill_blank",
+                                "prompt": "Fill in the Cloud Run scaling flags.",
+                                "sentence_parts": [
+                                    "Use ",
+                                    " to keep warm containers ready and avoid cold starts, and use ",
+                                    " to cap spend and protect downstream databases."
+                                ],
+                                "correct_answers": [
+                                    "--min-instances",
+                                    "--max-instances"
+                                ],
+                                "word_bank": [
+                                    "--min-instances",
+                                    "--max-instances",
+                                    "--concurrency",
+                                    "--cpu-throttling"
+                                ],
+                                "explanation": "--min-instances keeps idle warm instances alive to eliminate cold starts, while --max-instances caps horizontal scale-out."
+                            },
+                            {
+                                "id": "ex3",
+                                "type": "range_estimate",
+                                "prompt": "If Cloud Run is capped at --max-instances=20 and each container opens a PostgreSQL connection pool of size 5, what is the maximum total DB connections the API can open?",
+                                "min": 0,
+                                "max": 300,
+                                "step": 10,
+                                "unit": "connections",
+                                "correct_value": 100,
+                                "tolerance": 0,
+                                "explanation": "20 instances x 5 connections per instance = 100 connections. Always size Cloud SQL max_connections above (max-instances x pool_size) + worker/admin overhead."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "order_index": 2,
+                    "title": "Cloud SQL, Memorystore for Valkey & Pub/Sub",
+                    "subtitle": "Persistence, caching, messaging trade-offs, and scaling",
+                    "level_type": "lesson",
+                    "difficulty": "medium",
+                    "xp_reward": 30,
+                    "content_json": {
+                        "concept_cards": [
+                            {
+                                "id": "c1",
+                                "title": "Cloud SQL for PostgreSQL vs. AlloyDB",
+                                "body": "Cloud SQL for PostgreSQL is a managed relational database with automated backups, regional high availability (HA), and storage auto-increase. Note that storage scales automatically, whereas compute (vCPU/RAM) requires a vertical machine-type resize (with a brief failover/restart). For read-heavy workloads, add Read Replicas. Choose AlloyDB over Cloud SQL only when you need extreme PostgreSQL throughput, sub-second read-replica lag at petabyte scale, or built-in columnar analytical acceleration.",
+                                "key_takeaway": "Cloud SQL scales storage automatically, scales reads via Read Replicas, and scales writes vertically; upgrade to AlloyDB only for extreme OLTP/HTAP scale."
+                            },
+                            {
+                                "id": "c2",
+                                "title": "Memorystore for Valkey vs. Redis",
+                                "body": "Memorystore for Valkey is GCP's fully managed, Redis-compatible open-source in-memory store (Linux Foundation backed). It delivers sub-millisecond reads for product catalogs, rate-limit counters, and session state. With Memorystore for Valkey Cluster, you can scale shards and replicas online with zero downtime—unlike standalone single-node caches that drop connections or require manual resharding during vertical upgrades.",
+                                "key_takeaway": "Memorystore for Valkey gives you drop-in Redis protocol compatibility with open-source licensing and zero-downtime cluster shard scaling."
+                            },
+                            {
+                                "id": "c3",
+                                "title": "Cloud Pub/Sub vs. Managed Service for Apache Kafka",
+                                "body": "Cloud Pub/Sub is a serverless, globally available event bus that scales automatically to millions of messages per second with zero broker management. Pair Pub/Sub subscriptions with flow control (max outstanding messages/bytes) so a sudden burst doesn't overwhelm Cloud Run workers. Upgrade to Managed Service for Apache Kafka when you strictly require strict per-partition ordering at massive scale, long-term log compaction, or Kafka Streams/Connect ecosystem compatibility.",
+                                "key_takeaway": "Default to Cloud Pub/Sub for serverless event decoupling and automatic scaling; choose Managed Kafka for Kafka-native log compaction and partition semantics."
+                            }
+                        ],
+                        "exercises": [
+                            {
+                                "id": "ex1",
+                                "type": "match_pairs",
+                                "prompt": "Match each GCP service to its primary scaling mechanism.",
+                                "pairs": [
+                                    {
+                                        "left": "Cloud Run",
+                                        "right": "Horizontal container scaling via concurrency or CPU"
+                                    },
+                                    {
+                                        "left": "Cloud SQL for PostgreSQL",
+                                        "right": "Auto-increasing storage, vertical compute resize, and Read Replicas"
+                                    },
+                                    {
+                                        "left": "Memorystore for Valkey Cluster",
+                                        "right": "Zero-downtime online shard and replica scaling"
+                                    },
+                                    {
+                                        "left": "Cloud Pub/Sub",
+                                        "right": "Automatic serverless throughput scaling with subscriber flow control"
+                                    }
+                                ],
+                                "explanation": "Understanding how each tier scales prevents bottlenecks: compute and messaging scale horizontally and serverlessly, Valkey Cluster scales shards online, and Cloud SQL relies on vertical compute sizing plus read replicas."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "multiple_choice",
+                                "prompt": "Why should you configure subscriber flow control on a Cloud Pub/Sub subscription feeding a Cloud Run worker?",
+                                "options": [
+                                    "To permanently delete messages after 10 seconds.",
+                                    "To limit how many unacknowledged messages are pushed or pulled concurrently, preventing burst traffic from exhausting worker memory or DB connections.",
+                                    "To convert Pub/Sub into a relational database.",
+                                    "To disable Dead-Letter Topics."
+                                ],
+                                "correct_index": 1,
+                                "explanation": "Pub/Sub scales ingestion automatically, so a 100k-message burst can flood subscribers. Flow control caps in-flight messages per subscriber so workers stay within memory and DB limits."
+                            },
+                            {
+                                "id": "ex3",
+                                "type": "true_false_spot",
+                                "prompt": "Check this statement about Cloud SQL scaling.",
+                                "statement": "Cloud SQL for PostgreSQL automatically scales vCPU and RAM up and down per request just like Cloud Run.",
+                                "is_true": false,
+                                "flawed_segment": "automatically scales vCPU and RAM up and down per request just like Cloud Run",
+                                "correction": "auto-increases disk storage, while vCPU/RAM require manual vertical resizing or Read Replicas for read scaling",
+                                "explanation": "Cloud SQL storage auto-increases, but compute (vCPU/RAM) does not autoscale per request. You resize the machine tier manually (or via automation) and add Read Replicas for read throughput."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "order_index": 3,
+                    "title": "Scaling & Trade-Offs Practice",
+                    "subtitle": "Evaluate architectural choices and failure modes",
+                    "level_type": "practice",
+                    "difficulty": "medium",
+                    "xp_reward": 25,
+                    "content_json": {
+                        "concept_cards": [
+                            {
+                                "id": "c1",
+                                "title": "Common Failure Modes Across Tiers",
+                                "body": "Every managed service has a predictable failure mode when misconfigured: Cloud Run fails via cold-start spikes or unthrottled scale-out; Cloud SQL fails via connection exhaustion or unindexed table locks; Valkey fails via cache stampedes or OOM eviction of critical keys; Pub/Sub fails via poison-pill messages looping infinitely without a Dead-Letter Topic.",
+                                "key_takeaway": "Design for each tier's failure mode upfront: cap max-instances, pool DB connections, set TTL jitter, and attach a DLQ."
+                            }
+                        ],
+                        "exercises": [
+                            {
+                                "id": "ex1",
+                                "type": "multi_select",
+                                "prompt": "Which scenarios justify choosing Managed Service for Apache Kafka over Cloud Pub/Sub?",
+                                "options": [
+                                    "You need Kafka Streams or existing Kafka Connect connectors without rewriting consumers",
+                                    "You want zero-ops serverless event delivery to Cloud Run with pay-per-use pricing",
+                                    "You rely on compacted topics as a long-term key-value changelog",
+                                    "You need strict ordering across millions of events partitioned by customer_id"
+                                ],
+                                "correct_indices": [
+                                    0,
+                                    2,
+                                    3
+                                ],
+                                "explanation": "Kafka shines for compacted logs, Kafka Streams/Connect compatibility, and high-throughput partitioned ordering. For standard serverless event delivery to Cloud Run, Pub/Sub is simpler and cheaper."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "multiple_choice",
+                                "prompt": "A malformed order event repeatedly crashes your orderflow-worker on Cloud Run, causing Pub/Sub to redeliver it endlessly and block other work. What prevents this poison-pill loop?",
+                                "options": [
+                                    "Increase Cloud Run --min-instances to 10.",
+                                    "Attach a Dead-Letter Topic (DLQ) with max-delivery-attempts (e.g., 5) to the Pub/Sub subscription.",
+                                    "Switch from Memorystore for Valkey to Cloud Storage.",
+                                    "Remove the URL map on the load balancer."
+                                ],
+                                "correct_index": 1,
+                                "explanation": "A Dead-Letter Topic forwards messages that fail after N delivery attempts to a separate topic for inspection, preventing poison-pill messages from stalling healthy processing."
+                            },
+                            {
+                                "id": "ex3",
+                                "type": "categorize",
+                                "prompt": "Sort each workload into the best-fit GCP data or compute service.",
+                                "categories": [
+                                    "Cloud SQL (PostgreSQL)",
+                                    "Memorystore for Valkey",
+                                    "Cloud Run"
+                                ],
+                                "items": [
+                                    {
+                                        "text": "Transactional order creation with foreign-key inventory checks",
+                                        "category_index": 0
+                                    },
+                                    {
+                                        "text": "Stateless HTTP REST API packaged as a Docker container",
+                                        "category_index": 2
+                                    },
+                                    {
+                                        "text": "Hot product catalog JSON cached with a 5-minute TTL",
+                                        "category_index": 1
+                                    },
+                                    {
+                                        "text": "Sliding-window API rate-limit counters",
+                                        "category_index": 1
+                                    }
+                                ],
+                                "explanation": "Cloud SQL owns ACID relational transactions, Valkey owns ephemeral sub-millisecond caches and counters, and Cloud Run owns stateless containerized APIs."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "order_index": 4,
+                    "title": "Unit 2 Boss Review: Bottlenecks & Failure Modes",
+                    "subtitle": "Synthesize multi-tier scaling interactions",
+                    "level_type": "boss_review",
+                    "difficulty": "hard",
+                    "xp_reward": 40,
+                    "content_json": {
+                        "concept_cards": [
+                            {
+                                "id": "c1",
+                                "title": "Boss Briefing: Systems Thinking",
+                                "body": "In distributed systems, scaling one tier often breaks the tier behind it. When Cloud Run scales rapidly, it multiplies network sockets, DB connections, and cache reads simultaneously.",
+                                "key_takeaway": "Always trace how an upstream scale-out event impacts downstream stateful bottlenecks."
+                            }
+                        ],
+                        "exercises": [
+                            {
+                                "id": "ex1",
+                                "type": "multiple_choice",
+                                "prompt": "OrderFlow's product catalog queries are overwhelming Cloud SQL primary CPU at 95%, while writes (new orders) are only 5% of traffic. Which combination solves this cleanly without rewriting the app to NoSQL?",
+                                "options": [
+                                    "Cache hot catalog reads in Memorystore for Valkey (cache-aside) and route heavy analytical/reporting reads to a Cloud SQL Read Replica.",
+                                    "Increase Cloud Run --concurrency to 1,000.",
+                                    "Disable Cloud SQL automated backups.",
+                                    "Replace Cloud Pub/Sub with Firebase Hosting."
+                                ],
+                                "correct_index": 0,
+                                "explanation": "A cache-aside layer in Valkey absorbs repetitive hot catalog reads at sub-millisecond latency, and a Cloud SQL Read Replica offloads remaining read queries from the primary."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "recall_flip",
+                                "prompt": "Recall the three main reasons to cap Cloud Run --max-instances in production.",
+                                "front": "Why cap Cloud Run --max-instances?",
+                                "back": "1) Protect Cloud SQL from connection exhaustion (max-instances x pool size). 2) Cap unexpected billing from traffic spikes or DDoS. 3) Prevent downstream third-party API rate-limit bans.",
+                                "explanation": "Uncapped serverless scale-out can DDoS your own database or run up runaway bills during an attack."
+                            },
+                            {
+                                "id": "ex3",
+                                "type": "true_false_spot",
+                                "prompt": "Verify this statement about Memorystore for Valkey.",
+                                "statement": "Scaling a Memorystore for Valkey Cluster requires shutting down all Cloud Run instances and taking full database downtime.",
+                                "is_true": false,
+                                "flawed_segment": "requires shutting down all Cloud Run instances and taking full database downtime",
+                                "correction": "can add or remove shards online with zero downtime",
+                                "explanation": "Memorystore for Valkey Cluster supports online shard and replica scaling without taking application downtime."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "order_index": 3,
+            "title": "Unit 3: Hands-On Lab — Building OrderFlow on GCP",
+            "description": "Walk through the exact gcloud CLI commands to provision VPC networking, Artifact Registry, Cloud Run, GLB + Serverless NEG, Cloud SQL, Valkey, and Pub/Sub.",
+            "color_theme": "purple",
+            "building_type": "workshop",
+            "learning_objectives": [
+                "Enable required GCP APIs and configure a VPC with Private Services Access and Direct VPC Egress.",
+                "Build and push container images to Artifact Registry and deploy Cloud Run API and worker services.",
+                "Wire a Global External ALB with a Serverless NEG, Cloud CDN, Cloud SQL Private IP, Valkey, and Pub/Sub with a DLQ."
+            ],
+            "levels": [
+                {
+                    "order_index": 1,
+                    "title": "Lab Part 1: VPC, Artifact Registry & Cloud Run",
+                    "subtitle": "Foundation networking and containerized compute",
+                    "level_type": "lesson",
+                    "difficulty": "medium",
+                    "xp_reward": 30,
+                    "content_json": {
+                        "concept_cards": [
+                            {
+                                "id": "c1",
+                                "title": "Step 1: APIs, VPC & Private Services Access",
+                                "blocks": [
+                                    {
+                                        "id": "b1",
+                                        "type": "text",
+                                        "content": "First, enable the core GCP APIs, create a custom VPC subnet, and allocate an internal IP range for Private Services Access (used by Cloud SQL and Memorystore)."
+                                    },
+                                    {
+                                        "id": "b2",
+                                        "type": "code",
+                                        "language": "bash",
+                                        "filename": "[invalid URL]",
+                                        "code": "export PROJECT_ID=orderflow-prod\nexport REGION=us-central1\n\ngcloud services enable run.googleapis.com sqladmin.googleapis.com \\n  redis.googleapis.com https://www.google.com/search?q=memorystore.googleapis.com pubsub.googleapis.com \\n  artifactregistry.googleapis.com compute.googleapis.com servicenetworking.googleapis.com\n\ngcloud compute networks create orderflow-vpc --subnet-mode=custom\ngcloud compute networks subnets create orderflow-subnet \\n  --network=orderflow-vpc --region=$REGION --range=[invalid URL] compute addresses create google-managed-services-orderflow \\n  --global --purpose=VPC_PEERING --prefix-length=16 --network=orderflow-vpc\n\ngcloud services vpc-peerings connect \\n  --service=servicenetworking.googleapis.com \\n  --ranges=google-managed-services-orderflow --network=orderflow-vpc"
+                                    },
+                                    {
+                                        "id": "b3",
+                                        "type": "callout",
+                                        "variant": "tip",
+                                        "title": "Direct VPC Egress",
+                                        "content": "Modern Cloud Run uses --network and --subnet (Direct VPC Egress) instead of legacy Serverless VPC Access connectors, giving lower latency and zero connector VM cost."
+                                    }
+                                ]
+                            },
+                            {
+                                "id": "c2",
+                                "title": "Step 2: Artifact Registry & Cloud Run Deployment",
+                                "blocks": [
+                                    {
+                                        "id": "b1",
+                                        "type": "text",
+                                        "content": "Create a Docker repository in Artifact Registry, build and push the API and worker images, and deploy both to Cloud Run with explicit scaling and VPC flags."
+                                    },
+                                    {
+                                        "id": "b2",
+                                        "type": "code",
+                                        "language": "bash",
+                                        "filename": "[invalid URL]",
+                                        "code": "gcloud artifacts repositories create orderflow-repo \\n  --repository-format=docker --location=$REGION\n\ngcloud builds submit --tag $[invalid URL] ./api\ngcloud builds submit --tag [invalid URL] ./worker\n\ngcloud run deploy orderflow-api \\\n  --image=[invalid URL] \\n  --region=REGION --ingress=internal-and-cloud-load-balancing \\\n  --min-instances=1 --max-instances=20 --concurrency=80 \\\n  --network=orderflow-vpc --subnet=orderflow-subnet \\\n  --vpc-egress=private-ranges-only\n\ngcloud run deploy orderflow-worker \\\n  --image=[invalid URL] \\n  --region=$REGION --no-allow-unauthenticated --ingress=internal \\n  --min-instances=0 --max-instances=10 --concurrency=20 \\n  --network=orderflow-vpc --subnet=orderflow-subnet"
+                                    }
+                                ]
+                            }
+                        ],
+                        "exercises": [
+                            {
+                                "id": "ex1",
+                                "type": "order_sequence",
+                                "prompt": "Order the initial GCP infrastructure setup steps before deploying Cloud Run.",
+                                "items": [
+                                    "Enable Cloud Run, Compute, Artifact Registry, SQL, Memorystore, and Pub/Sub APIs",
+                                    "Create the custom VPC and regional subnet",
+                                    "Allocate an internal IP range and connect Private Services Access",
+                                    "Create the Artifact Registry Docker repository",
+                                    "Build and push container images, then deploy Cloud Run services"
+                                ],
+                                "explanation": "APIs and VPC networking must exist before Private Services Access peering and Cloud Run Direct VPC Egress can attach to the subnet."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "multiple_choice",
+                                "prompt": "Why does the orderflow-api deployment use --vpc-egress=private-ranges-only instead of all-traffic?",
+                                "options": [
+                                    "It blocks Cloud Run from talking to Cloud SQL.",
+                                    "It routes only RFC 1918 private VPC traffic (Cloud SQL, Valkey) through the VPC while letting public internet calls bypass Cloud NAT.",
+                                    "It disables HTTPS on the Load Balancer.",
+                                    "It forces all traffic through Firebase Hosting."
+                                ],
+                                "correct_index": 1,
+                                "explanation": "private-ranges-only sends private IPs into your VPC without forcing public outbound calls through Cloud NAT, avoiding unnecessary NAT egress costs."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "order_index": 2,
+                    "title": "Lab Part 2: GLB, Cloud SQL, Valkey & Pub/Sub",
+                    "subtitle": "Edge routing, private databases, caching, and DLQ messaging",
+                    "level_type": "lesson",
+                    "difficulty": "medium",
+                    "xp_reward": 30,
+                    "content_json": {
+                        "concept_cards": [
+                            {
+                                "id": "c1",
+                                "title": "Step 3: Global External ALB, Serverless NEG & Cloud CDN",
+                                "blocks": [
+                                    {
+                                        "id": "b1",
+                                        "type": "text",
+                                        "content": "Wire a Serverless NEG for Cloud Run, create a Cloud Storage backend bucket with Cloud CDN enabled, and combine them in a URL map behind a managed SSL certificate."
+                                    },
+                                    {
+                                        "id": "b2",
+                                        "type": "code",
+                                        "language": "bash",
+                                        "filename": "[invalid URL]",
+                                        "code": "gcloud compute network-endpoint-groups create orderflow-api-neg \\n  --region=$REGION --network-endpoint-type=serverless \\n  --cloud-run-service=orderflow-api\n\ngcloud compute backend-services create orderflow-api-backend --global\ngcloud compute backend-services add-backend orderflow-api-backend \\n  --global --network-endpoint-group=orderflow-api-neg --network-endpoint-group-region=$REGION\n\ngcloud compute backend-buckets create orderflow-static-bucket \\n  --gcs-bucket-name=orderflow-frontend-assets --enable-cdn\n\ngcloud compute url-maps create orderflow-url-map \\n  --default-backend-bucket=orderflow-static-bucket\ngcloud compute url-maps add-path-matcher orderflow-url-map \\n  --path-matcher-name=api-matcher --default-backend-bucket=orderflow-static-bucket \\n  --path-rules=\"/api/=orderflow-api-backend\"\n\ngcloud compute ssl-certificates create orderflow-cert --domains=https://www.google.com/search?q=app.orderflow.example.com --global"
+                                    },
+                                    {
+                                        "id": "b3",
+                                        "type": "callout",
+                                        "variant": "mnemonic",
+                                        "title": "Simpler Alternative",
+                                        "content": "If you do not need Cloud Armor WAF or multi-region NEGs yet, a firebase.json rewrite rule (\"source\": \"/api/\", \"run\": {\"serviceId\": \"orderflow-api\"}) achieves similar path routing in 5 lines."
+                                    }
+                                ]
+                            },
+                            {
+                                "id": "c2",
+                                "title": "Step 4 & 5: Cloud SQL (Private IP) + Memorystore for Valkey",
+                                "blocks": [
+                                    {
+                                        "id": "b1",
+                                        "type": "code",
+                                        "language": "bash",
+                                        "filename": "[invalid URL]",
+                                        "code": "# Cloud SQL for PostgreSQL 16 with Private IP, storage auto-increase & PITR\ngcloud sql instances create orderflow-pg \\n  --database-version=POSTGRES_16 --tier=db-custom-2-8192 --region=$REGION \\n  --network=projects/$PROJECT_ID/global/networks/orderflow-vpc \\n  --no-assign-ip --storage-auto-increase \\n  --backup-start-time=03:00 --enable-point-in-time-recovery\n\ngcloud sql databases create orders --instance=orderflow-pg\n\n# Memorystore for Valkey Cluster (Redis-compatible)\ngcloud memorystore instances create orderflow-valkey \\n  --location=$REGION --shard-count=1 --replica-count=1 \\n  --node-type=shared-core-nano \\n  --endpoints='[{\"connections\":[{\"pscAutoConnection\":{\"network\":\"projects/'$PROJECT_ID'/global/networks/orderflow-vpc\"}}]}]'"
+                                    }
+                                ]
+                            },
+                            {
+                                "id": "c3",
+                                "title": "Step 6: Cloud Pub/Sub Topic, Flow Control & DLQ",
+                                "blocks": [
+                                    {
+                                        "id": "b1",
+                                        "type": "code",
+                                        "language": "bash",
+                                        "filename": "[invalid URL]",
+                                        "code": "gcloud pubsub topics create orders-created\ngcloud pubsub topics create orders-created-dlq\n\ngcloud pubsub subscriptions create orders-worker-sub \\n  --topic=orders-created \\n  --push-endpoint=https://www.google.com/search?q=https://orderflow-worker-xyz.a.run.app/events \\n  --ack-deadline=60 \\n  --min-retry-delay=10s --max-retry-delay=600s \\n  --dead-letter-topic=orders-created-dlq --max-delivery-attempts=5"
+                                    },
+                                    {
+                                        "id": "b2",
+                                        "type": "callout",
+                                        "variant": "takeaway",
+                                        "title": "Flow Control & Backoff",
+                                        "content": "Exponential backoff (10s to 600s) prevents retry storms on transient DB blips, while max-delivery-attempts=5 routes poison pills to orders-created-dlq. For pull workers, pair this with subscriber maxMessages flow control in your SDK."
+                                    }
+                                ]
+                            }
+                        ],
+                        "exercises": [
+                            {
+                                "id": "ex1",
+                                "type": "short_answer",
+                                "prompt": "Which gcloud flag on 'gcloud sql instances create' ensures the database has no public IPv4 address?",
+                                "accepted_answers": [
+                                    "--no-assign-ip"
+                                ],
+                                "case_sensitive": true,
+                                "normalize_whitespace": true,
+                                "explanation": "--no-assign-ip prevents Cloud SQL from allocating a public IP, restricting access to your VPC Private IP."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "multiple_choice",
+                                "prompt": "In the Pub/Sub subscription command, what happens when a message fails processing 5 times?",
+                                "options": [
+                                    "Cloud Pub/Sub deletes the topic.",
+                                    "Pub/Sub moves the message to the orders-created-dlq Dead-Letter Topic.",
+                                    "Cloud Run restarts Cloud SQL.",
+                                    "The message retries every 1 millisecond forever."
+                                ],
+                                "correct_index": 1,
+                                "explanation": "Setting --dead-letter-topic=orders-created-dlq with --max-delivery-attempts=5 automatically moves repeatedly failing messages to the DLQ for debugging."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "order_index": 3,
+                    "title": "Hands-On CLI & Sequence Lab",
+                    "subtitle": "Practice deploying and wiring GCP components",
+                    "level_type": "practice",
+                    "difficulty": "medium",
+                    "xp_reward": 35,
+                    "content_json": {
+                        "concept_cards": [
+                            {
+                                "id": "c1",
+                                "title": "Lab Verification Mindset",
+                                "body": "After provisioning infrastructure, always verify three things: (1) Cloud Run can reach Cloud SQL and Valkey over Private IP, (2) the GLB routes / to static assets and /api/ to Cloud Run, and (3) Pub/Sub delivers and acknowledges a test event without hitting the DLQ.",
+                                "key_takeaway": "Verify connectivity, routing, and event acks end-to-end before declaring an environment production-ready."
+                            }
+                        ],
+                        "exercises": [
+                            {
+                                "id": "ex1",
+                                "type": "guided_activity",
+                                "prompt": "Write the Cloud Run Deployment Command for OrderFlow API",
+                                "category": "cloud-cli",
+                                "instruction": "Complete the gcloud run deploy command for orderflow-api with Direct VPC Egress, Cloud Load Balancer-only ingress, min-instances=1, max-instances=25, and concurrency=80.",
+                                "steps": [
+                                    "Specify the Artifact Registry image path.",
+                                    "Restrict ingress to internal-and-cloud-load-balancing.",
+                                    "Set --min-instances=1, --max-instances=25, and --concurrency=80.",
+                                    "Attach --network=orderflow-vpc, --subnet=orderflow-subnet, and --vpc-egress=private-ranges-only."
+                                ],
+                                "starter_code": "gcloud run deploy orderflow-api \\n  --image=[invalid URL] \\n  --region=us-central1 \\n  # TODO: add ingress, scaling, and Direct VPC Egress flags",
+                                "language": "bash",
+                                "expected_output": "Service [orderflow-api] revision [orderflow-api-00001-abc] has been deployed and is serving 100 percent of traffic.",
+                                "estimated_minutes": 10,
+                                "explanation": "Combining restricted ingress, bounded auto-scaling, and private-ranges-only Direct VPC Egress secures the API and protects Cloud SQL."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "spot_error",
+                                "prompt": "Find the bug in this Cloud SQL creation command.",
+                                "segments": [
+                                    "gcloud sql instances create orderflow-pg",
+                                    "--database-version=POSTGRES_16 --tier=db-custom-2-8192",
+                                    "--network=projects/$PROJECT_ID/global/networks/orderflow-vpc",
+                                    "--assign-ip --storage-auto-increase"
+                                ],
+                                "error_index": 3,
+                                "fix_options": [
+                                    "--no-assign-ip --storage-auto-increase --enable-point-in-time-recovery",
+                                    "--no-storage-auto-increase --assign-ip"
+                                ],
+                                "correct_fix_index": 0,
+                                "explanation": "--assign-ip exposes a public IPv4 address. For private VPC-only access, use --no-assign-ip (and enable PITR for production recovery)."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "order_index": 4,
+                    "title": "Unit 3 Boss Review: Deployment Verification",
+                    "subtitle": "Troubleshoot real CLI and networking snags",
+                    "level_type": "boss_review",
+                    "difficulty": "hard",
+                    "xp_reward": 45,
+                    "content_json": {
+                        "concept_cards": [
+                            {
+                                "id": "c1",
+                                "title": "Boss Briefing: Reading Deployment Signals",
+                                "body": "Most deployment bugs come from missing IAM roles (e.g., Pub/Sub push service account lacking roles/run.invoker on a private worker) or missing Private Services Access peering.",
+                                "key_takeaway": "Private Cloud Run workers require explicit roles/run.invoker permission for the Pub/Sub push service account."
+                            }
+                        ],
+                        "exercises": [
+                            {
+                                "id": "ex1",
+                                "type": "multiple_choice",
+                                "prompt": "You deployed orderflow-worker with --no-allow-unauthenticated and wired a Pub/Sub push subscription, but every push returns HTTP 403 Forbidden and messages pile up in the DLQ. What is missing?",
+                                "options": [
+                                    "Cloud CDN needs to be enabled on the Pub/Sub topic.",
+                                    "The Pub/Sub push subscription's service account needs the roles/run.invoker IAM role on orderflow-worker.",
+                                    "Memorystore for Valkey needs a larger shard.",
+                                    "Cloud SQL needs a public IP."
+                                ],
+                                "correct_index": 1,
+                                "explanation": "Because the worker requires authentication (--no-allow-unauthenticated), Pub/Sub's OIDC push service account must be granted roles/run.invoker on the worker service."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "fill_blank",
+                                "prompt": "Complete the Serverless NEG creation command.",
+                                "sentence_parts": [
+                                    "gcloud compute network-endpoint-groups create api-neg --region=us-central1 --network-endpoint-type=",
+                                    " --cloud-run-service=",
+                                    ""
+                                ],
+                                "correct_answers": [
+                                    "serverless",
+                                    "orderflow-api"
+                                ],
+                                "word_bank": [
+                                    "serverless",
+                                    "orderflow-api",
+                                    "gce_vm_ip",
+                                    "orderflow-vpc"
+                                ],
+                                "explanation": "A Cloud Run NEG uses --network-endpoint-type=serverless and targets the service name via --cloud-run-service."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "order_index": 4,
+            "title": "Unit 4: Production Best Practices & System Design Scenarios",
+            "description": "Operate OrderFlow reliably in production: caching headers, connection pooling, idempotency, observability, cost traps, and real-world system design scenarios.",
+            "color_theme": "gold",
+            "building_type": "citadel",
+            "learning_objectives": [
+                "Apply production checklists for Cloud CDN, Cloud Armor, Cloud Run SIGTERM/IAM, Cloud SQL pooling/PITR, Pub/Sub idempotency, and Valkey eviction.",
+                "Configure Cloud Monitoring alerts and avoid common GCP cost traps (egress, Cloud NAT, idle GLBs).",
+                "Solve realistic system design scenarios covering 10x traffic spikes, path-based routing, and Pub/Sub vs. Kafka replay."
+            ],
+            "levels": [
+                {
+                    "order_index": 1,
+                    "title": "Production Checklist: Edge, Compute & PostgreSQL",
+                    "subtitle": "Cache headers, graceful shutdown, IAM, and DB pooling",
+                    "level_type": "lesson",
+                    "difficulty": "medium",
+                    "xp_reward": 30,
+                    "content_json": {
+                        "concept_cards": [
+                            {
+                                "id": "c1",
+                                "title": "Edge & Static Caching Best Practices",
+                                "body": "Serve content-hashed JS/CSS bundles with 'Cache-Control: public, max-age=31536000, immutable' so Cloud CDN and browsers cache them for a year. Serve index.html with 'Cache-Control: no-cache' (or short max-age=60) so users always get new asset manifests after a deploy. Pair this with Cloud Armor per-IP rate limiting and multi-region Serverless NEGs for regional failover.",
+                                "key_takeaway": "Long immutable caching for hashed assets + no-cache for index.html prevents stale broken frontends after deployments."
+                            },
+                            {
+                                "id": "c2",
+                                "title": "Cloud Run & Least-Privilege IAM",
+                                "body": "Balance --min-instances cost against cold-start latency, and always cap --max-instances to protect Cloud SQL's max_connections. Handle SIGTERM in your container so in-flight HTTP requests and DB transactions drain cleanly within Cloud Run's 10-second shutdown window. Assign a dedicated service account per service (orderflow-api-sa vs. orderflow-worker-sa) with least-privilege IAM.",
+                                "key_takeaway": "Dedicated service accounts, graceful SIGTERM handling, and bounded max-instances turn serverless containers into predictable production workloads."
+                            },
+                            {
+                                "id": "c3",
+                                "title": "Cloud SQL Connection Pooling & Recovery",
+                                "body": "Keep per-instance DB connection pools small (e.g., 5–10 connections) so (max-instances x pool_size) stays safely below Cloud SQL max_connections. Prefer Private IP over VPC for lowest latency; use the Cloud SQL Auth Proxy only when you need IAM database authentication or local dev tunneling. Enable automated backups with Point-in-Time Recovery (PITR) and add Read Replicas before upgrading primary CPU.",
+                                "key_takeaway": "Small per-instance connection pools + Private IP + PITR keep PostgreSQL fast, protected, and recoverable."
+                            }
+                        ],
+                        "exercises": [
+                            {
+                                "id": "ex1",
+                                "type": "multiple_choice",
+                                "prompt": "Why should index.html use 'Cache-Control: no-cache' while main.8f3a1c.js uses 'max-age=31536000, immutable'?",
+                                "options": [
+                                    "Cloud CDN cannot cache HTML files at all.",
+                                    "Hashed filenames change on every build, while index.html must always point users to the latest hashed bundle.",
+                                    "no-cache encrypts index.html with Cloud Armor.",
+                                    "immutable disables TLS on the Load Balancer."
+                                ],
+                                "correct_index": 1,
+                                "explanation": "If index.html is cached for a year, users continue requesting old hashed JS filenames that may no longer exist after a deployment."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "multi_select",
+                                "prompt": "Which practices protect Cloud SQL for PostgreSQL in a Cloud Run architecture?",
+                                "options": [
+                                    "Sizing per-instance connection pools so (max-instances x pool_size) < max_connections",
+                                    "Connecting over Private IP via Direct VPC Egress",
+                                    "Enabling Point-in-Time Recovery (PITR) and automated daily backups",
+                                    "Using a single shared root/postgres superuser account for all microservices"
+                                ],
+                                "correct_indices": [
+                                    0,
+                                    1,
+                                    2
+                                ],
+                                "explanation": "Bounded pools, Private IP, and PITR protect availability and data integrity. Each service should use least-privilege database roles and dedicated IAM service accounts, never a shared superuser."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "order_index": 2,
+                    "title": "Production Checklist: Pub/Sub, Valkey, Cost & Observability",
+                    "subtitle": "Idempotency, stampede prevention, metrics, and cost traps",
+                    "level_type": "lesson",
+                    "difficulty": "medium",
+                    "xp_reward": 30,
+                    "content_json": {
+                        "concept_cards": [
+                            {
+                                "id": "c1",
+                                "title": "Event-Driven & Caching Resilience",
+                                "body": "Because Cloud Pub/Sub guarantees at-least-once delivery, every worker must be idempotent (e.g., deduplicate by order_id or event_id in Cloud SQL). Set realistic ack deadlines, exponential backoff, subscriber flow control, and a DLQ. In Memorystore for Valkey, use the cache-aside pattern with TTLs + random jitter, choose 'allkeys-lru' for pure caches (or 'volatile-lru' if some keys have no TTL and must never be evicted), and prevent cache stampedes using singleflight/mutex locks on cache misses.",
+                                "key_takeaway": "Idempotent Pub/Sub consumers and TTL jitter + singleflight locking on Valkey prevent duplicate orders and thundering-herd DB spikes."
+                            },
+                            {
+                                "id": "c2",
+                                "title": "Observability & Avoiding GCP Cost Traps",
+                                "body": "Set GCP Billing budget alerts at 50%, 90%, and 100%. Track four golden Cloud Monitoring metrics: Cloud Run request latency (p95/p99), Cloud Run container instance count, Cloud SQL active connections/CPU, and Pub/Sub oldest unacked message age / undelivered count. Watch for four classic GCP cost traps: cross-region/internet egress, Cloud NAT per-GB processing charges when routing all traffic through VPC, idle Global Load Balancers (~$18/mo base + forwarding rules) in dev environments, and oversized Cloud SQL/Valkey tiers.",
+                                "key_takeaway": "Monitor latency, instance count, DB connections, and Pub/Sub backlog; avoid unnecessary NAT egress and oversized dev instances."
+                            }
+                        ],
+                        "exercises": [
+                            {
+                                "id": "ex1",
+                                "type": "categorize",
+                                "prompt": "Match each Memorystore for Valkey configuration or pattern to its purpose.",
+                                "categories": [
+                                    "Eviction Policy",
+                                    "Stampede Prevention"
+                                ],
+                                "items": [
+                                    {
+                                        "text": "allkeys-lru (evict least-recently-used keys across all keys)",
+                                        "category_index": 0
+                                    },
+                                    {
+                                        "text": "TTL jitter (randomizing expiration times so keys don't expire together)",
+                                        "category_index": 1
+                                    },
+                                    {
+                                        "text": "volatile-lru (evict only keys that have an explicit TTL set)",
+                                        "category_index": 0
+                                    },
+                                    {
+                                        "text": "Singleflight / distributed lock on cache miss before querying Cloud SQL",
+                                        "category_index": 1
+                                    }
+                                ],
+                                "explanation": "Eviction policies decide what Valkey drops when memory fills; TTL jitter and singleflight locks prevent thousands of concurrent requests from hitting Cloud SQL on a simultaneous cache miss."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "true_false_spot",
+                                "prompt": "Evaluate this statement about Cloud Pub/Sub delivery.",
+                                "statement": "Cloud Pub/Sub guarantees exactly-once delivery by default, so OrderFlow workers never need idempotency checks.",
+                                "is_true": false,
+                                "flawed_segment": "guarantees exactly-once delivery by default, so OrderFlow workers never need idempotency checks",
+                                "correction": "provides at-least-once delivery by default, so workers must be idempotent",
+                                "explanation": "Pub/Sub delivers messages at least once by default; network retries or ack-deadline expirations can redeliver a message, making idempotent consumers mandatory."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "order_index": 3,
+                    "title": "Production Readiness Audit",
+                    "subtitle": "Catch subtle reliability and cost anti-patterns",
+                    "level_type": "practice",
+                    "difficulty": "hard",
+                    "xp_reward": 30,
+                    "content_json": {
+                        "concept_cards": [
+                            {
+                                "id": "c1",
+                                "title": "Audit Before Launch",
+                                "body": "A production readiness review checks whether a service can survive a sudden spike, a bad deploy, a downstream slowdown, and a poison-pill event without manual intervention or surprise bills.",
+                                "key_takeaway": "Every production checklist item maps to either availability, data integrity, security, or cost predictability."
+                            }
+                        ],
+                        "exercises": [
+                            {
+                                "id": "ex1",
+                                "type": "multi_select",
+                                "prompt": "Which of the following are common GCP cost traps in a Cloud Run + VPC architecture?",
+                                "options": [
+                                    "Routing all outbound internet traffic through Cloud NAT when --vpc-egress=private-ranges-only would suffice",
+                                    "Leaving Global External Load Balancers running in unused ephemeral dev/staging projects",
+                                    "Oversizing Cloud SQL and Memorystore tiers without checking CPU/memory utilization",
+                                    "Serving immutable static JS bundles from Cloud CDN"
+                                ],
+                                "correct_indices": [
+                                    0,
+                                    1,
+                                    2
+                                ],
+                                "explanation": "Cloud CDN reduces origin egress and saves money. Cloud NAT all-traffic routing, idle GLBs, and oversized stateful instances are classic cost traps."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "fill_blank",
+                                "prompt": "Complete the Cloud Run graceful shutdown rule.",
+                                "sentence_parts": [
+                                    "Cloud Run sends a ",
+                                    " signal before terminating an instance, giving the app up to ",
+                                    " seconds to finish in-flight requests and close DB pools."
+                                ],
+                                "correct_answers": [
+                                    "SIGTERM",
+                                    "10"
+                                ],
+                                "word_bank": [
+                                    "SIGTERM",
+                                    "10",
+                                    "SIGKILL",
+                                    "60"
+                                ],
+                                "explanation": "Cloud Run sends SIGTERM and waits up to 10 seconds before sending SIGKILL, so trapping SIGTERM prevents dropped HTTP responses and leaked DB connections."
+                            }
+                        ]
+                    }
+                },
+                {
+                    "order_index": 4,
+                    "title": "Final Boss: System Design Scenarios",
+                    "subtitle": "Solve 10x spikes, routing, Kafka replay, and stampedes",
+                    "level_type": "boss_review",
+                    "difficulty": "hard",
+                    "xp_reward": 50,
+                    "content_json": {
+                        "concept_cards": [
+                            {
+                                "id": "c1",
+                                "title": "Scenario Interview & Architecture Defense",
+                                "body": "In this final boss level, apply everything you learned to four real-world scenarios: a 10x flash-sale spike causing DB connection exhaustion, configuring GLB path-based routing, deciding between Pub/Sub and Managed Kafka for event replay, and stopping a Valkey cache stampede.",
+                                "key_takeaway": "Great system design balances immediate mitigation with structural fixes across compute, edge, cache, database, and messaging."
+                            }
+                        ],
+                        "exercises": [
+                            {
+                                "id": "ex1",
+                                "type": "multiple_choice",
+                                "prompt": "Scenario 1 (10x Traffic Spike): OrderFlow runs a flash sale. Cloud Run auto-scales from 5 to 120 instances in 30 seconds, and Cloud SQL immediately starts rejecting queries with 'FATAL: remaining connection slots are reserved'. What is the right architectural fix?",
+                                "options": [
+                                    "Set Cloud Run --min-instances=120 permanently.",
+                                    "Cap Cloud Run --max-instances (e.g., 20) so (max-instances x pool_size) < Cloud SQL max_connections, add a Valkey cache-aside layer for hot reads, and offload async writes to Pub/Sub.",
+                                    "Remove Cloud Armor rate limiting so requests finish faster.",
+                                    "Switch Cloud SQL storage auto-increase off."
+                                ],
+                                "correct_index": 1,
+                                "explanation": "Uncapped Cloud Run scale-out multiplied DB connection pools past max_connections. Capping --max-instances bounds total connections, while Valkey and Pub/Sub absorb read and write spikes without hitting PostgreSQL synchronously."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "feynman_explain",
+                                "prompt": "Scenario 2 (GLB Path-Based Routing): Describe how to configure the Global External ALB so that [invalid URL] serves static React files with Cloud CDN, [invalid URL] routes to Cloud Run, and /api/admin/ is rate-limited strictly.",
+                                "rubric_points": [
+                                    "Default backend bucket with Cloud Storage and Cloud CDN enabled for /",
+                                    "URL map path matcher routing /api/* to a Cloud Run Serverless NEG backend service",
+                                    "Cloud Armor security policy attached to the API backend service with a rate-limiting rule for /api/admin/"
+                                ],
+                                "sample_answer": "Create a Cloud Storage backend bucket with Cloud CDN enabled as the URL map's default backend for /. Add a path matcher rule routing /api/* to a backend service backed by the Cloud Run Serverless NEG. Attach a Cloud Armor security policy to that API backend service with a rate-based ban or throttle rule matching request.path.startsWith('/api/admin/').",
+                                "explanation": "GLB URL maps cleanly split static vs. dynamic paths, and Cloud Armor policies attach to backend services to enforce path-specific rate limits at the edge."
+                            },
+                            {
+                                "id": "ex3",
+                                "type": "multiple_choice",
+                                "prompt": "Scenario 3 (Pub/Sub vs. Managed Kafka): A compliance team asks to replay the last 90 days of raw order events in strict per-customer order to rebuild a new analytics projection, using compacted state per order_id. Should you stay on Cloud Pub/Sub or upgrade to Managed Service for Apache Kafka?",
+                                "options": [
+                                    "Stay on Cloud Pub/Sub because it has built-in 90-day compacted topics.",
+                                    "Upgrade to Managed Service for Apache Kafka, which natively supports long-retention compacted logs and strict per-key partition ordering.",
+                                    "Store 90 days of events inside Memorystore for Valkey.",
+                                    "Use Cloud CDN to replay POST requests."
+                                ],
+                                "correct_index": 1,
+                                "explanation": "Pub/Sub retains unacked/seekable messages up to 7–31 days and lacks Kafka-style log compaction. Managed Service for Apache Kafka is built for long-retention compacted topics and strict per-key partition ordering."
+                            },
+                            {
+                                "id": "ex4",
+                                "type": "spot_error",
+                                "prompt": "Scenario 4 (Cache Stampede): Spot the flaw in this Valkey caching strategy for a flash-sale product page.",
+                                "segments": [
+                                    "Cache product:123 in Memorystore for Valkey using cache-aside",
+                                    "Set an identical exact TTL of 300s at 12:00:00 for all 10,000 catalog items",
+                                    "On cache miss, acquire a short singleflight/mutex lock per key before querying Cloud SQL",
+                                    "Use allkeys-lru eviction policy so cold items are evicted gracefully"
+                                ],
+                                "error_index": 1,
+                                "fix_options": [
+                                    "Add random TTL jitter (e.g., 300s + random 0–60s) so keys do not expire simultaneously",
+                                    "Set TTL to 0 seconds so keys expire immediately"
+                                ],
+                                "correct_fix_index": 0,
+                                "explanation": "Giving 10,000 items the exact same TTL causes them to expire simultaneously at 12:05:00, triggering a synchronized wave of cache misses (cache stampede). Adding random TTL jitter spreads expirations smoothly."
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}
