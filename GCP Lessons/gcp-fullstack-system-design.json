@@ -83,6 +83,19 @@
                         "exercises": [
                             {
                                 "id": "ex1",
+                                "type": "multiple_choice",
+                                "prompt": "Why does OrderFlow separate static delivery, edge routing, stateless compute, databases, caching, and async messaging instead of running everything on a single VM?",
+                                "options": [
+                                    "GCP does not allow VMs to run PostgreSQL and Node.js together.",
+                                    "Each tier can scale and fail independently without creating a single bottleneck or single point of failure.",
+                                    "Separating tiers automatically eliminates the need for TLS.",
+                                    "It forces all background jobs to run synchronously on the HTTP request thread."
+                                ],
+                                "correct_index": 1,
+                                "explanation": "Coupling all six concerns onto one VM creates a scaling bottleneck and a single point of failure. Separating them lets each managed tier scale and fail independently."
+                            },
+                            {
+                                "id": "ex2",
                                 "type": "match_pairs",
                                 "prompt": "Match each OrderFlow architectural layer to the primary GCP service.",
                                 "pairs": [
@@ -110,7 +123,7 @@
                                 "explanation": "Each GCP service maps cleanly to one layer: Cloud Run handles stateless compute, Cloud SQL handles relational ACID state, Valkey handles low-latency caching, Pub/Sub decouples async events, and the Global External ALB + Cloud Armor handles global edge ingress and security."
                             },
                             {
-                                "id": "ex2",
+                                "id": "ex3",
                                 "type": "multiple_choice",
                                 "prompt": "Why does OrderFlow place Cloud SQL and Memorystore for Valkey inside a private VPC without public IP addresses?",
                                 "options": [
@@ -124,7 +137,7 @@
                                 "misconception_note": "Private IP is a network isolation and latency boundary, not a compute performance multiplier."
                             },
                             {
-                                "id": "ex3",
+                                "id": "ex4",
                                 "type": "order_sequence",
                                 "prompt": "Order the path of a POST /api/orders request in OrderFlow from client to async fulfillment.",
                                 "items": [
@@ -172,31 +185,16 @@
                         "exercises": [
                             {
                                 "id": "ex1",
-                                "type": "categorize",
-                                "prompt": "Categorize each requirement by whether Firebase Hosting + built-in Cloud Run ingress is sufficient or whether you need a dedicated Global External ALB.",
-                                "categories": [
-                                    "Firebase Hosting + Cloud Run Ingress",
-                                    "Dedicated Global External ALB"
+                                "type": "multiple_choice",
+                                "prompt": "In OrderFlow's Global External Application Load Balancer, how does a single Anycast IP serve both static React files and dynamic /api/* requests?",
+                                "options": [
+                                    "It runs React inside Cloud SQL and proxies API calls through Cloud Storage.",
+                                    "A URL map inspects request paths and routes /* to a Cloud Storage backend bucket (with Cloud CDN) and /api/* to a Serverless NEG backed by Cloud Run.",
+                                    "It assigns a separate public IPv4 address for every API endpoint.",
+                                    "It requires clients to connect directly to Cloud Run's .run.app URL for /api/*."
                                 ],
-                                "items": [
-                                    {
-                                        "text": "Enforce Cloud Armor WAF rules and per-IP rate limiting at the edge",
-                                        "category_index": 1
-                                    },
-                                    {
-                                        "text": "Deploy an SPA quickly with preview channels and simple /api/* rewrites",
-                                        "category_index": 0
-                                    },
-                                    {
-                                        "text": "Route /api/* to multi-region Cloud Run Serverless NEGs with automatic failover",
-                                        "category_index": 1
-                                    },
-                                    {
-                                        "text": "Serve a static React bundle with zero load balancer configuration",
-                                        "category_index": 0
-                                    }
-                                ],
-                                "explanation": "Firebase Hosting excels at zero-config static hosting and basic Cloud Run rewrites, whereas Cloud Armor WAF, custom rate limiting, and multi-region Serverless NEG failover require the Global External Application Load Balancer."
+                                "correct_index": 1,
+                                "explanation": "The GLB terminates TLS at the edge under one Anycast IP and uses a URL map to route /* to GCS + Cloud CDN and /api/* to Cloud Run Serverless NEGs."
                             },
                             {
                                 "id": "ex2",
@@ -231,6 +229,34 @@
                                 "flawed_segment": "inside the Cloud Run container after the request finishes",
                                 "correction": "at Google's network edge before traffic reaches Cloud Run",
                                 "explanation": "Cloud Armor runs at Google's global edge on the Load Balancer backend service, dropping malicious or rate-limited requests before they trigger Cloud Run scaling or billing."
+                            },
+                            {
+                                "id": "ex4",
+                                "type": "categorize",
+                                "prompt": "Categorize each requirement by whether Firebase Hosting + built-in Cloud Run ingress is sufficient or whether you need a dedicated Global External ALB.",
+                                "categories": [
+                                    "Firebase Hosting + Cloud Run Ingress",
+                                    "Dedicated Global External ALB"
+                                ],
+                                "items": [
+                                    {
+                                        "text": "Enforce Cloud Armor WAF rules and per-IP rate limiting at the edge",
+                                        "category_index": 1
+                                    },
+                                    {
+                                        "text": "Deploy an SPA quickly with preview channels and simple /api/* rewrites",
+                                        "category_index": 0
+                                    },
+                                    {
+                                        "text": "Route /api/* to multi-region Cloud Run Serverless NEGs with automatic failover",
+                                        "category_index": 1
+                                    },
+                                    {
+                                        "text": "Serve a static React bundle with zero load balancer configuration",
+                                        "category_index": 0
+                                    }
+                                ],
+                                "explanation": "Firebase Hosting excels at zero-config static hosting and basic Cloud Run rewrites, whereas Cloud Armor WAF, custom rate limiting, and multi-region Serverless NEG failover require the Global External Application Load Balancer."
                             }
                         ]
                     }
@@ -408,6 +434,19 @@
                             {
                                 "id": "ex1",
                                 "type": "multiple_choice",
+                                "prompt": "When should you choose GKE instead of Cloud Run for a containerized workload on GCP?",
+                                "options": [
+                                    "Whenever you want per-100ms billing for a stateless HTTP API.",
+                                    "When you need custom Kubernetes operators, stateful DaemonSets, multi-cloud portability, or specialized GPU/kernel tuning.",
+                                    "Whenever you deploy images from Artifact Registry.",
+                                    "Because Cloud Run cannot run Node.js or Python containers."
+                                ],
+                                "correct_index": 1,
+                                "explanation": "Cloud Run is ideal for stateless HTTP APIs and event-driven workers with zero cluster ops. Reserve GKE for workloads that genuinely require Kubernetes primitives, DaemonSets, or custom kernel/GPU tuning."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "multiple_choice",
                                 "prompt": "Your Node.js OrderFlow API spends 90% of each request waiting on Cloud SQL and Valkey I/O. Setting --concurrency=1 instead of --concurrency=80 will most likely:",
                                 "options": [
                                     "Eliminate all cold starts automatically.",
@@ -420,7 +459,7 @@
                                 "misconception_note": "Low concurrency is for CPU-bound or single-threaded blocking workloads, not async I/O APIs."
                             },
                             {
-                                "id": "ex2",
+                                "id": "ex3",
                                 "type": "fill_blank",
                                 "prompt": "Fill in the Cloud Run scaling flags.",
                                 "sentence_parts": [
@@ -441,7 +480,7 @@
                                 "explanation": "--min-instances keeps idle warm instances alive to eliminate cold starts, while --max-instances caps horizontal scale-out."
                             },
                             {
-                                "id": "ex3",
+                                "id": "ex4",
                                 "type": "range_estimate",
                                 "prompt": "If Cloud Run is capped at --max-instances=20 and each container opens a PostgreSQL connection pool of size 5, what is the maximum total DB connections the API can open?",
                                 "min": 0,
@@ -486,6 +525,42 @@
                         "exercises": [
                             {
                                 "id": "ex1",
+                                "type": "true_false_spot",
+                                "prompt": "Check this statement about Cloud SQL scaling.",
+                                "statement": "Cloud SQL for PostgreSQL automatically scales vCPU and RAM up and down per request just like Cloud Run.",
+                                "is_true": false,
+                                "flawed_segment": "automatically scales vCPU and RAM up and down per request just like Cloud Run",
+                                "correction": "auto-increases disk storage, while vCPU/RAM require manual vertical resizing or Read Replicas for read scaling",
+                                "explanation": "Cloud SQL storage auto-increases, but compute (vCPU/RAM) does not autoscale per request. You resize the machine tier manually (or via automation) and add Read Replicas for read throughput."
+                            },
+                            {
+                                "id": "ex2",
+                                "type": "multiple_choice",
+                                "prompt": "What scaling advantage does Memorystore for Valkey Cluster provide over a standalone single-node cache?",
+                                "options": [
+                                    "It stores relational foreign-key tables with ACID transactions.",
+                                    "It scales shards and replicas online with zero downtime instead of dropping connections during vertical upgrades.",
+                                    "It automatically compiles React bundles on the edge.",
+                                    "It replaces the need for Cloud Armor WAF rules."
+                                ],
+                                "correct_index": 1,
+                                "explanation": "Memorystore for Valkey Cluster supports online shard and replica scaling with zero downtime, while preserving drop-in Redis protocol compatibility."
+                            },
+                            {
+                                "id": "ex3",
+                                "type": "multiple_choice",
+                                "prompt": "Why should you configure subscriber flow control on a Cloud Pub/Sub subscription feeding a Cloud Run worker?",
+                                "options": [
+                                    "To permanently delete messages after 10 seconds.",
+                                    "To limit how many unacknowledged messages are pushed or pulled concurrently, preventing burst traffic from exhausting worker memory or DB connections.",
+                                    "To convert Pub/Sub into a relational database.",
+                                    "To disable Dead-Letter Topics."
+                                ],
+                                "correct_index": 1,
+                                "explanation": "Pub/Sub scales ingestion automatically, so a 100k-message burst can flood subscribers. Flow control caps in-flight messages per subscriber so workers stay within memory and DB limits."
+                            },
+                            {
+                                "id": "ex4",
                                 "type": "match_pairs",
                                 "prompt": "Match each GCP service to its primary scaling mechanism.",
                                 "pairs": [
@@ -507,29 +582,6 @@
                                     }
                                 ],
                                 "explanation": "Understanding how each tier scales prevents bottlenecks: compute and messaging scale horizontally and serverlessly, Valkey Cluster scales shards online, and Cloud SQL relies on vertical compute sizing plus read replicas."
-                            },
-                            {
-                                "id": "ex2",
-                                "type": "multiple_choice",
-                                "prompt": "Why should you configure subscriber flow control on a Cloud Pub/Sub subscription feeding a Cloud Run worker?",
-                                "options": [
-                                    "To permanently delete messages after 10 seconds.",
-                                    "To limit how many unacknowledged messages are pushed or pulled concurrently, preventing burst traffic from exhausting worker memory or DB connections.",
-                                    "To convert Pub/Sub into a relational database.",
-                                    "To disable Dead-Letter Topics."
-                                ],
-                                "correct_index": 1,
-                                "explanation": "Pub/Sub scales ingestion automatically, so a 100k-message burst can flood subscribers. Flow control caps in-flight messages per subscriber so workers stay within memory and DB limits."
-                            },
-                            {
-                                "id": "ex3",
-                                "type": "true_false_spot",
-                                "prompt": "Check this statement about Cloud SQL scaling.",
-                                "statement": "Cloud SQL for PostgreSQL automatically scales vCPU and RAM up and down per request just like Cloud Run.",
-                                "is_true": false,
-                                "flawed_segment": "automatically scales vCPU and RAM up and down per request just like Cloud Run",
-                                "correction": "auto-increases disk storage, while vCPU/RAM require manual vertical resizing or Read Replicas for read scaling",
-                                "explanation": "Cloud SQL storage auto-increases, but compute (vCPU/RAM) does not autoscale per request. You resize the machine tier manually (or via automation) and add Read Replicas for read throughput."
                             }
                         ]
                     }
@@ -832,6 +884,19 @@
                         "exercises": [
                             {
                                 "id": "ex1",
+                                "type": "multiple_choice",
+                                "prompt": "In Step 3, why do we create a serverless Network Endpoint Group (orderflow-api-neg) before adding it to the global backend service?",
+                                "options": [
+                                    "To assign a public IPv4 address to Cloud SQL.",
+                                    "To bridge the Global External Application Load Balancer's backend service to the serverless Cloud Run service.",
+                                    "To enable Cloud Pub/Sub dead-letter topics.",
+                                    "To replace the Cloud Storage bucket for static assets."
+                                ],
+                                "correct_index": 1,
+                                "explanation": "A Serverless NEG connects a GLB backend service to a serverless target like Cloud Run so the URL map can route /api/ traffic to it."
+                            },
+                            {
+                                "id": "ex2",
                                 "type": "short_answer",
                                 "prompt": "Which gcloud flag on 'gcloud sql instances create' ensures the database has no public IPv4 address?",
                                 "accepted_answers": [
@@ -842,7 +907,7 @@
                                 "explanation": "--no-assign-ip prevents Cloud SQL from allocating a public IP, restricting access to your VPC Private IP."
                             },
                             {
-                                "id": "ex2",
+                                "id": "ex3",
                                 "type": "multiple_choice",
                                 "prompt": "In the Pub/Sub subscription command, what happens when a message fails processing 5 times?",
                                 "options": [
@@ -1025,6 +1090,19 @@
                             },
                             {
                                 "id": "ex2",
+                                "type": "multiple_choice",
+                                "prompt": "Why should OrderFlow handle SIGTERM in Cloud Run containers and assign separate service accounts (orderflow-api-sa vs. orderflow-worker-sa)?",
+                                "options": [
+                                    "To drain in-flight requests/DB transactions within the 10-second shutdown window and enforce least-privilege IAM per service.",
+                                    "To bypass Cloud Armor rate limiting on internal endpoints.",
+                                    "To allow Cloud Run containers to share a single superuser password.",
+                                    "To disable horizontal auto-scaling during traffic spikes."
+                                ],
+                                "correct_index": 0,
+                                "explanation": "Handling SIGTERM lets Cloud Run finish active HTTP requests and DB transactions cleanly before termination, while separate service accounts limit each service's IAM blast radius."
+                            },
+                            {
+                                "id": "ex3",
                                 "type": "multi_select",
                                 "prompt": "Which practices protect Cloud SQL for PostgreSQL in a Cloud Run architecture?",
                                 "options": [
