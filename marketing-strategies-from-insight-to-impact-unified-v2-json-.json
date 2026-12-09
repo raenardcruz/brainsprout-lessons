@@ -1,0 +1,2458 @@
+{
+  "accent_color": "#58CC02",
+  "activity_mode": "auto",
+  "biome": "meadow",
+  "description": "Master the core mental models behind winning marketing—from spotting real customer pain and crafting sharp positioning to aligning channels and measuring real growth.",
+  "difficulty": "beginner",
+  "icon_emoji": "🎯",
+  "learning_goal": "Deep understanding and long-term recall",
+  "schema_version": 2,
+  "tags": [
+    "branding",
+    "business strategy",
+    "growth",
+    "marketing"
+  ],
+  "title": "Marketing Strategies: From Insight to Impact",
+  "units": [
+    {
+      "building_type": "hut",
+      "color_theme": "green",
+      "description": "Learn why great marketing starts with customer problems, sharp positioning (STP), and a cohesive Marketing Mix before spending a dollar on ads.",
+      "learning_objectives": [
+        "Distinguish marketing strategy (who and why) from marketing tactics (channels and ads).",
+        "Apply Segmentation, Targeting, and Positioning (STP) to carve out a clear market niche.",
+        "Align the 4 Ps (Product, Price, Place, Promotion) into one consistent customer promise."
+      ],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Marketing strategy defines WHO you serve, WHAT problem you solve, and WHY customers should choose you over alternatives. Tactics are the visible actions you take—like TikTok videos, email newsletters, or billboards—to deliver that strategy. Launching tactics without strategy is like sprinting fast without checking the map.",
+                    "id": "blk_dfeaf1b3",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Strategy picks the destination; tactics are the vehicles you use to get there.",
+                    "id": "blk_10da194a",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Strategy = Map (Who & Why); Tactics = Wheels (How & Where).",
+                    "id": "blk_de6fbe97",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A local bakery's strategy is becoming the go-to morning stop for busy commuters; its tactic is placing QR-code pre-order flyers at the train station.",
+                    "filename": null,
+                    "id": "blk_30acdee6",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Marketing strategy defines WHO you serve, WHAT problem you solve, and WHY customers should choose you over alternatives. Tactics are the visible actions you take—like TikTok videos, email newsletters, or billboards—to deliver that strategy. Launching tactics without strategy is like sprinting fast without checking the map.",
+                "example": "A local bakery's strategy is becoming the go-to morning stop for busy commuters; its tactic is placing QR-code pre-order flyers at the train station.",
+                "id": "u1_l1_c1",
+                "key_takeaway": "Strategy picks the destination; tactics are the vehicles you use to get there.",
+                "mnemonic": "Strategy = Map (Who & Why); Tactics = Wheels (How & Where).",
+                "title": "Strategy vs. Tactics"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "A 'need' is a fundamental human gap—like hunger, safety, or belonging. A 'want' is that need shaped by culture and personality, and a 'demand' is a want backed by the ability and willingness to pay. Great marketers do not invent needs from thin air; they uncover existing needs and frame their product as the smartest way to satisfy them.",
+                    "id": "blk_442c5abd",
+                    "type": "text"
+                  },
+                  {
+                    "content": "You cannot create a core human need, but you can channel it toward a specific solution.",
+                    "id": "blk_599e5da9",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Need = Spark, Want = Flavor, Demand = Wallet.",
+                    "id": "blk_a37744e2",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Everyone needs hydration (need); a runner might crave a zero-sugar electrolyte drink (want); when they buy a $3 bottle after a run, it becomes demand.",
+                    "filename": null,
+                    "id": "blk_ca5292ea",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "A 'need' is a fundamental human gap—like hunger, safety, or belonging. A 'want' is that need shaped by culture and personality, and a 'demand' is a want backed by the ability and willingness to pay. Great marketers do not invent needs from thin air; they uncover existing needs and frame their product as the smartest way to satisfy them.",
+                "example": "Everyone needs hydration (need); a runner might crave a zero-sugar electrolyte drink (want); when they buy a $3 bottle after a run, it becomes demand.",
+                "id": "u1_l1_c2",
+                "key_takeaway": "You cannot create a core human need, but you can channel it toward a specific solution.",
+                "mnemonic": "Need = Spark, Want = Flavor, Demand = Wallet.",
+                "title": "Needs, Wants, and Demands"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Customers rarely buy a product just for its specs—they buy the outcome or relief it creates in their lives. A sharp value proposition clearly states the specific benefit, who it is for, and what makes it better or different from doing nothing. Perceived value must comfortably exceed the price and effort required to buy.",
+                    "id": "blk_4d25ffbc",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Value is measured in customer outcomes gained minus friction and cost.",
+                    "id": "blk_59b690ea",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Outcome Over Objects: People buy the 'after' photo, not the camera.",
+                    "id": "blk_d579fde5",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Instead of '100GB cloud storage,' Dropbox won early users with 'Your files, anywhere, automatically synced without emailing yourself.'",
+                    "filename": null,
+                    "id": "blk_6ebdd43e",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Customers rarely buy a product just for its specs—they buy the outcome or relief it creates in their lives. A sharp value proposition clearly states the specific benefit, who it is for, and what makes it better or different from doing nothing. Perceived value must comfortably exceed the price and effort required to buy.",
+                "example": "Instead of '100GB cloud storage,' Dropbox won early users with 'Your files, anywhere, automatically synced without emailing yourself.'",
+                "id": "u1_l1_c3",
+                "key_takeaway": "Value is measured in customer outcomes gained minus friction and cost.",
+                "mnemonic": "Outcome Over Objects: People buy the 'after' photo, not the camera.",
+                "title": "The Value Proposition"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Reels and Google Ads are execution channels (tactics). A real strategy first clarifies target audience, core problem, and differentiated value before picking channels.",
+                "hint": "Think about the difference between the map and the wheels.",
+                "id": "u1_l1_e1",
+                "media": null,
+                "misconception_note": "Beginners often equate 'marketing' with posting on social media, skipping the foundational decisions that make those posts convert.",
+                "options": [
+                  "Instagram Reels and Google Ads cannot be used together in the same quarter.",
+                  "Posting Reels and running ads are tactics, not a strategy defining who the customer is and why they should buy.",
+                  "Three Reels a day is too low a volume to generate brand awareness.",
+                  "Google Ads only work for business-to-business software companies."
+                ],
+                "prompt": "A founder says, 'Our marketing strategy is to post three Instagram Reels a day and run Google Ads.' What is flawed about this statement?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "demand",
+                  "willingness"
+                ],
+                "explanation": "Wants are aspirations, whereas demand requires both desire and purchasing power/willingness to buy.",
+                "hint": "Recall the mnemonic: Need = Spark, Want = Flavor, ___ = Wallet.",
+                "id": "u1_l1_e2",
+                "media": null,
+                "misconception_note": "Surveys showing people 'love' an idea often fail in real launches because liking something (want) is not the same as paying for it (demand).",
+                "prompt": "Complete the core distinction between wants and market demand.",
+                "sentence_parts": [
+                  "A human want only turns into real market ",
+                  " when the customer also has the ",
+                  " to pay for it."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "demand",
+                  "willingness",
+                  "hype",
+                  "awareness",
+                  "inventory"
+                ]
+              },
+              {
+                "explanation": "Connecting abstract terms to everyday examples locks in how customer motivation leads to positioning and then to channel tactics.",
+                "hint": "Look for the concrete outcome versus the promotional channel.",
+                "id": "u1_l1_e3",
+                "media": null,
+                "misconception_note": "Watch out for mixing up a Value Proposition (the promised outcome) with a Tactic (the promotional activity).",
+                "pairs": [
+                  {
+                    "left": "Core Need",
+                    "right": "Getting reliable transportation to work"
+                  },
+                  {
+                    "left": "Specific Want",
+                    "right": "Riding a lightweight electric folding bike"
+                  },
+                  {
+                    "left": "Tactic",
+                    "right": "Sponsoring a local cycling podcast"
+                  },
+                  {
+                    "left": "Value Proposition",
+                    "right": "Cut a 45-minute train commute to 15 minutes with zero parking fees"
+                  }
+                ],
+                "prompt": "Match each marketing term to its concrete example.",
+                "type": "match_pairs"
+              },
+              {
+                "correction": "tap into existing basic human needs and shape wants toward a better solution",
+                "explanation": "Basic needs (belonging, status, convenience, safety) already exist inside people. Marketing succeeds by linking a product to those deep existing drivers.",
+                "flawed_segment": "invent brand-new basic human needs",
+                "hint": "Can a marketer invent hunger or the desire for safety?",
+                "id": "u1_l1_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Movies often portray advertisers as hypnotists creating needs from scratch, but trying to sell something tied to zero existing human need almost always fails.",
+                "prompt": "Evaluate this common marketing claim.",
+                "statement": "Great marketers invent brand-new basic human needs so customers will feel forced to buy unfamiliar products.",
+                "type": "true_false_spot"
+              },
+              {
+                "category": "practice",
+                "estimated_minutes": 4,
+                "expected_output": "A single, jargon-free sentence emphasizing who benefits and what changes in their daily life.",
+                "explanation": "Forcing yourself to ask 'So what?' trains your brain to translate internal product specs into external customer value.",
+                "hint": null,
+                "id": "u1_l1_e5",
+                "instruction": "Pick any product you use daily (such as a backpack, notes app, or coffee shop) and rewrite a boring feature-only description into a sharp outcome-focused value proposition.",
+                "language": null,
+                "media": null,
+                "misconception_note": "Avoid vague buzzwords like 'high-quality' or 'innovative'—specific outcomes are far more believable and memorable.",
+                "prompt": "Value Proposition Upgrade Drill",
+                "starter_code": null,
+                "steps": [
+                  "Write down 2 raw features of the product (e.g., 'waterproof zipper, 20L capacity').",
+                  "Ask 'So what?' for each feature until you uncover the real-life relief or outcome for a specific person.",
+                  "Combine them into one crisp sentence: 'For [specific person], [product] delivers [concrete outcome] without [common headache].'"
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "Needs, wants, and real value propositions",
+          "title": "Value Before Volume",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Saying 'our product is for everyone' usually means your message resonates with no one. Segmentation splits a broad market into distinct groups that share similar problems, habits, or buying triggers. Useful segments go beyond age and gender (demographics) to include behaviors, jobs-to-be-done, and values (psychographics).",
+                    "id": "blk_ea3dce29",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Segmenting by shared problems and behaviors beats guessing by age alone.",
+                    "id": "blk_2eaa4160",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Don't sell to 'everyone'—slice the pie by pain.",
+                    "id": "blk_defbd1c4",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A fitness app splits users not just by age, but into 'post-injury rehabbers,' 'busy parents with 15 minutes,' and 'marathon trackers.'",
+                    "filename": null,
+                    "id": "blk_62c64a57",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Saying 'our product is for everyone' usually means your message resonates with no one. Segmentation splits a broad market into distinct groups that share similar problems, habits, or buying triggers. Useful segments go beyond age and gender (demographics) to include behaviors, jobs-to-be-done, and values (psychographics).",
+                "example": "A fitness app splits users not just by age, but into 'post-injury rehabbers,' 'busy parents with 15 minutes,' and 'marathon trackers.'",
+                "id": "u1_l2_c1",
+                "key_takeaway": "Segmenting by shared problems and behaviors beats guessing by age alone.",
+                "mnemonic": "Don't sell to 'everyone'—slice the pie by pain.",
+                "title": "Segmentation: Divide the Crowd"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "After mapping segments, Targeting means deliberately choosing one or two segments to focus on first—and saying 'not yet' to the rest. A great initial target segment has urgent pain, budget to spend, and an easy way for you to reach them. Small brands win by dominating a narrow beachhead before expanding.",
+                    "id": "blk_71aafa6c",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Targeting is about focus and sacrifice: saying no to weak fits unlocks growth with best fits.",
+                    "id": "blk_2684cc81",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Bowling Pin Rule: Knock down the lead pin first so the rest fall later.",
+                    "id": "blk_18e591d5",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Facebook started exclusively at Harvard University before expanding to other colleges and eventually the general public.",
+                    "filename": null,
+                    "id": "blk_e923664f",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "After mapping segments, Targeting means deliberately choosing one or two segments to focus on first—and saying 'not yet' to the rest. A great initial target segment has urgent pain, budget to spend, and an easy way for you to reach them. Small brands win by dominating a narrow beachhead before expanding.",
+                "example": "Facebook started exclusively at Harvard University before expanding to other colleges and eventually the general public.",
+                "id": "u1_l2_c2",
+                "key_takeaway": "Targeting is about focus and sacrifice: saying no to weak fits unlocks growth with best fits.",
+                "mnemonic": "Bowling Pin Rule: Knock down the lead pin first so the rest fall later.",
+                "title": "Targeting: Pick Your Best Fight"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Positioning is the unique space your brand occupies in the customer's mind compared to competitors. It answers: 'Why choose you instead of the giant brand or a cheaper knockoff?' Strong positioning anchors on one clear differentiator—like speed, simplicity, craftsmanship, or status—rather than trying to claim you are 'both the cheapest and most luxurious.'",
+                    "id": "blk_f631f8dd",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Positioning is not what you do to a product; it is what you establish in the buyer's mind.",
+                    "id": "blk_9cbf6e70",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "S-T-P = Slice (Segment), Select (Target), Stand Out (Position).",
+                    "id": "blk_6e1fed9f",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Volvo owns 'safety' in car buyers' minds, while Tesla owns 'electric performance and software.'",
+                    "filename": null,
+                    "id": "blk_27c288c5",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Positioning is the unique space your brand occupies in the customer's mind compared to competitors. It answers: 'Why choose you instead of the giant brand or a cheaper knockoff?' Strong positioning anchors on one clear differentiator—like speed, simplicity, craftsmanship, or status—rather than trying to claim you are 'both the cheapest and most luxurious.'",
+                "example": "Volvo owns 'safety' in car buyers' minds, while Tesla owns 'electric performance and software.'",
+                "id": "u1_l2_c3",
+                "key_takeaway": "Positioning is not what you do to a product; it is what you establish in the buyer's mind.",
+                "mnemonic": "S-T-P = Slice (Segment), Select (Target), Stand Out (Position).",
+                "title": "Positioning: Own One Word in the Mind"
+              }
+            ],
+            "exercises": [
+              {
+                "explanation": "You must map the landscape (Segment) before picking who to serve (Target), and you must know who you serve before deciding how to stand out to them (Position) and writing ads.",
+                "hint": "Follow the acronym S-T-P, ending with execution.",
+                "id": "u1_l2_e1",
+                "items": [
+                  "Group a broad market into distinct clusters with shared needs (Segmentation)",
+                  "Evaluate cluster size and urgency to select one primary audience (Targeting)",
+                  "Craft a distinct value angle against competitors in that audience's mind (Positioning)",
+                  "Design ad creative and landing pages tailored to that angle (Execution)"
+                ],
+                "media": null,
+                "misconception_note": "Teams often jump straight to writing slogans (Positioning or Execution) before agreeing on which exact segment they are trying to win.",
+                "prompt": "Order the STP strategic sequence from broad market exploration to sharp mental differentiation.",
+                "type": "order_sequence"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Focusing sharply on medical students and lecture-to-flashcard speed solves an urgent, specific problem where giant generic tools feel clunky.",
+                "hint": "Which option picks a narrow beachhead with a clear outcome?",
+                "id": "u1_l2_e2",
+                "media": null,
+                "misconception_note": "Being 'a cheaper version of the market leader' rarely wins because customers distrust low-price clones and incumbents can cut prices too.",
+                "options": [
+                  "The best note-taking app for anyone who wants to write things down faster and cheaper.",
+                  "Built exclusively for medical students to turn messy lecture slides into spaced-repetition flashcards in 30 seconds.",
+                  "An all-in-one workspace with unlimited folders, AI chat, calendars, and project boards for global teams.",
+                  "A slightly cheaper version of Notion with extra color themes."
+                ],
+                "prompt": "A new note-taking app wants to compete with Notion and Apple Notes. Which positioning statement is strongest?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "demographics",
+                  "behavioral"
+                ],
+                "explanation": "Two 28-year-olds in the same city can have completely opposite buying motivations; behavioral and needs-based segmentation predicts what they will actually buy.",
+                "hint": "Contrast surface stats with action-based drivers.",
+                "id": "u1_l2_e3",
+                "media": null,
+                "misconception_note": "Demographics are easy to pull from spreadsheets, so beginners rely on them too heavily even when they do not explain why someone buys.",
+                "prompt": "Complete the insight on why behavioral segmentation often outperforms simple demographics.",
+                "sentence_parts": [
+                  "Grouping buyers solely by age or zip code relies on ",
+                  ", whereas grouping them by habits, urgency, and goals captures ",
+                  " drivers of purchase."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "demographics",
+                  "behavioral",
+                  "geographic",
+                  "accidental",
+                  "seasonal"
+                ]
+              },
+              {
+                "correction": null,
+                "explanation": "Focusing on a tight beachhead makes referrals easier ('Oh, you're a freelance designer? You have to try this tool!') and keeps acquisition costs lower.",
+                "flawed_segment": null,
+                "hint": "Think about the Bowling Pin Rule.",
+                "id": "u1_l2_e4",
+                "is_true": true,
+                "media": null,
+                "misconception_note": "Founders fear narrowing their target will shrink revenue, when in reality broad, watered-down messaging shrinks conversion rates to near zero.",
+                "prompt": "Check the accuracy of this positioning claim.",
+                "statement": "Strong positioning means narrowing your focus to one clear audience first so your message hits harder and word-of-mouth spreads faster.",
+                "type": "true_false_spot"
+              },
+              {
+                "explanation": "Segmentation maps options, Targeting commits to a choice, and Positioning defines the memorable promise for that chosen group.",
+                "hint": "Map -> Choice -> Promise.",
+                "id": "u1_l2_e5",
+                "media": null,
+                "misconception_note": "Keep Targeting (who you pick) separate from Positioning (what unique promise you make to them).",
+                "pairs": [
+                  {
+                    "left": "Discovering dog owners split into 'budget kibble buyers' and 'organic pet parents'",
+                    "right": "Segmentation"
+                  },
+                  {
+                    "left": "Deciding to launch exclusively for urban 'organic pet parents' first",
+                    "right": "Targeting"
+                  },
+                  {
+                    "left": "Claiming 'Human-grade fresh dog meals delivered weekly with vet-approved recipes'",
+                    "right": "Positioning"
+                  }
+                ],
+                "prompt": "Match each real-world scenario to the STP stage it represents.",
+                "type": "match_pairs"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "lesson",
+          "order_index": 2,
+          "subtitle": "Segmentation, targeting, and positioning",
+          "title": "STP: Choosing Your Arena",
+          "xp_reward": 25
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Once STP sets your target and positioning, you bring it to life through the Marketing Mix—Product, Price, Place, and Promotion. Every 'P' silently signals your brand positioning: high price paired with luxury packaging and exclusive boutiques whispers prestige, while simple packaging in bulk warehouse clubs whispers smart value.",
+                    "id": "blk_3d180f61",
+                    "type": "text"
+                  },
+                  {
+                    "content": "If one of the 4 Ps contradicts the other three, customers feel confused and walk away.",
+                    "id": "blk_74ffe76f",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "4 Ps Harmony: What (Product), Worth (Price), Where (Place), Word (Promotion).",
+                    "id": "blk_fed3982b",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Apple's minimalist hardware (Product), premium pricing (Price), sleek flagship stores (Place), and clean cinematic ads (Promotion) all reinforce 'effortless premium design.'",
+                    "filename": null,
+                    "id": "blk_02993083",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Once STP sets your target and positioning, you bring it to life through the Marketing Mix—Product, Price, Place, and Promotion. Every 'P' silently signals your brand positioning: high price paired with luxury packaging and exclusive boutiques whispers prestige, while simple packaging in bulk warehouse clubs whispers smart value.",
+                "example": "Apple's minimalist hardware (Product), premium pricing (Price), sleek flagship stores (Place), and clean cinematic ads (Promotion) all reinforce 'effortless premium design.'",
+                "id": "u1_l3_c1",
+                "key_takeaway": "If one of the 4 Ps contradicts the other three, customers feel confused and walk away.",
+                "mnemonic": "4 Ps Harmony: What (Product), Worth (Price), Where (Place), Word (Promotion).",
+                "title": "The 4 Ps Must Tell One Story"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "New marketers often assume pricing is just 'cost + 20% markup.' In reality, Price is a powerful positioning lever. Charging too little for a premium service can actually hurt sales because buyers suspect low quality, while premium pricing paired with strong proof can increase perceived value.",
+                    "id": "blk_2c8834ba",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Price communicates value and filters who you attract—it is never just a math formula.",
+                    "id": "blk_8363503a",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Price is a loud signal: Too cheap can scream 'risky.'",
+                    "id": "blk_b9541cd0",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A B2B cybersecurity consultant charging $40/hour looks suspiciously amateur to enterprise clients compared to a firm charging $3,500 per audit.",
+                    "filename": null,
+                    "id": "blk_f75ec1dc",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "New marketers often assume pricing is just 'cost + 20% markup.' In reality, Price is a powerful positioning lever. Charging too little for a premium service can actually hurt sales because buyers suspect low quality, while premium pricing paired with strong proof can increase perceived value.",
+                "example": "A B2B cybersecurity consultant charging $40/hour looks suspiciously amateur to enterprise clients compared to a firm charging $3,500 per audit.",
+                "id": "u1_l3_c2",
+                "key_takeaway": "Price communicates value and filters who you attract—it is never just a math formula.",
+                "mnemonic": "Price is a loud signal: Too cheap can scream 'risky.'",
+                "title": "Price Signals Quality, Not Just Cost"
+              }
+            ],
+            "exercises": [
+              {
+                "explanation": "Product covers features/warranty, Price covers monetization and tiers, Place covers distribution access, and Promotion covers communication and persuasion.",
+                "hint": "Place = point of purchase/distribution; Promotion = spreading the word.",
+                "id": "u1_l3_e1",
+                "media": null,
+                "misconception_note": "Learners often confuse 'Place' (where customers buy/access the product) with 'Promotion' (where ads are shown).",
+                "pairs": [
+                  {
+                    "left": "Adding a 2-year battery warranty and spill-proof lid",
+                    "right": "Product"
+                  },
+                  {
+                    "left": "Offering a $19/month subscription vs. a $199 annual plan",
+                    "right": "Price"
+                  },
+                  {
+                    "left": "Selling exclusively through campus bookstores and your website",
+                    "right": "Place"
+                  },
+                  {
+                    "left": "Partnering with college YouTubers for back-to-school reviews",
+                    "right": "Promotion"
+                  }
+                ],
+                "prompt": "Match each business decision to the correct element of the 4 Ps.",
+                "type": "match_pairs"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Distribution ('Place') shapes brand perception. Selling a $95 luxury serum in a discount dollar bin destroys trust and clashes with the rest of the 4 Ps.",
+                "hint": "Look at where the customer physically encounters and buys the bottle.",
+                "id": "u1_l3_e2",
+                "media": null,
+                "misconception_note": "Expanding into 'every possible retail store' sounds smart for volume, but the wrong distribution channel can wreck premium positioning.",
+                "options": [
+                  "Promotion mismatch: glossy magazines do not reach skincare buyers.",
+                  "Place mismatch: discount bins contradict the luxury, organic positioning set by Product and Price.",
+                  "Product mismatch: recycled glass breaks too easily during shipping.",
+                  "Price mismatch: $95 is too inexpensive for organic ingredients."
+                ],
+                "prompt": "A handmade organic skincare brand prices its serum at $95, uses recycled glass bottles, and runs glossy magazine ads—but sells it in clearance bins at discount dollar stores. Which Marketing Mix mistake is happening?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "buys",
+                  "distribution"
+                ],
+                "explanation": "Place is all about distribution channels and purchase convenience, and it must match the customer's expectations for the brand.",
+                "hint": "Think about the path of purchase and delivery.",
+                "id": "u1_l3_e3",
+                "media": null,
+                "misconception_note": "Even purely digital products have a 'Place'—such as the Apple App Store, direct web checkout, or enterprise sales reps.",
+                "prompt": "Fill in the gap connecting STP strategy to the 4 Ps.",
+                "sentence_parts": [
+                  "Because 'Place' refers to how and where a customer ",
+                  " the product, choosing an exclusive boutique over a mass marketplace is a ",
+                  " choice that reinforces premium positioning."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "buys",
+                  "distribution",
+                  "ignores",
+                  "manufacturing",
+                  "accounting"
+                ]
+              },
+              {
+                "correction": "buyers evaluate perceived value relative to price, and ultra-low prices can trigger quality doubts",
+                "explanation": "Customers happily pay more when they trust the outcome, convenience, or status—otherwise luxury brands, boutique gyms, and name-brand tools wouldn't exist.",
+                "flawed_segment": "buyers universally pick the cheapest option",
+                "hint": "Do people always buy the cheapest headphones or the cheapest dentist?",
+                "id": "u1_l3_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Competing purely on low price drags small businesses into a race to the bottom where giant competitors with economies of scale always win.",
+                "prompt": "Spot whether this pricing principle holds true.",
+                "statement": "Lowering your price below every competitor is always the safest way to win more customers because buyers universally pick the cheapest option.",
+                "type": "true_false_spot"
+              },
+              {
+                "category": "practice",
+                "estimated_minutes": 5,
+                "expected_output": "Four aligned decisions where Product, Price, Place, and Promotion all serve exam-week students seamlessly.",
+                "explanation": "Building a cohesive 4 Ps blueprint trains you to check whether your pricing, location, and message reinforce the exact same customer promise.",
+                "hint": null,
+                "id": "u1_l3_e5",
+                "instruction": "Design a mini 4 Ps blueprint for a fictional 'Study-Focus Matcha Drink' targeted at tired university students during exam week.",
+                "language": null,
+                "media": null,
+                "misconception_note": "Make sure your 'Place' isn't vague like 'online'—pick exact moments and venues where the target segment already shops.",
+                "prompt": "4 Ps Alignment Audit",
+                "starter_code": null,
+                "steps": [
+                  "Define Product: Name 1 core feature that directly beats jittery energy drinks (e.g., L-theanine calm focus, zero crash).",
+                  "Define Price: Pick a student-realistic price point and explain why it fits.",
+                  "Define Place: Pick 2 high-traffic campus locations or channels where students buy right before studying.",
+                  "Define Promotion: Sketch 1 launch idea that gets students to try their first can during finals week."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/2e6c40ff-6ca3-4315-8990-9428c8af704d.jpg",
+          "level_type": "practice",
+          "order_index": 3,
+          "subtitle": "Hands-on positioning and mix drills",
+          "title": "The 4 Ps in Action",
+          "xp_reward": 30
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Every healthy marketing plan flows in one disciplined direction. First, uncover a real customer need and value outcome. Second, use STP to slice the market, commit to a beachhead target, and claim a sharp mental position. Third, align Product, Price, Place, and Promotion so every touchpoint tells the same story.",
+                    "id": "blk_a592f1a3",
+                    "type": "text"
+                  },
+                  {
+                    "content": "When a campaign flops, trace backward up the chain: Tactics -> 4 Ps -> STP -> Core Value.",
+                    "id": "blk_7bc8615d",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Root Cause Rule: Ads fail at the bottom when strategy is blurry at the top.",
+                    "id": "blk_a2a0ea12",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "If clicks are expensive and conversions are zero, changing button colors rarely helps—re-tightening who you target and what outcome you promise usually fixes it.",
+                    "filename": null,
+                    "id": "blk_9d42e3ae",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Every healthy marketing plan flows in one disciplined direction. First, uncover a real customer need and value outcome. Second, use STP to slice the market, commit to a beachhead target, and claim a sharp mental position. Third, align Product, Price, Place, and Promotion so every touchpoint tells the same story.",
+                "example": "If clicks are expensive and conversions are zero, changing button colors rarely helps—re-tightening who you target and what outcome you promise usually fixes it.",
+                "id": "u1_l4_c1",
+                "key_takeaway": "When a campaign flops, trace backward up the chain: Tactics -> 4 Ps -> STP -> Core Value.",
+                "mnemonic": "Root Cause Rule: Ads fail at the bottom when strategy is blurry at the top.",
+                "title": "The Strategy Chain: Value -> STP -> 4 Ps"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Great strategists act like doctors: instead of prescribing 'more ads' for every symptom, they inspect whether the bottleneck is weak demand, vague positioning, or a misaligned 4 Ps mix. Fixing the root bottleneck multiplies the impact of every tactic you run afterward.",
+                    "id": "blk_22faa138",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Amplifying a broken strategy with bigger ad spend only burns budget faster.",
+                    "id": "blk_caa54a24",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Fix the leak before turning up the faucet.",
+                    "id": "blk_044ecc3d",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A meal-prep brand getting website visitors but zero checkouts had a Price/Product clarity gap—customers didn't realize one box covered 5 lunches, making $65 look steep until reframed as '$13 per fresh lunch.'",
+                    "filename": null,
+                    "id": "blk_b4ec35a4",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Great strategists act like doctors: instead of prescribing 'more ads' for every symptom, they inspect whether the bottleneck is weak demand, vague positioning, or a misaligned 4 Ps mix. Fixing the root bottleneck multiplies the impact of every tactic you run afterward.",
+                "example": "A meal-prep brand getting website visitors but zero checkouts had a Price/Product clarity gap—customers didn't realize one box covered 5 lunches, making $65 look steep until reframed as '$13 per fresh lunch.'",
+                "id": "u1_l4_c2",
+                "key_takeaway": "Amplifying a broken strategy with bigger ad spend only burns budget faster.",
+                "mnemonic": "Fix the leak before turning up the faucet.",
+                "title": "Diagnosing Hidden Bottlenecks"
+              }
+            ],
+            "exercises": [
+              {
+                "explanation": "Working top-down ensures tactics amplify a validated value proposition and coherent 4 Ps rather than amplifying confusion.",
+                "hint": "Start with customer pain and end with ads/outreach.",
+                "id": "u1_l4_e1",
+                "items": [
+                  "Validate an urgent customer need and desired outcome (Value Discovery)",
+                  "Segment the market and pick one high-urgency beachhead audience (Targeting)",
+                  "Define the single clearest differentiator in the buyer's mind (Positioning)",
+                  "Align Product, Price, Place, and Promotion around that promise (4 Ps)",
+                  "Launch targeted ads, content, and outreach (Tactics)"
+                ],
+                "media": null,
+                "misconception_note": "Jumping straight from an idea to step 5 (Tactics) is the single most expensive mistake early-stage businesses make.",
+                "prompt": "Arrange the full Unit 1 strategic build from foundational insight to final campaign rollout.",
+                "type": "order_sequence"
+              },
+              {
+                "correct_index": 2,
+                "explanation": "SleepWell suffers from all three Unit 1 errors: no target segment ('anyone'), feature-heavy instead of outcome value ('foam density'), and broken Place ('obscure wholesale portal'). Fixing STP, outcome value, and Place resolves the root problem.",
+                "hint": "Look for the option that repairs Targeting, Value Proposition, and Place together.",
+                "id": "u1_l4_e2",
+                "media": null,
+                "misconception_note": "Turning up ad spend or adding product variations cannot rescue unclear positioning and hard-to-buy distribution.",
+                "options": [
+                  "Triple the daily ad budget so more people see the patent-pending foam specs.",
+                  "Drop the price to $19 to compete with standard department-store pillows.",
+                  "Re-target a specific high-pain segment (e.g., side-sleeping snorers), shift copy to restful-sleep outcomes, and sell via a trustworthy direct website.",
+                  "Add 12 new pillow colors to give 'anyone who sleeps' more options."
+                ],
+                "prompt": "Case Study: 'SleepWell' launches a $240 smart pillow marketed to 'anyone who sleeps,' with ads bragging about 'patent-pending foam density' and sells only on an obscure wholesale portal. Sales are near zero. What is the BEST first fix?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "tactics",
+                  "positioning"
+                ],
+                "explanation": "Traffic tactics bring eyeballs, but clear positioning and a coherent Marketing Mix turn eyeballs into buyers.",
+                "hint": "Recall: Fix the leak (strategy/message) before turning up the faucet (ads).",
+                "id": "u1_l4_e3",
+                "media": null,
+                "misconception_note": "Blaming the ad platform algorithm is tempting, yet weak conversion rates usually trace back to unclear value or audience mismatch.",
+                "prompt": "Complete this diagnostic principle for rescuing underperforming launches.",
+                "sentence_parts": [
+                  "When a product gets traffic but fails to convert, pouring more money into ",
+                  " only accelerates losses until you sharpen your ",
+                  " and align the 4 Ps."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "tactics",
+                  "positioning",
+                  "logos",
+                  "discounts",
+                  "warehouses"
+                ]
+              },
+              {
+                "correction": "Price is a strategic positioning lever that signals quality and shapes perceived value",
+                "explanation": "While costs set a floor so you do not lose money, market positioning and perceived customer value determine how high you can—and should—price.",
+                "flawed_segment": "Price is strictly an accounting calculation",
+                "hint": "Think back to Level 3's lesson on Price as a signal.",
+                "id": "u1_l4_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Cost-plus pricing ignores what the outcome is actually worth to the buyer and often leaves massive value on the table.",
+                "prompt": "Boss Check: Spot whether this strategic claim is sound or flawed.",
+                "statement": "Because Price is strictly an accounting calculation based on manufacturing cost, marketers should never change price to influence how premium a brand feels.",
+                "type": "true_false_spot"
+              },
+              {
+                "explanation": "Recognizing the exact symptom-to-cause link turns you from someone guessing at random fixes into a disciplined marketing strategist.",
+                "hint": "Pair each symptom with the specific framework from Levels 1–3.",
+                "id": "u1_l4_e5",
+                "media": null,
+                "misconception_note": "Every symptom has a distinct upstream fix—never treat a targeting failure with a discount coupon.",
+                "pairs": [
+                  {
+                    "left": "Customers say 'Sounds cool, what do you actually do?'",
+                    "right": "Unclear Value Proposition"
+                  },
+                  {
+                    "left": "Message feels generic because it tries to please teens, retirees, and CEOs",
+                    "right": "Missing Segmentation & Targeting"
+                  },
+                  {
+                    "left": "Luxury watch ads link to a glitchy bargain-bin checkout page",
+                    "right": "4 Ps Alignment Failure (Place)"
+                  },
+                  {
+                    "left": "Team debates TikTok vs. LinkedIn before knowing who the buyer is",
+                    "right": "Putting Tactics Before Strategy"
+                  }
+                ],
+                "prompt": "Match each launch symptom to the Unit 1 root cause you should inspect first.",
+                "type": "match_pairs"
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 4,
+          "subtitle": "Diagnose and fix real launch plans",
+          "title": "Strategy Architect Boss",
+          "xp_reward": 50
+        }
+      ],
+      "order_index": 1,
+      "title": "Foundations of Marketing Strategy"
+    },
+    {
+      "building_type": "atelier",
+      "color_theme": "blue",
+      "description": "Connect your positioning to the right media channels and craft messages that turn passive scrollers into loyal advocates.",
+      "learning_objectives": [
+        "Balance Owned, Earned, and Paid media to reduce dependency on rising ad costs.",
+        "Write benefit-driven messaging focused on customer transformation rather than feature lists.",
+        "Map content formats to specific stages of buyer awareness."
+      ],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "A feature is what your product has or does, like a 12-hour battery. A benefit is what that feature enables, like working from a cafe without hunting for an outlet. The deepest level—transformation—is who the buyer becomes, such as a calm, location-free creator who never misses a deadline.",
+                    "id": "blk_470f018c",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Customers do not buy product specs; they buy a better version of their own life or work.",
+                    "id": "blk_221d35f6",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "FAB to Hero: Feature (what it is) -> Advantage (what it does) -> Benefit/Transformation (who the customer becomes).",
+                    "id": "blk_ce7389a1",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Apple's classic iPod pitch did not lead with '5GB of flash storage' (feature); it promised '1,000 songs in your pocket' (tangible life transformation).",
+                    "filename": null,
+                    "id": "blk_1446b1d9",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "A feature is what your product has or does, like a 12-hour battery. A benefit is what that feature enables, like working from a cafe without hunting for an outlet. The deepest level—transformation—is who the buyer becomes, such as a calm, location-free creator who never misses a deadline.",
+                "example": "Apple's classic iPod pitch did not lead with '5GB of flash storage' (feature); it promised '1,000 songs in your pocket' (tangible life transformation).",
+                "id": "u2_l1_c1",
+                "key_takeaway": "Customers do not buy product specs; they buy a better version of their own life or work.",
+                "mnemonic": "FAB to Hero: Feature (what it is) -> Advantage (what it does) -> Benefit/Transformation (who the customer becomes).",
+                "title": "Features vs. Benefits vs. Transformation"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Weak brands cast themselves as the hero and brag about their awards. Strong brands cast the customer as the hero facing a frustrating obstacle, while the brand acts as the trusted guide with a clear plan. When buyers see themselves in the story, attention turns into emotional trust.",
+                    "id": "blk_2e32f3e3",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Make your customer the hero of the story and position your brand as the guide.",
+                    "id": "blk_04e8d90f",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Yoda Rule: You are Yoda, not Luke—equip the hero with a lightsaber and a plan.",
+                    "id": "blk_5cf5df51",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A running shoe ad opens with a runner struggling through shin splints at 6 AM (hero's pain), introduces a gait-scanning fitting tool (guide's plan), and ends with them crossing a 10K finish line.",
+                    "filename": null,
+                    "id": "blk_423214e6",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Weak brands cast themselves as the hero and brag about their awards. Strong brands cast the customer as the hero facing a frustrating obstacle, while the brand acts as the trusted guide with a clear plan. When buyers see themselves in the story, attention turns into emotional trust.",
+                "example": "A running shoe ad opens with a runner struggling through shin splints at 6 AM (hero's pain), introduces a gait-scanning fitting tool (guide's plan), and ends with them crossing a 10K finish line.",
+                "id": "u2_l1_c2",
+                "key_takeaway": "Make your customer the hero of the story and position your brand as the guide.",
+                "mnemonic": "Yoda Rule: You are Yoda, not Luke—equip the hero with a lightsaber and a plan.",
+                "title": "The Hero's Journey in Brand Storytelling"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "A stranger who does not yet recognize their problem will ignore a hard sales pitch. As buyers move from Problem-Aware to Solution-Aware to Product-Aware, your content format must shift from educational hooks to comparisons and finally to risk-free offers.",
+                    "id": "blk_c57028e5",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Deliver the right message format for the buyer's current stage of awareness instead of pitching cold.",
+                    "id": "blk_bacc15c7",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Learn -> Compare -> Commit: Teach early, contrast in the middle, prove and invite at the end.",
+                    "id": "blk_a1527c94",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A skincare brand uses short myth-busting Reels for Unaware scrollers, dermatologist ingredient guides for Solution-Aware readers, and 30-day guarantee testimonials for Product-Aware shoppers.",
+                    "filename": null,
+                    "id": "blk_c68686eb",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "A stranger who does not yet recognize their problem will ignore a hard sales pitch. As buyers move from Problem-Aware to Solution-Aware to Product-Aware, your content format must shift from educational hooks to comparisons and finally to risk-free offers.",
+                "example": "A skincare brand uses short myth-busting Reels for Unaware scrollers, dermatologist ingredient guides for Solution-Aware readers, and 30-day guarantee testimonials for Product-Aware shoppers.",
+                "id": "u2_l1_c3",
+                "key_takeaway": "Deliver the right message format for the buyer's current stage of awareness instead of pitching cold.",
+                "mnemonic": "Learn -> Compare -> Commit: Teach early, contrast in the middle, prove and invite at the end.",
+                "title": "Matching Content to Buyer Awareness"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Option B focuses on the lived outcome—reclaiming Sunday evenings and eating healthy without stress—rather than technical specs, feature lists, or self-congratulatory awards.",
+                "hint": "Ask yourself: which headline describes what the buyer's life looks like after using the app?",
+                "id": "u2_l1_e1",
+                "media": null,
+                "misconception_note": "Marketers often mistake a long list of capabilities (Option C) or awards (Option D) for persuasive value, but buyers care first about how their daily frustration disappears.",
+                "options": [
+                  "Built with React Native and 250+ customizable SQL-backed recipe filters.",
+                  "Reclaim your Sunday evenings and put healthy dinners on the table in 15 minutes.",
+                  "Now featuring grocery-list syncing, macro counters, and dark mode.",
+                  "Awarded #1 Productivity Tool by Tech Digest three years running."
+                ],
+                "prompt": "A meal-prep app wants to upgrade its homepage headline. Which option best communicates customer transformation rather than a raw feature list?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "customer",
+                  "guide"
+                ],
+                "explanation": "Casting the customer as the hero creates immediate empathy, while positioning the brand as the experienced guide builds authority without sounding boastful.",
+                "hint": "Remember the Yoda Rule from the concept card.",
+                "id": "u2_l1_e2",
+                "media": null,
+                "misconception_note": "Many companies instinctively put their founder or product as the hero, which unintentionally competes with the customer for the spotlight.",
+                "prompt": "Complete the brand storytelling principle.",
+                "sentence_parts": [
+                  "In effective brand storytelling, the ",
+                  " is the hero facing a challenge, while the brand acts as the ",
+                  " offering a clear plan."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "customer",
+                  "guide",
+                  "founder",
+                  "competitor",
+                  "advertiser"
+                ]
+              },
+              {
+                "explanation": "Content works best when it answers the buyer's immediate mental question: 'Why is this happening?' -> 'Which approach fits me?' -> 'Can I trust this specific brand?'",
+                "hint": "Match early curiosity with education and late hesitation with proof.",
+                "id": "u2_l1_e3",
+                "media": null,
+                "misconception_note": "Sending a hard discount or case study to someone who barely realizes they have a problem feels pushy and gets scrolled past.",
+                "pairs": [
+                  {
+                    "left": "Problem-Aware (feels pain, no solution yet)",
+                    "right": "Educational blog post diagnosing why the problem happens"
+                  },
+                  {
+                    "left": "Solution-Aware (knows fixes exist, comparing options)",
+                    "right": "Side-by-side comparison guide of methods and trade-offs"
+                  },
+                  {
+                    "left": "Product-Aware (knows your brand, hesitant to buy)",
+                    "right": "Customer case study with free trial or money-back guarantee"
+                  }
+                ],
+                "prompt": "Match each buyer awareness stage to the most effective content format.",
+                "type": "match_pairs"
+              },
+              {
+                "correction": "Leading with a relatable problem or desired emotional outcome",
+                "explanation": "Cold scrollers decide within seconds whether a message is relevant to their life. Outcomes earn attention first; technical specifications justify the purchase later for detail-oriented buyers.",
+                "flawed_segment": "Listing as many technical specifications as possible",
+                "hint": "Think about how fast someone scrolls past a feed ad.",
+                "id": "u2_l1_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Creators who love their craft assume buyers care about every detail upfront, forgetting that specs only matter after the buyer cares about the result.",
+                "prompt": "Evaluate this copywriting claim.",
+                "statement": "Listing as many technical specifications as possible in your opening ad headline is the fastest way to hook cold social-media scrollers.",
+                "type": "true_false_spot"
+              },
+              {
+                "explanation": "Starting with the viewer's pain earns attention, the simple method creates hope, proof lowers skepticism, and the call to action converts interest into a next step.",
+                "hint": "Problem -> Plan -> Proof -> Action.",
+                "id": "u2_l1_e5",
+                "items": [
+                  "Hook the viewer with a relatable daily frustration",
+                  "Introduce the brand as a guide with a simple 3-step method",
+                  "Show social proof of a real customer achieving the outcome",
+                  "End with a clear, low-friction call to action"
+                ],
+                "media": null,
+                "misconception_note": "Placing your brand bio or call to action before establishing the problem causes viewers to tune out before they understand why they should care.",
+                "prompt": "Order these four story beats to structure a persuasive 30-second video ad from start to finish.",
+                "type": "order_sequence"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/1d5b65e6-c205-4008-aea9-4475c1deee61.jpg",
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "Storytelling and buyer psychology",
+          "title": "Features Tell, Outcomes Sell",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Every marketing channel fits into three buckets. Paid media rents immediate attention through ads and sponsorships. Owned media consists of assets you control directly—like your website, email list, and podcast. Earned media is attention people give you freely through word-of-mouth, press, and organic shares.",
+                    "id": "blk_45fd4327",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Paid buys speed, Owned builds permanent equity, and Earned builds unmatched credibility.",
+                    "id": "blk_b3e63f04",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "POE: Pay for speed, Own for stability, Earn for trust.",
+                    "id": "blk_ed4344da",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A boutique coffee roaster runs Instagram ads (Paid) to drive traffic to a brewing guide and newsletter signup (Owned), which subscribers love and forward to friends (Earned).",
+                    "filename": null,
+                    "id": "blk_9a948be5",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Every marketing channel fits into three buckets. Paid media rents immediate attention through ads and sponsorships. Owned media consists of assets you control directly—like your website, email list, and podcast. Earned media is attention people give you freely through word-of-mouth, press, and organic shares.",
+                "example": "A boutique coffee roaster runs Instagram ads (Paid) to drive traffic to a brewing guide and newsletter signup (Owned), which subscribers love and forward to friends (Earned).",
+                "id": "u2_l2_c1",
+                "key_takeaway": "Paid buys speed, Owned builds permanent equity, and Earned builds unmatched credibility.",
+                "mnemonic": "POE: Pay for speed, Own for stability, Earn for trust.",
+                "title": "Owned, Earned, and Paid Media Explained"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Relying 100% on paid ads or a single social algorithm is like building a house on rented land: if ad costs spike or an algorithm changes, your reach vanishes overnight. Moving audiences from rented platforms onto owned channels like email or SMS protects your margins and compounds over time.",
+                    "id": "blk_395171e7",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Never treat rented social reach or ad clicks as a permanent asset—always bridge them into owned channels.",
+                    "id": "blk_0de52deb",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Rent to Meet, Own to Keep.",
+                    "id": "blk_6703aed3",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "When a creator loses 70% of their organic reach after an app algorithm update, their weekly email newsletter still reaches 45,000 readers directly in their inbox.",
+                    "filename": null,
+                    "id": "blk_a51f13f7",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Relying 100% on paid ads or a single social algorithm is like building a house on rented land: if ad costs spike or an algorithm changes, your reach vanishes overnight. Moving audiences from rented platforms onto owned channels like email or SMS protects your margins and compounds over time.",
+                "example": "When a creator loses 70% of their organic reach after an app algorithm update, their weekly email newsletter still reaches 45,000 readers directly in their inbox.",
+                "id": "u2_l2_c2",
+                "key_takeaway": "Never treat rented social reach or ad clicks as a permanent asset—always bridge them into owned channels.",
+                "mnemonic": "Rent to Meet, Own to Keep.",
+                "title": "The Rented-Land Trap"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "The smartest marketers do not treat Owned, Earned, and Paid as silos; they link them into a flywheel. Strong Owned content fuels Paid ads that perform better, while great customer experiences spark Earned shares that lower future ad costs.",
+                    "id": "blk_925aaec9",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Channel synergy happens when Paid amplifies your best Owned stories to trigger Earned advocacy.",
+                    "id": "blk_8bbbab99",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Spark (Paid) -> Home (Owned) -> Wildfire (Earned).",
+                    "id": "blk_a894de80",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Instead of boosting a bland product photo, a backpack brand puts Paid budget behind a viral customer durability test (Earned) linking to a custom pack-finder quiz (Owned).",
+                    "filename": null,
+                    "id": "blk_0dfe0ed4",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "The smartest marketers do not treat Owned, Earned, and Paid as silos; they link them into a flywheel. Strong Owned content fuels Paid ads that perform better, while great customer experiences spark Earned shares that lower future ad costs.",
+                "example": "Instead of boosting a bland product photo, a backpack brand puts Paid budget behind a viral customer durability test (Earned) linking to a custom pack-finder quiz (Owned).",
+                "id": "u2_l2_c3",
+                "key_takeaway": "Channel synergy happens when Paid amplifies your best Owned stories to trigger Earned advocacy.",
+                "mnemonic": "Spark (Paid) -> Home (Owned) -> Wildfire (Earned).",
+                "title": "How the Trifecta Compounds"
+              }
+            ],
+            "exercises": [
+              {
+                "explanation": "If you pay per click or impression, it is Paid. If you control the publishing channel and audience list, it is Owned. If third parties amplify you voluntarily, it is Earned.",
+                "hint": "Ask: who controls distribution, and did money change hands for placement?",
+                "id": "u2_l2_e1",
+                "media": null,
+                "misconception_note": "Brands sometimes label their Instagram profile as fully 'Owned'—while you own the account handle, the platform controls who sees your posts, making it semi-rented compared to an email list or website.",
+                "pairs": [
+                  {
+                    "left": "Paid Media",
+                    "right": "Sponsored TikTok ads targeting first-time home cooks"
+                  },
+                  {
+                    "left": "Owned Media",
+                    "right": "Your company blog, product documentation, and email list"
+                  },
+                  {
+                    "left": "Earned Media",
+                    "right": "Unsolicited glowing YouTube reviews and customer referrals"
+                  }
+                ],
+                "prompt": "Classify each marketing asset into the correct media bucket.",
+                "type": "match_pairs"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Paid media is auction-based and ephemeral: as more competitors enter the auction, cost per click rises, and turning off the budget immediately cuts traffic to zero.",
+                "hint": "Think about what happens on the day you turn the ad budget to $0.",
+                "id": "u2_l2_e2",
+                "media": null,
+                "misconception_note": "Early success with cheap ads tricks founders into thinking ad prices stay fixed forever; in reality, rising CPMs squeeze margins unless backed by Owned retention and Earned referrals.",
+                "options": [
+                  "Paid ads are illegal for small businesses in most regions.",
+                  "Customer acquisition costs rise when competitors bid on the same audience, and growth stops the moment you pause spending.",
+                  "Paid ads never reach people who are ready to buy.",
+                  "Owned media automatically deletes paid traffic after 30 days."
+                ],
+                "prompt": "Why is building a business exclusively on paid social ads risky for long-term growth?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "paid",
+                  "owned"
+                ],
+                "explanation": "Paid media solves the cold-start speed problem, while converting visitors into Owned subscribers lets you nurture and convert them repeatedly at near-zero marginal cost.",
+                "hint": "Rent to meet, ___ to keep.",
+                "id": "u2_l2_e3",
+                "media": null,
+                "misconception_note": "Trying to rely solely on Owned media from day one with zero discovery traffic can feel like opening a store in a desert with no road signs.",
+                "prompt": "Complete the rule for escaping the rented-land trap.",
+                "sentence_parts": [
+                  "Use ",
+                  " media to quickly reach new audiences, then invite them into ",
+                  " media like an email newsletter so you can build relationships without paying for every click."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "paid",
+                  "owned",
+                  "print",
+                  "earned",
+                  "anonymous"
+                ]
+              },
+              {
+                "correction": "carries the highest audience trust precisely because the brand does not control what others say",
+                "explanation": "Earned media is powerful because journalists, creators, and customers speak independently—but that independence means you cannot dictate their exact words or timing.",
+                "flawed_segment": "gives a brand total control over exact wording, timing, and placement",
+                "hint": "Can you force a customer or journalist to publish your exact script?",
+                "id": "u2_l2_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Learners sometimes confuse 'free of ad spend' with 'controlled,' when in fact Paid and Owned give control while Earned trades control for authenticity.",
+                "prompt": "Check this statement about Earned media.",
+                "statement": "Earned media gives a brand total control over exact wording, timing, and placement because no ad dollars are spent.",
+                "type": "true_false_spot"
+              },
+              {
+                "category": "practice",
+                "estimated_minutes": 4,
+                "expected_output": "A 3-bullet Media Trifecta map plus 1 concrete improvement idea linking rented attention to an owned asset.",
+                "explanation": "Mapping real brands trains your eye to see marketing systems rather than isolated posts, showing how channels support one another.",
+                "hint": "Check the brand's bio link or footer to see how they capture Owned subscribers.",
+                "id": "u2_l2_e5",
+                "instruction": "Pick one brand you follow (such as a local cafe, software app, or sneaker brand) and map its Owned, Earned, and Paid touchpoints in a quick notepad or scratch sheet.",
+                "language": null,
+                "media": null,
+                "misconception_note": "Do not mistake a brand's organic social feed for fully Owned media—note whether they also capture email, SMS, or direct website visits.",
+                "prompt": "Audit a Real Brand's Media Trifecta",
+                "starter_code": null,
+                "steps": [
+                  "Write down 1 Owned channel the brand controls (e.g., email newsletter, app, or blog).",
+                  "Spot 1 Paid channel you have seen them use (e.g., sponsored social post, search ad, or podcast sponsorship).",
+                  "Identify 1 Earned signal that builds trust (e.g., customer unboxing videos, Reddit threads, or press reviews).",
+                  "Note one gap where the brand could connect Paid or Earned traffic back into an Owned channel."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/09e69005-9a55-495e-a5eb-c188209929bf.jpg",
+          "level_type": "lesson",
+          "order_index": 2,
+          "subtitle": "Owned, earned, and paid channels",
+          "title": "The Media Trifecta",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "On crowded feeds, your first line has one job: make the right target buyer stop scrolling and think, 'Wait, that is me.' Strong hooks pair a specific audience callout or painful friction with an unexpected outcome—never vague fluff like 'Improve your workflow today.'",
+                    "id": "blk_1d5344cc",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Specificity stops the scroll; generic promises become invisible wallpaper.",
+                    "id": "blk_0d748c3e",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Who + Friction + Flip: Name the persona, poke the exact annoyance, tease the relief.",
+                    "id": "blk_bf920117",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Weak: 'Best accounting tool for businesses.' Sharp: 'Freelance designers: stop spending Sunday night hunting down missing receipts.'",
+                    "filename": null,
+                    "id": "blk_44a46719",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "On crowded feeds, your first line has one job: make the right target buyer stop scrolling and think, 'Wait, that is me.' Strong hooks pair a specific audience callout or painful friction with an unexpected outcome—never vague fluff like 'Improve your workflow today.'",
+                "example": "Weak: 'Best accounting tool for businesses.' Sharp: 'Freelance designers: stop spending Sunday night hunting down missing receipts.'",
+                "id": "u2_l3_c1",
+                "key_takeaway": "Specificity stops the scroll; generic promises become invisible wallpaper.",
+                "mnemonic": "Who + Friction + Flip: Name the persona, poke the exact annoyance, tease the relief.",
+                "title": "The 3-Second Hook Formula"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Recall from Unit 1 that Positioning is owning one word in the buyer's mind, and the 4 Ps must tell one story. Every ad hook, landing page headline, and email subject line should reinforce that single sharpest angle rather than inventing a new personality on every channel.",
+                    "id": "blk_d619daca",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Great campaign messaging echoes your core positioning and value proposition across every touchpoint.",
+                    "id": "blk_0eb56e64",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "One Spine, Many Formats: Same core promise, tailored to each channel.",
+                    "id": "blk_95bab659",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "If a budget airline owns 'No-frills reliability,' its Paid ads, onboarding emails, and boarding passes all celebrate punctuality and zero hidden fees rather than pretending to be luxury.",
+                    "filename": null,
+                    "id": "blk_dfde250d",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Recall from Unit 1 that Positioning is owning one word in the buyer's mind, and the 4 Ps must tell one story. Every ad hook, landing page headline, and email subject line should reinforce that single sharpest angle rather than inventing a new personality on every channel.",
+                "example": "If a budget airline owns 'No-frills reliability,' its Paid ads, onboarding emails, and boarding passes all celebrate punctuality and zero hidden fees rather than pretending to be luxury.",
+                "id": "u2_l3_c2",
+                "key_takeaway": "Great campaign messaging echoes your core positioning and value proposition across every touchpoint.",
+                "mnemonic": "One Spine, Many Formats: Same core promise, tailored to each channel.",
+                "title": "Positioning Drives Messaging Consistency"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Option B highlights the real-world outcome ('order food and make friends in Madrid'), minimizes perceived friction ('10 minutes a day, without awkward textbook drills'), and targets conversational confidence.",
+                "hint": "Look for high outcome + low friction + a specific human moment.",
+                "id": "u2_l3_e1",
+                "media": null,
+                "misconception_note": "Option C claims 'for everyone'—violating Unit 1's Targeting rule that trying to speak to everyone dilutes positioning and persuades no one.",
+                "options": [
+                  "Download our top-rated app with 40 modules, streak badges, and dark mode.",
+                  "Order food and make friends in Madrid in 10 minutes a day—without awkward textbook drills.",
+                  "The world's #1 most advanced neural-network linguistics platform for everyone.",
+                  "Buy a 12-month subscription today before prices increase next quarter."
+                ],
+                "prompt": "Recall Unit 1's Value Proposition rule (outcomes gained minus friction and cost) and Positioning (owning one word). Which rewrite best fixes this weak ad for a language-tutoring app: 'Learn Spanish with AI lessons and 40 grammar modules'?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "small agencies",
+                  "clear"
+                ],
+                "explanation": "Naming 'small agencies' activates selective attention for the target segment, while 'clear' directly contrasts with 'messy' and 'drowning' to signal instant relief.",
+                "hint": "Pick the specific buyer group and the word that cures 'messy'.",
+                "id": "u2_l3_e2",
+                "media": null,
+                "misconception_note": "Using 'everybody' breaks targeting focus, and using 'complex' adds friction instead of resolving it.",
+                "prompt": "Sharpen this weak B2B ad hook using the Who + Friction + Flip formula.",
+                "sentence_parts": [
+                  "Weak: 'Great project management software.' Sharp: 'For ",
+                  " drowning in scattered Slack threads: turn messy client requests into one ",
+                  " dashboard in 60 seconds.'"
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "small agencies",
+                  "clear",
+                  "everybody",
+                  "complex",
+                  "expensive"
+                ]
+              },
+              {
+                "explanation": "Strategy (targeting and positioning) must precede copywriting. Once you know who you serve and what outcome they crave, crafting the hook and low-friction CTA becomes straightforward.",
+                "hint": "Strategy first -> Value translation -> Hook -> Action.",
+                "id": "u2_l3_e3",
+                "items": [
+                  "Confirm the single target segment and the #1 word you want to own in their mind",
+                  "Translate each product feature into the daily frustration it removes",
+                  "Write a specific headline hook aimed at the buyer's awareness stage",
+                  "Match the call to action to a low-friction next step (such as a 2-minute quiz or sample)"
+                ],
+                "media": null,
+                "misconception_note": "Jumping straight to writing clever headlines before locking in your target audience and positioning leads to flashy ads that attract the wrong clicks.",
+                "prompt": "Arrange these steps in the proper order to rewrite a weak feature-heavy landing page into an outcome-driven funnel.",
+                "type": "order_sequence"
+              },
+              {
+                "correction": "contradicts your positioning and creates buyer distrust across touchpoints",
+                "explanation": "Connecting back to Unit 1 ('The 4 Ps Must Tell One Story'), contradicting yourself across channels confuses buyers when they research you before purchasing.",
+                "flawed_segment": "helps you capture more segments cleanly",
+                "hint": "What happens when a bargain hunter clicks an ad and lands on a luxury site?",
+                "id": "u2_l3_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Tailoring format to a platform (short video vs. search text) is smart, but changing your underlying value positioning destroys brand memory.",
+                "prompt": "Test this campaign consistency principle.",
+                "statement": "Changing your brand's core promise on every platform—promising 'lowest price' in Google Ads and 'artisan luxury' on Instagram—helps you capture more segments cleanly.",
+                "type": "true_false_spot"
+              },
+              {
+                "category": "practice",
+                "estimated_minutes": 5,
+                "expected_output": "Two crisp 1-2 sentence hooks that lead with human outcomes and low friction rather than product parts.",
+                "explanation": "Rewriting bad copy by hand builds muscle memory far faster than reading tips—you immediately feel the difference between listing specs and speaking to a human need.",
+                "hint": "Start with 'Still dealing with...' or 'For [persona] tired of...'.",
+                "id": "u2_l3_e5",
+                "instruction": "Practice turning bland feature claims into sharp, outcome-driven hooks. On a scratchpad or text editor, rewrite both weak drafts below using the Who + Friction + Flip formula, then check your work against the criteria.",
+                "language": null,
+                "media": null,
+                "misconception_note": "Avoid stuffing three different audiences into one hook; write cleanly for the single buyer named in the prompt.",
+                "prompt": "Copywriting Lab: Rewrite 2 Weak Ads",
+                "starter_code": null,
+                "steps": [
+                  "Draft A (Ergonomic Desk Chair): Weak = 'Mesh back, 4D armrests, steel frame.' Rewrite it for remote engineers experiencing 3 PM back pain.",
+                  "Draft B (Local Bike Repair Shop): Weak = 'Tune-ups, brake checks, tire patches available.' Rewrite it for daily commuters worried about getting stranded on the way to work.",
+                  "Check each rewrite: Does it name or signal the specific buyer, highlight a real pain, and promise a clear transformation without technical jargon?"
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "practice",
+          "order_index": 3,
+          "subtitle": "Rewrite weak ads into sharp hooks",
+          "title": "Campaign Messaging Lab",
+          "xp_reward": 25
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "A winning launch connects Unit 1's strategic foundation (focused targeting, one sharp positioning angle, and aligned 4 Ps) with Unit 2's execution engine (benefit-led storytelling across a balanced Paid, Owned, and Earned trifecta). Every dollar you spend should amplify a clear story and route attention into an Owned asset that compounds over time.",
+                    "id": "blk_041e3974",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Do not spend Paid budget to push vague messaging to everyone; amplify a specific transformation story into an Owned flywheel.",
+                    "id": "blk_0e487980",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Focus (Unit 1) + Story + Trifecta (Unit 2) = Compounding Growth.",
+                    "id": "blk_5a32678a",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A new sleep-tea brand targets stressed new parents (Targeting), owns 'Calm in 20 minutes' (Positioning), hooks them with relatable bedtime stories (Outcome Storytelling), and uses Paid creator ads to drive traffic to a sample-pack + sleep-routine email series (Owned) that sparks mom-group referrals (Earned).",
+                    "filename": null,
+                    "id": "blk_5d005757",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "A winning launch connects Unit 1's strategic foundation (focused targeting, one sharp positioning angle, and aligned 4 Ps) with Unit 2's execution engine (benefit-led storytelling across a balanced Paid, Owned, and Earned trifecta). Every dollar you spend should amplify a clear story and route attention into an Owned asset that compounds over time.",
+                "example": "A new sleep-tea brand targets stressed new parents (Targeting), owns 'Calm in 20 minutes' (Positioning), hooks them with relatable bedtime stories (Outcome Storytelling), and uses Paid creator ads to drive traffic to a sample-pack + sleep-routine email series (Owned) that sparks mom-group referrals (Earned).",
+                "id": "u2_l4_c1",
+                "key_takeaway": "Do not spend Paid budget to push vague messaging to everyone; amplify a specific transformation story into an Owned flywheel.",
+                "mnemonic": "Focus (Unit 1) + Story + Trifecta (Unit 2) = Compounding Growth.",
+                "title": "Boss Synthesis: Strategy Before Spend"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Option B aligns focused Targeting (pre-med students), outcome storytelling (chaotic weeks -> calm study blocks), Paid discovery, Owned capture (email opt-in), and Earned credibility (trusted study creators).",
+                "hint": "Look for the plan that combines targeted storytelling, an Owned bridge, and an Earned spark.",
+                "id": "u2_l4_e1",
+                "media": null,
+                "misconception_note": "Option A wastes budget on untargeted billboards and feature trivia; Option C violates Targeting; Option D forgets that Owned channels need initial discovery traffic.",
+                "options": [
+                  "Spend all $3,000 on broad billboard ads near highways promoting 'Now with 50 calendar colors!'",
+                  "Spend $1,500 on targeted short-form video ads showing stressed students turning chaotic exam weeks into calm study blocks, driving to a free MCAT study-guide email opt-in ($500 Owned setup), and $1,000 seeding free pro accounts with pre-med study YouTubers (Earned).",
+                  "Spend $3,000 boosting a text post that says 'New app available, download now' to all users aged 13-65.",
+                  "Spend $0 on discovery and wait passively for strangers to type your unknown brand name into Google."
+                ],
+                "prompt": "Scenario: You have a $3,000 launch budget for a $29/month study-planner app for college pre-med students. Which allocation best balances Strategy, Storytelling, and the Media Trifecta?",
+                "type": "multiple_choice"
+              },
+              {
+                "explanation": "Great marketers diagnose weak campaigns by spotting whether the breakdown is strategic (targeting, 4 Ps coherence) or tactical/channel-based (awareness mismatch, rented-land dependency).",
+                "hint": "Connect pricing/product contradictions to the 4 Ps, and cold-pitching mistakes to Buyer Awareness.",
+                "id": "u2_l4_e2",
+                "media": null,
+                "misconception_note": "Teams often blame 'the ad platform isn't working' and tweak button colors when the real failure is contradictory 4 Ps or pitching cold audiences too hard.",
+                "pairs": [
+                  {
+                    "left": "Ad promises 'premium handmade quality' while landing page screams 'CHEAPEST KNOCKOFFS!'",
+                    "right": "Unit 1: The 4 Ps Must Tell One Story"
+                  },
+                  {
+                    "left": "100% of sales depend on Instagram ads with no email list or website capture",
+                    "right": "Unit 2: The Rented-Land Trap"
+                  },
+                  {
+                    "left": "Pitching a $500 annual subscription to cold scrollers who don't realize they have a problem",
+                    "right": "Unit 2: Matching Content to Buyer Awareness"
+                  },
+                  {
+                    "left": "Trying to appeal to teenagers, retirees, and corporate CEOs in the exact same ad",
+                    "right": "Unit 1: Targeting (Pick Your Best Fight)"
+                  }
+                ],
+                "prompt": "Diagnose each launch mistake by matching it to the core concept it violates.",
+                "type": "match_pairs"
+              },
+              {
+                "correct_answers": [
+                  "strategy",
+                  "tactics"
+                ],
+                "explanation": "Strategy picks the destination (who you serve and the mental position you claim); tactics are the vehicles (specific ads, emails, and content formats) used to reach that destination.",
+                "hint": "Destination vs. vehicles.",
+                "id": "u2_l4_e3",
+                "media": null,
+                "misconception_note": "Listing a calendar of TikTok posts without knowing your positioning confuses busy tactics with actual strategy.",
+                "prompt": "Recall Unit 1 (Strategy vs. Tactics) and connect it to Unit 2's channel planning.",
+                "sentence_parts": [
+                  "Choosing which specific customer transformation to own is ",
+                  ", while launching TikTok hooks and weekly emails to deliver that message are ",
+                  "."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "strategy",
+                  "tactics",
+                  "earned media",
+                  "pricing",
+                  "luck"
+                ]
+              },
+              {
+                "explanation": "Paid media sparks initial awareness, Owned media captures and nurtures the relationship at the right awareness pace, and a strong product experience fuels Earned word-of-mouth that lowers future Paid costs.",
+                "hint": "Paid spark -> Owned capture -> Nurture & convert -> Earned advocacy.",
+                "id": "u2_l4_e4",
+                "items": [
+                  "Paid creator ad hooks a Problem-Aware buyer with a relatable struggle",
+                  "Viewer clicks through to an Owned educational guide and joins the email list",
+                  "Email sequence shares comparison proof and a low-friction trial offer",
+                  "Delighted customer shares their transformation with friends, creating Earned media"
+                ],
+                "media": null,
+                "misconception_note": "Expecting Earned word-of-mouth before any customers have experienced the transformation skips the engine that generates genuine advocacy.",
+                "prompt": "Sequence the full Growth Flywheel from first impression to compounding referrals.",
+                "type": "order_sequence"
+              },
+              {
+                "correction": "story-driven Paid content that reinforces calm exclusivity and directs qualified prospects to an Owned waitlist or retreat guide",
+                "explanation": "Deep-discount flash ads contradict luxury price signaling, attract bargain-hunters instead of the target fit, and burn Paid spend without an Owned asset to nurture high-consideration buyers.",
+                "flawed_segment": "aggressive '90% OFF FLASH SALE!' Paid ads to maximize clicks before building any Owned storytelling",
+                "hint": "Check how a 90% off flash sale clashes with luxury price signaling.",
+                "id": "u2_l4_e5",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Chasing cheap clicks at all costs can flood your funnel with the wrong segment and erode brand positioning overnight.",
+                "prompt": "Final Boss Check: Evaluate this launch decision.",
+                "statement": "Because Price signals quality (Unit 1), a luxury wellness retreat should launch using aggressive '90% OFF FLASH SALE!' Paid ads to maximize clicks before building any Owned storytelling.",
+                "type": "true_false_spot"
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 4,
+          "subtitle": "Allocate a realistic launch budget",
+          "title": "Channel Mix Boss",
+          "xp_reward": 35
+        }
+      ],
+      "order_index": 2,
+      "title": "Channels, Storytelling & Brand Growth"
+    },
+    {
+      "building_type": "workshop",
+      "color_theme": "purple",
+      "description": "Replace guesswork with clear unit economics, smart experiments, and retention loops that compound over time.",
+      "learning_objectives": [
+        "Evaluate campaign health using CAC, LTV, and conversion rates instead of vanity metrics.",
+        "Design clean A/B tests with one clear variable and measurable hypothesis.",
+        "Identify and fix the tightest bottleneck in a customer acquisition funnel."
+      ],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Vanity metrics look impressive on a slide—like raw page views, social followers, or ad impressions—but they do not tell you if your business is healthy or what action to take next. Actionable signals, such as conversion rate, trial-to-paid percentage, and repeat purchase rate, directly connect customer behavior to sustainable revenue.",
+                    "id": "blk_6dc25fc7",
+                    "type": "text"
+                  },
+                  {
+                    "content": "If a metric can go up while your bank account goes down, it is a vanity metric.",
+                    "id": "blk_7a10a703",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Applause vs. Outcomes: Vanity metrics are applause; actionable signals are ticket sales.",
+                    "id": "blk_e6ff8f86",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A viral TikTok video gets 500,000 views (vanity) but sends only 12 clicks and zero sales to your checkout page, while a targeted newsletter drives 400 views and 24 paying orders (signal).",
+                    "filename": null,
+                    "id": "blk_9d4e6277",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Vanity metrics look impressive on a slide—like raw page views, social followers, or ad impressions—but they do not tell you if your business is healthy or what action to take next. Actionable signals, such as conversion rate, trial-to-paid percentage, and repeat purchase rate, directly connect customer behavior to sustainable revenue.",
+                "example": "A viral TikTok video gets 500,000 views (vanity) but sends only 12 clicks and zero sales to your checkout page, while a targeted newsletter drives 400 views and 24 paying orders (signal).",
+                "id": "u3_l1_c1",
+                "key_takeaway": "If a metric can go up while your bank account goes down, it is a vanity metric.",
+                "mnemonic": "Applause vs. Outcomes: Vanity metrics are applause; actionable signals are ticket sales.",
+                "title": "Vanity Metrics vs. Actionable Signals"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Customer Acquisition Cost (CAC) is the total sales and marketing spend required to win one new paying customer. Lifetime Value (LTV) is the total net profit a single customer generates over their entire relationship with your brand. Healthy, scalable marketing typically aims for an LTV that is at least 3 times higher than CAC.",
+                    "id": "blk_cf4da481",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Sustainable growth requires earning significantly more over a customer's lifetime than you spend to acquire them.",
+                    "id": "blk_141414a3",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "3-to-1 Rule: Spend $1 to acquire, earn $3 back over time.",
+                    "id": "blk_76f5dac7",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "If you spend $1,000 on search ads and acquire 20 new subscribers, your CAC is $50. If each subscriber stays for 6 months at $30 gross profit per month, their LTV is $180—a healthy 3.6:1 ratio.",
+                    "filename": null,
+                    "id": "blk_c0250ad6",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Customer Acquisition Cost (CAC) is the total sales and marketing spend required to win one new paying customer. Lifetime Value (LTV) is the total net profit a single customer generates over their entire relationship with your brand. Healthy, scalable marketing typically aims for an LTV that is at least 3 times higher than CAC.",
+                "example": "If you spend $1,000 on search ads and acquire 20 new subscribers, your CAC is $50. If each subscriber stays for 6 months at $30 gross profit per month, their LTV is $180—a healthy 3.6:1 ratio.",
+                "id": "u3_l1_c2",
+                "key_takeaway": "Sustainable growth requires earning significantly more over a customer's lifetime than you spend to acquire them.",
+                "mnemonic": "3-to-1 Rule: Spend $1 to acquire, earn $3 back over time.",
+                "title": "Unit Economics: CAC and LTV"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Pouring ad budget into a funnel where customers leave after one purchase is like filling a leaky bucket with a firehose. Improving retention—keeping existing customers active, satisfied, and referring others—boosts LTV without raising CAC, making every marketing dollar compound over time.",
+                    "id": "blk_920bad63",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Retention multiplies the value of every customer you acquire and lowers your dependence on constant ad spend.",
+                    "id": "blk_dcf292b8",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Plug the holes before turning up the hose.",
+                    "id": "blk_6734f917",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A coffee roaster adds a simple 15% discount for recurring monthly deliveries; repeat orders double, raising LTV from $45 to $135 and turning an unprofitable ad campaign profitable.",
+                    "filename": null,
+                    "id": "blk_b9a96f14",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Pouring ad budget into a funnel where customers leave after one purchase is like filling a leaky bucket with a firehose. Improving retention—keeping existing customers active, satisfied, and referring others—boosts LTV without raising CAC, making every marketing dollar compound over time.",
+                "example": "A coffee roaster adds a simple 15% discount for recurring monthly deliveries; repeat orders double, raising LTV from $45 to $135 and turning an unprofitable ad campaign profitable.",
+                "id": "u3_l1_c3",
+                "key_takeaway": "Retention multiplies the value of every customer you acquire and lowers your dependence on constant ad spend.",
+                "mnemonic": "Plug the holes before turning up the hose.",
+                "title": "Retention Loops Beat Leaky Buckets"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 0,
+                "explanation": "CAC is $2,400 divided by 80 new paying members, which equals $30. LTV is $20 monthly gross profit multiplied by 4.5 months, which equals $90—giving a healthy 3:1 LTV-to-CAC ratio.",
+                "hint": "Divide total spend by paying customers for CAC, then multiply monthly profit by average months retained for LTV.",
+                "id": "u3_l1_e1",
+                "media": null,
+                "misconception_note": "Learners often divide total ad spend by clicks or free signups instead of paying customers, or confuse one month of revenue with full lifetime value.",
+                "options": [
+                  "CAC = $30, LTV = $90",
+                  "CAC = $80, LTV = $90",
+                  "CAC = $30, LTV = $20",
+                  "CAC = $20, LTV = $80"
+                ],
+                "prompt": "A fitness app spends $2,400 on ads in April and wins 80 paying members. Each member pays $20/month in gross profit and stays for an average of 4.5 months. What is the app's CAC and LTV?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "vanity",
+                  "signal"
+                ],
+                "explanation": "Impressions merely count eyeballs without showing intent or business impact, making them a vanity metric. Conversion rate reveals how effectively your offer persuades visitors to act.",
+                "hint": "Think about applause versus actual customer behavior.",
+                "id": "u3_l1_e2",
+                "media": null,
+                "misconception_note": "Some marketers track impressions as proof of campaign success, even when clicks and conversions stay flat.",
+                "prompt": "Complete the rule for distinguishing useful metrics from noise",
+                "sentence_parts": [
+                  "Total ad impressions are usually a ",
+                  " metric, whereas checkout conversion rate is an actionable ",
+                  "."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "vanity",
+                  "signal",
+                  "lifetime",
+                  "overhead"
+                ]
+              },
+              {
+                "explanation": "Together, these four metrics tell a complete story: how much it costs to bring someone in (CAC), how well the funnel converts them, how long they stay (inverse of churn), and what they are worth (LTV).",
+                "hint": null,
+                "id": "u3_l1_e3",
+                "media": null,
+                "misconception_note": "Avoid confusing conversion rate (moving forward in the funnel) with churn rate (leaving after becoming a customer).",
+                "pairs": [
+                  {
+                    "left": "CAC",
+                    "right": "Marketing and sales cost to win one paying customer"
+                  },
+                  {
+                    "left": "LTV",
+                    "right": "Total net profit earned from a customer over time"
+                  },
+                  {
+                    "left": "Conversion Rate",
+                    "right": "Percentage of visitors who complete a target action"
+                  },
+                  {
+                    "left": "Churn Rate",
+                    "right": "Percentage of customers who stop buying or cancel"
+                  }
+                ],
+                "prompt": "Match each growth metric to what it actually measures",
+                "type": "match_pairs"
+              },
+              {
+                "correction": "only profitable if LTV significantly exceeds CAC",
+                "explanation": "Likes are a vanity metric and do not pay the bills. Even a viral campaign loses money if acquisition costs exceed what customers spend and retain over time.",
+                "flawed_segment": "guaranteed to be profitable regardless of CAC",
+                "hint": "Ask whether likes automatically pay for ad spend.",
+                "id": "u3_l1_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "High engagement feels rewarding, tricking teams into skipping unit economics math.",
+                "prompt": "Evaluate this marketing team's conclusion",
+                "statement": "If a campaign generates 100,000 social likes, the campaign is guaranteed to be profitable regardless of CAC.",
+                "type": "true_false_spot"
+              },
+              {
+                "category": "practice",
+                "estimated_minutes": 4,
+                "expected_output": "Trial-to-Paid = 25%, CAC = $60, LTV = $80 (ratio 1.33:1). Decision: Pause scaling ads and improve onboarding retention or conversion rate before spending more.",
+                "explanation": "Working through the math yourself reveals why a 1.33:1 LTV:CAC ratio leaves almost no room for overhead or ad cost increases.",
+                "hint": "Check if LTV is close to 3x CAC.",
+                "id": "u3_l1_e5",
+                "instruction": "Evaluate a real-world style scenario on scratch paper or a spreadsheet to decide whether a campaign should scale or pause.",
+                "language": null,
+                "media": null,
+                "misconception_note": "Do not calculate CAC using the 100 free trial signups ($15); CAC only counts paying customers ($60).",
+                "prompt": "Unit Economics Health Check",
+                "starter_code": null,
+                "steps": [
+                  "Scenario: An online tutoring service spends $1,500 on ads, gets 1,000 clicks, 100 free trial signups, and 25 paying students.",
+                  "Calculate the Trial-to-Paid conversion rate (25 / 100) and the CAC ($1,500 / 25).",
+                  "Suppose each student pays $40/month gross profit and stays for 2 months on average. Calculate LTV ($40 x 2).",
+                  "Compare LTV to CAC. Write one sentence deciding whether to increase ad spend right now or fix retention/conversion first."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/8bf60272-2697-478d-a2d8-047e680d4c74.jpg",
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "CAC, LTV, and funnel math",
+          "title": "Signal vs. Vanity Metrics",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "An A/B test splits incoming traffic randomly between Version A (the current control) and Version B (the challenger). To know for sure what caused a change in performance, change only ONE meaningful variable at a time—such as the headline, the pricing layout, or the call-to-action button.",
+                    "id": "blk_36a72487",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Change one variable per test; otherwise, you learn nothing when results shift.",
+                    "id": "blk_c20d0cc9",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "One Knob at a Time: Turning three dials at once hides which dial fixed the sound.",
+                    "id": "blk_99cbefdd",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Testing a new 3-second hook headline on Version B while keeping the exact same hero image, offer, and button color as Version A.",
+                    "filename": null,
+                    "id": "blk_b1444c16",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "An A/B test splits incoming traffic randomly between Version A (the current control) and Version B (the challenger). To know for sure what caused a change in performance, change only ONE meaningful variable at a time—such as the headline, the pricing layout, or the call-to-action button.",
+                "example": "Testing a new 3-second hook headline on Version B while keeping the exact same hero image, offer, and button color as Version A.",
+                "id": "u3_l2_c1",
+                "key_takeaway": "Change one variable per test; otherwise, you learn nothing when results shift.",
+                "mnemonic": "One Knob at a Time: Turning three dials at once hides which dial fixed the sound.",
+                "title": "The Anatomy of a Clean A/B Test"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Random guessing wastes traffic. A strong experiment starts with a clear hypothesis structured as: 'If we [make this specific change], then [this target metric] will [improve by X], because [customer insight].' Tying the test to an insight ensures even a losing test teaches you something valuable about your audience.",
+                    "id": "blk_336e4aae",
+                    "type": "text"
+                  },
+                  {
+                    "content": "A hypothesis connects a specific change to a measurable metric and a clear customer reason.",
+                    "id": "blk_8c490a87",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "If -> Then -> Because (Change -> Metric -> Insight).",
+                    "id": "blk_6e94cc3d",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "'If we add a 30-day money-back guarantee badge near the checkout button, then checkout completion will rise because first-time buyers fear wasting money on an unfamiliar brand.'",
+                    "filename": null,
+                    "id": "blk_4586b190",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Random guessing wastes traffic. A strong experiment starts with a clear hypothesis structured as: 'If we [make this specific change], then [this target metric] will [improve by X], because [customer insight].' Tying the test to an insight ensures even a losing test teaches you something valuable about your audience.",
+                "example": "'If we add a 30-day money-back guarantee badge near the checkout button, then checkout completion will rise because first-time buyers fear wasting money on an unfamiliar brand.'",
+                "id": "u3_l2_c2",
+                "key_takeaway": "A hypothesis connects a specific change to a measurable metric and a clear customer reason.",
+                "mnemonic": "If -> Then -> Because (Change -> Metric -> Insight).",
+                "title": "Writing a Testable Hypothesis"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Calling a winner after 15 visitors is like flipping a coin four times, getting three heads, and declaring the coin rigged. Small numbers create false winners due to random luck. Decide your sample size or minimum test duration (often 1–2 full weeks to cover weekday and weekend habits) before launching.",
+                    "id": "blk_63273be4",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Wait for enough data and full buying cycles before declaring a winning variant.",
+                    "id": "blk_71dbb0ef",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Don't crown a champion in the first five minutes of the game.",
+                    "id": "blk_57b46e4b",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Version B leads 3 signups to 1 on Monday morning, but after 1,200 visitors across two weeks, Version A actually converts 20% higher overall.",
+                    "filename": null,
+                    "id": "blk_ae618f74",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Calling a winner after 15 visitors is like flipping a coin four times, getting three heads, and declaring the coin rigged. Small numbers create false winners due to random luck. Decide your sample size or minimum test duration (often 1–2 full weeks to cover weekday and weekend habits) before launching.",
+                "example": "Version B leads 3 signups to 1 on Monday morning, but after 1,200 visitors across two weeks, Version A actually converts 20% higher overall.",
+                "id": "u3_l2_c3",
+                "key_takeaway": "Wait for enough data and full buying cycles before declaring a winning variant.",
+                "mnemonic": "Don't crown a champion in the first five minutes of the game.",
+                "title": "Sample Size and Statistical Patience"
+              }
+            ],
+            "exercises": [
+              {
+                "explanation": "Great testing starts with diagnosis and a clear hypothesis before building variants, splitting traffic fairly, waiting for reliable data, and applying the lesson.",
+                "hint": "Start with observation and end with learning/iteration.",
+                "id": "u3_l2_e1",
+                "items": [
+                  "Spot a problem using funnel metrics and customer feedback",
+                  "Write an If-Then-Because hypothesis targeting one variable",
+                  "Split traffic randomly between Control (A) and Variant (B)",
+                  "Wait for sufficient sample size across a full cycle",
+                  "Ship the winner or document the insight and iterate"
+                ],
+                "media": null,
+                "misconception_note": "Many beginners jump straight to building a new page without diagnosing the problem or writing a hypothesis first.",
+                "prompt": "Put the steps of a disciplined experimentation loop in the correct order",
+                "type": "order_sequence"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Changing headline, price, and photo simultaneously creates a confounded test. Maybe the photo boosted sales by 30% while the price cut actually hurt perceived quality—or vice versa.",
+                "hint": "Remember the 'One Knob at a Time' rule.",
+                "id": "u3_l2_e2",
+                "media": null,
+                "misconception_note": "Teams often bundle multiple ideas into one test to save time, only to end up with zero clarity on what actually worked.",
+                "options": [
+                  "An 18% lift is too small to matter in marketing",
+                  "They changed three variables at once, so they cannot tell which change drove the lift",
+                  "They should have sent 100% of traffic to Version B immediately",
+                  "Product pages cannot be A/B tested effectively"
+                ],
+                "prompt": "An e-commerce team runs an A/B test on their product page. Version B uses a new headline, a 20% lower price, AND a completely different product photo. Version B wins by 18%. What is the main flaw with this test?",
+                "type": "multiple_choice"
+              },
+              {
+                "correction": "only after reaching a pre-planned sample size and covering normal weekly traffic patterns",
+                "explanation": "Stopping early when one variant jumps ahead—known as peeking—causes huge false positives because early differences are often pure random noise.",
+                "flawed_segment": "as soon as one version gets 5 more conversions than the other on day one",
+                "hint": "Think about the coin-flip analogy for small sample sizes.",
+                "id": "u3_l2_e3",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Checking results hourly and stopping early feels agile, but it regularly promotes losing ideas.",
+                "prompt": "Inspect this statement about ending an A/B test",
+                "statement": "To save ad budget, you should stop an A/B test as soon as one version gets 5 more conversions than the other on day one.",
+                "type": "true_false_spot"
+              },
+              {
+                "correct_answers": [
+                  "signup rate",
+                  "value proposition"
+                ],
+                "explanation": "A strong hypothesis links a concrete change to a measurable conversion metric (signup rate) and explains the psychological reason (clear value proposition).",
+                "hint": "What metric measures landing page action, and what concept from Unit 1 explains why buyers act?",
+                "id": "u3_l2_e4",
+                "media": null,
+                "misconception_note": "Avoid putting vanity metrics like impressions in the 'then' slot of a landing page test.",
+                "prompt": "Complete the structured experiment hypothesis",
+                "sentence_parts": [
+                  "If we replace vague tech jargon in our headline with a clear customer benefit, then ",
+                  " will increase, because visitors will immediately understand the ",
+                  "."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "signup rate",
+                  "value proposition",
+                  "ad impressions",
+                  "server cost"
+                ]
+              },
+              {
+                "category": "practice",
+                "estimated_minutes": 4,
+                "expected_output": "A written hypothesis changing exactly one element, naming checkout completion rate as the metric, and specifying a minimum sample size/time window.",
+                "explanation": "Practicing hypothesis writing builds the habit of testing with purpose rather than blindly copying competitor page designs.",
+                "hint": "Keep it to one knob, one target metric, and one buyer fear or motivation.",
+                "id": "u3_l2_e5",
+                "instruction": "Write a complete, single-variable A/B test plan for a local meal-prep delivery website whose visitors browse the menu but abandon the checkout page.",
+                "language": null,
+                "media": null,
+                "misconception_note": "Make sure you did not accidentally include two changes (like changing price AND form length) in your 'If' clause.",
+                "prompt": "Draft a Clean A/B Test Plan",
+                "starter_code": null,
+                "steps": [
+                  "Pick ONE variable to change on the checkout page (for example: adding delivery time clarity, shortening the form, or showing a trust guarantee).",
+                  "Write a full 'If [change], then [metric] will [direction], because [customer insight]' hypothesis.",
+                  "Define what stays identical between Control A and Variant B.",
+                  "Choose a fair stopping rule (for example: at least 2 weeks and 500 checkout visitors per version)."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "lesson",
+          "order_index": 2,
+          "subtitle": "Hypotheses, A/B tests, and iteration",
+          "title": "The Experimentation Loop",
+          "xp_reward": 25
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "A marketing funnel multiplies stage by stage: Awareness -> Click -> Signup -> Activation -> Purchase -> Retention. Because stages multiply together, improving the stage with the steepest drop-off creates the biggest total lift with the least wasted effort. Fixing a 90% drop-off beats polishing a step that already converts at 70%.",
+                    "id": "blk_0e0388df",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Focus your testing energy on the funnel stage losing the largest share of qualified prospects.",
+                    "id": "blk_7b4ecd4e",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Widen the narrowest pipe first.",
+                    "id": "blk_a898df26",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "If 40% of visitors sign up for a trial, 10% complete setup, and 60% of setup-completers buy, setup activation (10%) is your #1 bottleneck.",
+                    "filename": null,
+                    "id": "blk_24e9ea88",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "A marketing funnel multiplies stage by stage: Awareness -> Click -> Signup -> Activation -> Purchase -> Retention. Because stages multiply together, improving the stage with the steepest drop-off creates the biggest total lift with the least wasted effort. Fixing a 90% drop-off beats polishing a step that already converts at 70%.",
+                "example": "If 40% of visitors sign up for a trial, 10% complete setup, and 60% of setup-completers buy, setup activation (10%) is your #1 bottleneck.",
+                "id": "u3_l3_c1",
+                "key_takeaway": "Focus your testing energy on the funnel stage losing the largest share of qualified prospects.",
+                "mnemonic": "Widen the narrowest pipe first.",
+                "title": "Finding the Tightest Bottleneck"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Funnel numbers show you WHERE people drop off, but they rarely explain WHY. To diagnose the root cause, combine data with qualitative checks: Is your 3-second hook unclear? Did your ad attract the wrong segment? Or is your landing page pitching a cold buyer too aggressively before building trust?",
+                    "id": "blk_65f69de1",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Use numbers to locate the leak, and use buyer psychology and messaging alignment to diagnose the fix.",
+                    "id": "blk_05b34f6c",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Data is the X-ray; customer empathy is the diagnosis.",
+                    "id": "blk_eb3acd25",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "High bounce rates right after clicking an ad often reveal a promise mismatch: the ad hooked users on 'free templates,' but the landing page immediately demanded a credit card.",
+                    "filename": null,
+                    "id": "blk_40f015dd",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Funnel numbers show you WHERE people drop off, but they rarely explain WHY. To diagnose the root cause, combine data with qualitative checks: Is your 3-second hook unclear? Did your ad attract the wrong segment? Or is your landing page pitching a cold buyer too aggressively before building trust?",
+                "example": "High bounce rates right after clicking an ad often reveal a promise mismatch: the ad hooked users on 'free templates,' but the landing page immediately demanded a credit card.",
+                "id": "u3_l3_c2",
+                "key_takeaway": "Use numbers to locate the leak, and use buyer psychology and messaging alignment to diagnose the fix.",
+                "mnemonic": "Data is the X-ray; customer empathy is the diagnosis.",
+                "title": "Analytics Tell Where; Insights Tell Why"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "90% of people who already went through the effort to install the app drop out before finishing their first 5-minute lesson. Doubling that 10% activation rate to 20% immediately doubles paid upgrades from 150 to 300 without spending another dollar on ads.",
+                "hint": "Look for the step with the lowest percentage passing through.",
+                "id": "u3_l3_e1",
+                "media": null,
+                "misconception_note": "Teams often pour more money into ads at the top of the funnel instead of fixing massive post-install friction.",
+                "options": [
+                  "Ad click to app install (30%)",
+                  "App install to finishing the first lesson (10%)",
+                  "First lesson to paid upgrade (50%)",
+                  "Total ad clicks (10,000)"
+                ],
+                "prompt": "A language app's monthly funnel looks like this: 10,000 ad clicks -> 3,000 app installs (30%) -> 300 users finish their first 5-minute lesson (10%) -> 150 upgrade to paid (50%). Where is the tightest bottleneck?",
+                "type": "multiple_choice"
+              },
+              {
+                "explanation": "Metrics pinpoint the broken step, while core marketing principles—hooks, awareness matching, value minus friction, and 4 Ps alignment—explain how to fix it.",
+                "hint": "Recall the concepts of 3-second hooks, buyer awareness, value proposition, and the 4 Ps.",
+                "id": "u3_l3_e2",
+                "media": null,
+                "misconception_note": "Never treat funnel problems as purely technical button tweaks; they are usually messaging or value-delivery gaps.",
+                "pairs": [
+                  {
+                    "left": "People scroll right past your social video in under 2 seconds",
+                    "right": "Weak 3-second hook with a generic promise"
+                  },
+                  {
+                    "left": "Cold visitors bounce when immediately asked to buy a $500 plan",
+                    "right": "Content format does not match early buyer awareness"
+                  },
+                  {
+                    "left": "Visitors install your app but never experience the core benefit",
+                    "right": "High onboarding friction lowering your net value proposition"
+                  },
+                  {
+                    "left": "Ad clicks convert poorly because buyers expect budget gear but see luxury pricing",
+                    "right": "Inconsistent 4 Ps storytelling between promotion and price"
+                  }
+                ],
+                "prompt": "Match each funnel drop-off symptom to its most likely root cause from earlier marketing principles",
+                "type": "match_pairs"
+              },
+              {
+                "correct_answers": [
+                  "where",
+                  "why"
+                ],
+                "explanation": "Quantitative metrics locate the leaky stage ('where'), and qualitative insight uncovers the friction, confusion, or positioning mismatch ('why').",
+                "hint": "Contrast location with cause.",
+                "id": "u3_l3_e3",
+                "media": null,
+                "misconception_note": "Guessing fixes without checking why people leave leads to endless random A/B tests.",
+                "prompt": "Complete the funnel rescue principle",
+                "sentence_parts": [
+                  "Funnel analytics tell you ",
+                  " customers are leaving, while user interviews and positioning checks help reveal ",
+                  " they are leaving."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "where",
+                  "why",
+                  "how much",
+                  "who"
+                ]
+              },
+              {
+                "explanation": "Mapping first prevents optimizing the wrong stage; diagnosing 'why' ensures your A/B test addresses the real objection rather than cosmetic details.",
+                "hint": "Measure -> Locate -> Diagnose -> Test.",
+                "id": "u3_l3_e4",
+                "items": [
+                  "Map conversion rates across each stage of the funnel",
+                  "Identify the stage with the steepest drop-off bottleneck",
+                  "Investigate why prospects leave at that specific stage",
+                  "Run a single-variable A/B test to fix the root friction"
+                ],
+                "media": null,
+                "misconception_note": "Jumping straight to changing button colors before mapping the funnel wastes traffic on low-impact steps.",
+                "prompt": "Order the steps for rescuing an underperforming campaign funnel",
+                "type": "order_sequence"
+              },
+              {
+                "category": "practice",
+                "estimated_minutes": 4,
+                "expected_output": "Bottleneck: Page-to-Cart (4%). Lifting it to 8% doubles carts from 40 to 80, which at 75% checkout yields 60 purchases instead of 30.",
+                "explanation": "Seeing how a single bottleneck fix doubles final sales proves why funnel math guides smarter strategy than blindly buying more traffic.",
+                "hint": "Multiply 1,000 page visitors by 8%, then multiply by 75%.",
+                "id": "u3_l3_e5",
+                "instruction": "Diagnose this mini campaign and calculate the impact of fixing the bottleneck.",
+                "language": null,
+                "media": null,
+                "misconception_note": "Watch out for focusing on Cart-to-Purchase just because checkout feels closest to money—75% is already strong, while 4% Page-to-Cart is bleeding 96% of visitors.",
+                "prompt": "Funnel Rescue Audit Drill",
+                "starter_code": null,
+                "steps": [
+                  "Data: 4,000 people see an email -> 1,000 open and click to the sales page (25%) -> 40 add to cart (4%) -> 30 complete purchase (75%).",
+                  "Identify which stage is the clear bottleneck (Email-to-Click, Page-to-Cart, or Cart-to-Purchase).",
+                  "Propose one root-cause reason why visitors drop off at that stage (using Unit 1 or Unit 2 ideas like weak value proposition, unclear transformation, or wrong targeting).",
+                  "Calculate how many total purchases you would get if a winning A/B test lifted that bottleneck stage from 4% to 8%."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/ce06303e-376d-43ec-8d4e-e46325b3710f.jpg",
+          "level_type": "practice",
+          "order_index": 3,
+          "subtitle": "Pinpoint drop-offs and test fixes",
+          "title": "Funnel Rescue Drills",
+          "xp_reward": 30
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Great marketing is not isolated tricks—it is one connected system. Strategy picks the right segment and positioning (Unit 1); storytelling and the Paid-Owned-Earned trifecta capture attention and build permanent owned audiences (Unit 2); and unit economics plus disciplined A/B testing turn attention into compounding profit (Unit 3).",
+                    "id": "blk_3e3755ee",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Strategy sets direction, storytelling earns attention, and metrics + experimentation turn that attention into sustainable scale.",
+                    "id": "blk_519e5fa4",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Aim (Unit 1) -> Amplify (Unit 2) -> Optimize & Compound (Unit 3).",
+                    "id": "blk_6d6f680c",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A specialty running brand targets injured beginners (targeting), uses Paid ads to boost an Owned injury-prevention guide into Earned community shares (trifecta), and tests onboarding emails to double repeat shoe orders (LTV > 3x CAC).",
+                    "filename": null,
+                    "id": "blk_32b6c38f",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Great marketing is not isolated tricks—it is one connected system. Strategy picks the right segment and positioning (Unit 1); storytelling and the Paid-Owned-Earned trifecta capture attention and build permanent owned audiences (Unit 2); and unit economics plus disciplined A/B testing turn attention into compounding profit (Unit 3).",
+                "example": "A specialty running brand targets injured beginners (targeting), uses Paid ads to boost an Owned injury-prevention guide into Earned community shares (trifecta), and tests onboarding emails to double repeat shoe orders (LTV > 3x CAC).",
+                "id": "u3_l4_c1",
+                "key_takeaway": "Strategy sets direction, storytelling earns attention, and metrics + experimentation turn that attention into sustainable scale.",
+                "mnemonic": "Aim (Unit 1) -> Amplify (Unit 2) -> Optimize & Compound (Unit 3).",
+                "title": "The Full-Stack Growth System"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Escaping the rented-land trap requires converting social attention into an Owned channel (email/community), while raising retention lifts LTV above CAC so paid acquisition becomes viable.",
+                "hint": "Combine the Rented-Land Trap lesson from Unit 2 with Unit 3's LTV:CAC rule.",
+                "id": "u3_l4_e1",
+                "media": null,
+                "misconception_note": "Doubling down on a rented platform or slashing prices often signals lower quality and worsens unit economics.",
+                "options": [
+                  "Post three times more social videos daily and ignore CAC until reach recovers",
+                  "Bridge social traffic into an Owned email list, boost top content selectively, and improve retention to raise LTV",
+                  "Lower product prices by 50% immediately to force impulse purchases",
+                  "Run a multivariate test changing 5 ad elements at once"
+                ],
+                "prompt": "A creator relies 100% on viral social algorithms for sales. When the platform changes its feed, views drop 70% and CAC on paid ads spikes above LTV. Which combined strategy solves both problems sustainably?",
+                "type": "multiple_choice"
+              },
+              {
+                "correction": "price signals quality and shapes positioning, so diagnosing value clarity or friction is often smarter than discounting",
+                "explanation": "From Unit 1, price communicates quality and filters who you attract. Slashing price can destroy perceived value, shrink LTV, and break your LTV:CAC ratio while failing to fix unclear messaging.",
+                "flawed_segment": "price only covers production math, cutting your price in half is always the smartest way",
+                "hint": "Recall how price functions in the 4 Ps.",
+                "id": "u3_l4_e2",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Discounting is an easy knee-jerk reaction to low conversions, even when the real problem is weak positioning or onboarding friction.",
+                "prompt": "Evaluate this cross-unit strategy claim",
+                "statement": "Because price only covers production math, cutting your price in half is always the smartest way to fix a slow conversion bottleneck without affecting positioning.",
+                "type": "true_false_spot"
+              },
+              {
+                "explanation": "Each pillar reinforces the others: clear positioning improves ad relevance (lowering CAC), owned assets compound retention (raising LTV), and clean tests verify every move.",
+                "hint": null,
+                "id": "u3_l4_e3",
+                "media": null,
+                "misconception_note": "Treating paid ads, storytelling, and analytics as separate silos prevents compounding growth.",
+                "pairs": [
+                  {
+                    "left": "Targeting & Positioning",
+                    "right": "Say no to weak fits to own one clear idea in the buyer's mind"
+                  },
+                  {
+                    "left": "The Media Trifecta",
+                    "right": "Amplify Owned stories with Paid reach to spark Earned trust"
+                  },
+                  {
+                    "left": "Clean A/B Testing",
+                    "right": "Isolate one variable tied to an If-Then-Because hypothesis"
+                  },
+                  {
+                    "left": "Sustainable Unit Economics",
+                    "right": "Keep LTV comfortably higher than CAC through strong retention"
+                  }
+                ],
+                "prompt": "Connect each strategic pillar across the course to its core rule",
+                "type": "match_pairs"
+              },
+              {
+                "correct_answers": [
+                  "target audience",
+                  "hero"
+                ],
+                "explanation": "Everything starts with choosing who you serve (strategy/targeting), framing your brand as the guide to the customer's hero journey, and validating results through disciplined metrics.",
+                "hint": "Recall 'Strategy vs. Tactics' and 'The Hero's Journey' from Units 1 and 2.",
+                "id": "u3_l4_e4",
+                "media": null,
+                "misconception_note": "Never make the brand itself the hero of the story or mistake tactical tools for overall strategy.",
+                "prompt": "Synthesize strategy, storytelling, and measurement",
+                "sentence_parts": [
+                  "Strategy chooses the destination and ",
+                  ", storytelling makes the customer the ",
+                  ", and funnel testing ensures every stage compounds profitably."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "target audience",
+                  "hero",
+                  "vanity metric",
+                  "discount code"
+                ]
+              },
+              {
+                "explanation": "Scaling before positioning and value clarity burns cash; launching without owned capture traps you on rented land; and measuring unit economics ensures you only scale what truly compounds.",
+                "hint": "Move chronologically through Unit 1 -> Unit 2 -> Unit 3.",
+                "id": "u3_l4_e5",
+                "items": [
+                  "Segment the market, choose a target audience, and establish clear positioning",
+                  "Craft a transformation-focused value proposition and 3-second hook",
+                  "Launch aligned 4 Ps and bridge Paid/Earned reach into Owned channels",
+                  "Track CAC, LTV, and funnel stages to locate the tightest bottleneck",
+                  "Run single-variable A/B tests on bottlenecks and reinvest in retention"
+                ],
+                "media": null,
+                "misconception_note": "Many startups start at step 4 or 5—buying ads and tweaking buttons—before locking down who they serve and what transformation they deliver.",
+                "prompt": "Order the complete end-to-end growth playbook from foundation to sustainable scale",
+                "type": "order_sequence"
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 4,
+          "subtitle": "Full-stack strategy, channels, and metrics",
+          "title": "Growth Strategist Final Boss",
+          "xp_reward": 50
+        }
+      ],
+      "order_index": 3,
+      "title": "Metrics, Testing & Sustainable Scaling"
+    }
+  ]
+}

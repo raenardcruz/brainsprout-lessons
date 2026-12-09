@@ -1,0 +1,2403 @@
+{
+  "accent_color": "#58CC02",
+  "activity_mode": "auto",
+  "biome": "meadow",
+  "description": "Master how modern apps serve millions of users without crashing. Build rock-solid mental models for scaling, databases, caching, and fault tolerance.",
+  "difficulty": "beginner",
+  "icon_emoji": "🏗️",
+  "learning_goal": "Deep understanding and long-term recall",
+  "schema_version": 2,
+  "tags": [
+    "architecture",
+    "backend",
+    "scalability",
+    "system design"
+  ],
+  "title": "System Design Architecture",
+  "units": [
+    {
+      "building_type": "hut",
+      "color_theme": "green",
+      "description": "Understand how requests travel, why single servers break, and how load balancers and caches keep apps fast.",
+      "learning_objectives": [
+        "Trace the client-server request lifecycle and identify single points of failure",
+        "Distinguish between vertical and horizontal scaling trade-offs",
+        "Apply load balancing and caching strategies to handle sudden traffic spikes"
+      ],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Every web or mobile app begins as a conversation between a client (your browser or phone) and a server (a remote computer running your backend code). Before they can talk, DNS acts like the internet's phonebook, translating a human-readable domain name into a server's numerical IP address.",
+                    "id": "blk_051e92a2",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Clients initiate requests using an IP address resolved via DNS, and servers process and return responses.",
+                    "id": "blk_6875fc4b",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "DNS = Directory of Numbers for Servers.",
+                    "id": "blk_425fe029",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "When you type 'myapp.com', DNS hands your phone '93.184.216.34' so your browser knows which exact server to knock on.",
+                    "filename": null,
+                    "id": "blk_16cc1986",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Every web or mobile app begins as a conversation between a client (your browser or phone) and a server (a remote computer running your backend code). Before they can talk, DNS acts like the internet's phonebook, translating a human-readable domain name into a server's numerical IP address.",
+                "example": "When you type 'myapp.com', DNS hands your phone '93.184.216.34' so your browser knows which exact server to knock on.",
+                "id": "u1_l1_c1",
+                "key_takeaway": "Clients initiate requests using an IP address resolved via DNS, and servers process and return responses.",
+                "mnemonic": "DNS = Directory of Numbers for Servers.",
+                "title": "Client, Server & DNS"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Latency is how long a single request takes from start to finish, while throughput is how many requests the system can handle per second. Optimizing one does not automatically fix the other—a wide highway carries many cars (high throughput), even if the speed limit is slow (high latency).",
+                    "id": "blk_52150925",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Latency measures speed per request (milliseconds); throughput measures total capacity per second (RPS).",
+                    "id": "blk_66e98599",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Latency = Length of one trip; Throughput = Total traffic through the tunnel.",
+                    "id": "blk_4eeab81a",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A video upload takes 10 seconds (high latency), but a server might process 5,000 uploads simultaneously (high throughput).",
+                    "filename": null,
+                    "id": "blk_528cec7c",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Latency is how long a single request takes from start to finish, while throughput is how many requests the system can handle per second. Optimizing one does not automatically fix the other—a wide highway carries many cars (high throughput), even if the speed limit is slow (high latency).",
+                "example": "A video upload takes 10 seconds (high latency), but a server might process 5,000 uploads simultaneously (high throughput).",
+                "id": "u1_l1_c2",
+                "key_takeaway": "Latency measures speed per request (milliseconds); throughput measures total capacity per second (RPS).",
+                "mnemonic": "Latency = Length of one trip; Throughput = Total traffic through the tunnel.",
+                "title": "Latency vs. Throughput"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "If your entire application runs on one server, that server is a Single Point of Failure: if its power supply fries or its memory fills up, 100% of your users are locked out. Great system design hunts down SPOFs and eliminates them through redundancy.",
+                    "id": "blk_ee4753b0",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Any component whose failure brings down the entire system is a Single Point of Failure.",
+                    "id": "blk_debbe8ac",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "One bridge to the island = one storm cuts everyone off.",
+                    "id": "blk_4c973b7a",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A startup hosting both its website and database on one cloud VM goes completely dark during an unexpected hardware reboot.",
+                    "filename": null,
+                    "id": "blk_86b8eef5",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "If your entire application runs on one server, that server is a Single Point of Failure: if its power supply fries or its memory fills up, 100% of your users are locked out. Great system design hunts down SPOFs and eliminates them through redundancy.",
+                "example": "A startup hosting both its website and database on one cloud VM goes completely dark during an unexpected hardware reboot.",
+                "id": "u1_l1_c3",
+                "key_takeaway": "Any component whose failure brings down the entire system is a Single Point of Failure.",
+                "mnemonic": "One bridge to the island = one storm cuts everyone off.",
+                "title": "Single Point of Failure (SPOF)"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "40ms per request shows great latency, but crashing at 500 requests per second means the system lacks sufficient throughput.",
+                "hint": "Look at whether the problem happens with one request or many simultaneous requests.",
+                "id": "u1_l1_e1",
+                "media": null,
+                "misconception_note": "Beginners often equate 'fast response for one user' with 'scalable system,' forgetting that concurrent volume tests throughput, not latency.",
+                "options": [
+                  "DNS resolution speed",
+                  "Throughput capacity",
+                  "Single-request latency",
+                  "Client rendering time"
+                ],
+                "prompt": "A checkout API responds in 40 milliseconds for a single user, but crashes as soon as 500 users click 'Buy' in the same second. Which metric is failing?",
+                "type": "multiple_choice"
+              },
+              {
+                "explanation": "The client cannot send an HTTP packet to a server until DNS provides the destination IP address, after which the server processes and responds.",
+                "hint": "You need a street address before you can mail a letter.",
+                "id": "u1_l1_e2",
+                "items": [
+                  "User enters a URL in the client browser",
+                  "Client queries DNS to translate the domain into an IP address",
+                  "Client sends an HTTP request to the server's IP address",
+                  "Server processes the logic and sends back an HTTP response"
+                ],
+                "media": null,
+                "misconception_note": "A common mistake is thinking the server triggers DNS; in reality, the client resolves the IP before connecting to the server.",
+                "prompt": "Order the steps of a standard web request from user click to screen update:",
+                "type": "order_sequence"
+              },
+              {
+                "correct_answers": [
+                  "single point of failure",
+                  "redundancy"
+                ],
+                "explanation": "A single point of failure (SPOF) removes fault tolerance; adding redundant backups ensures another component can take over.",
+                "hint": "Think about what happens when you only have one engine on an airplane versus two.",
+                "id": "u1_l1_e3",
+                "media": null,
+                "misconception_note": "Adding faster hardware reduces latency, not SPOF—only redundancy (backup components) removes a single point of failure.",
+                "prompt": "Complete the core reliability principle:",
+                "sentence_parts": [
+                  "A component that causes the entire system to go down if it fails is called a ",
+                  ", which architects eliminate by adding ",
+                  "."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "single point of failure",
+                  "redundancy",
+                  "latency spike",
+                  "domain name"
+                ]
+              },
+              {
+                "correction": "makes each individual trip faster, though CPU or memory limits may still bottleneck concurrent throughput",
+                "explanation": "Lower latency helps requests finish sooner, which can free connections slightly faster, but it never guarantees 10x throughput if CPU, disk I/O, or memory is saturated.",
+                "flawed_segment": "guarantees that your server can now handle 10x more concurrent users",
+                "hint": "If a cashier scans items faster, does a tiny store suddenly fit 10x more people inside?",
+                "id": "u1_l1_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Learners frequently treat latency and throughput as direct mathematical inverses, ignoring shared resource bottlenecks.",
+                "prompt": "Evaluate this system design claim:",
+                "statement": "Decreasing network latency from 200ms to 20ms guarantees that your server can now handle 10x more concurrent users without crashing.",
+                "type": "true_false_spot"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "Requests, latency, and bottlenecks",
+          "title": "The Client-Server Dance",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Vertical scaling (scaling up) means upgrading your existing server with a beefier CPU and more RAM. Horizontal scaling (scaling out) means adding more servers side-by-side to share the workload. Vertical scaling is simple but hits a hard hardware ceiling; horizontal scaling scales almost infinitely.",
+                    "id": "blk_eb7c1349",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Scale up for simplicity on one machine; scale out for massive capacity and redundancy across many machines.",
+                    "id": "blk_83bf3e7e",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Up = Upgrade one truck to a monster truck. Out = Outsource to a fleet of vans.",
+                    "id": "blk_d70d9d60",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Upgrading a 4GB server to 64GB is vertical; running 16 copies of a 4GB server is horizontal.",
+                    "filename": null,
+                    "id": "blk_1cfbbba3",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Vertical scaling (scaling up) means upgrading your existing server with a beefier CPU and more RAM. Horizontal scaling (scaling out) means adding more servers side-by-side to share the workload. Vertical scaling is simple but hits a hard hardware ceiling; horizontal scaling scales almost infinitely.",
+                "example": "Upgrading a 4GB server to 64GB is vertical; running 16 copies of a 4GB server is horizontal.",
+                "id": "u1_l2_c1",
+                "key_takeaway": "Scale up for simplicity on one machine; scale out for massive capacity and redundancy across many machines.",
+                "mnemonic": "Up = Upgrade one truck to a monster truck. Out = Outsource to a fleet of vans.",
+                "title": "Vertical vs. Horizontal Scaling"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "When you have ten servers instead of one, how does a client know which server to talk to? A Load Balancer sits in front of your server pool as a traffic cop, using algorithms like Round Robin or Least Connections to distribute incoming requests evenly and skip any server that stops responding to health checks.",
+                    "id": "blk_7f87b897",
+                    "type": "text"
+                  },
+                  {
+                    "content": "A load balancer distributes incoming traffic across healthy servers and prevents any single machine from overloading.",
+                    "id": "blk_fc77f459",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Load Balancer = Supermarket manager directing shoppers to the shortest open checkout lane.",
+                    "id": "blk_a7f4f854",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Using Round Robin, Request 1 goes to Server A, Request 2 to Server B, Request 3 to Server C, and Request 4 back to Server A.",
+                    "filename": null,
+                    "id": "blk_9d8dd643",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "When you have ten servers instead of one, how does a client know which server to talk to? A Load Balancer sits in front of your server pool as a traffic cop, using algorithms like Round Robin or Least Connections to distribute incoming requests evenly and skip any server that stops responding to health checks.",
+                "example": "Using Round Robin, Request 1 goes to Server A, Request 2 to Server B, Request 3 to Server C, and Request 4 back to Server A.",
+                "id": "u1_l2_c2",
+                "key_takeaway": "A load balancer distributes incoming traffic across healthy servers and prevents any single machine from overloading.",
+                "mnemonic": "Load Balancer = Supermarket manager directing shoppers to the shortest open checkout lane.",
+                "title": "The Load Balancer"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "If Server A stores your login session in its own RAM, and the load balancer sends your next click to Server B, Server B won't know who you are! To scale horizontally with ease, application servers should be stateless—storing session data externally in a shared database or cache so any server can handle any request.",
+                    "id": "blk_16a7b2b7",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Stateless servers keep zero user session memory locally, letting a load balancer route any user to any server.",
+                    "id": "blk_ab82e331",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Stateless = Amnesia servers that check a shared notebook (DB/Cache) every time.",
+                    "id": "blk_e3c15c51",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A user logs in via Server 1, which saves a session token in Redis; Server 3 can verify that token milliseconds later.",
+                    "filename": null,
+                    "id": "blk_7588f443",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "If Server A stores your login session in its own RAM, and the load balancer sends your next click to Server B, Server B won't know who you are! To scale horizontally with ease, application servers should be stateless—storing session data externally in a shared database or cache so any server can handle any request.",
+                "example": "A user logs in via Server 1, which saves a session token in Redis; Server 3 can verify that token milliseconds later.",
+                "id": "u1_l2_c3",
+                "key_takeaway": "Stateless servers keep zero user session memory locally, letting a load balancer route any user to any server.",
+                "mnemonic": "Stateless = Amnesia servers that check a shared notebook (DB/Cache) every time.",
+                "title": "Stateless vs. Stateful Servers"
+              }
+            ],
+            "exercises": [
+              {
+                "explanation": "Horizontal scaling requires a load balancer to route traffic and stateless servers so requests don't break when routed to different machines.",
+                "hint": "Think about whether you are making one machine bigger or adding more machines.",
+                "id": "u1_l2_e1",
+                "media": null,
+                "misconception_note": "Learners often confuse vertical scaling with load balancing—vertical scaling only uses one machine, so no load balancer is needed.",
+                "pairs": [
+                  {
+                    "left": "Vertical Scaling",
+                    "right": "Upgrading CPU/RAM on a single machine; hits a hardware ceiling"
+                  },
+                  {
+                    "left": "Horizontal Scaling",
+                    "right": "Adding more machines to a pool for high resilience"
+                  },
+                  {
+                    "left": "Load Balancer",
+                    "right": "Distributes requests and checks server health"
+                  },
+                  {
+                    "left": "Stateless Server",
+                    "right": "Stores user session data externally so any node can reply"
+                  }
+                ],
+                "prompt": "Match each scaling concept to its defining characteristic:",
+                "type": "match_pairs"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Because Round Robin sends subsequent requests to different servers, locally stored session state is unavailable on the other servers, logging users out.",
+                "hint": "Server 1 remembers you logged in, but Server 2 just received your next click.",
+                "id": "u1_l2_e2",
+                "media": null,
+                "misconception_note": "Switching load balancing algorithms doesn't fix stateful session loss unless sticky sessions are enabled—and moving state out to a shared store is far cleaner.",
+                "options": [
+                  "DNS TTL is set too low",
+                  "Servers are storing login sessions in local memory (stateful)",
+                  "Vertical scaling hit its CPU limit",
+                  "The load balancer is using Least Connections instead of Round Robin"
+                ],
+                "prompt": "Users report randomly getting logged out right after you add three new web servers behind a Round Robin load balancer. What is the most likely architectural bug?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "health checks",
+                  "crashed"
+                ],
+                "explanation": "Health checks allow the load balancer to detect unresponsive nodes and route traffic only to healthy servers.",
+                "hint": "Think of a pulse check before handing someone heavy work.",
+                "id": "u1_l2_e3",
+                "media": null,
+                "misconception_note": "Without active health checks, a load balancer would blindly keep sending 1/N of user traffic to a dead server.",
+                "prompt": "Complete how load balancers handle crashed machines:",
+                "sentence_parts": [
+                  "A load balancer periodically pings backend servers with ",
+                  " so it can automatically stop sending traffic to a ",
+                  " instance."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "health checks",
+                  "crashed",
+                  "vertical upgrades",
+                  "stateless"
+                ]
+              },
+              {
+                "correction": "leaves local disk files isolated on individual servers unless moved to shared object storage",
+                "explanation": "Servers do not magically share local disks or memory; scaling out requires designing stateless services that use shared databases or object storage.",
+                "flawed_segment": "automatically syncs across new servers",
+                "hint": "If you save a photo to Laptop A's hard drive, does it appear on Laptop B?",
+                "id": "u1_l2_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Vertical scaling needs zero code changes, which tricks people into thinking horizontal scaling is equally automatic.",
+                "prompt": "Check this architecture statement for accuracy:",
+                "statement": "Horizontal scaling completely eliminates the need for code changes because any application storing files on local disk automatically syncs across new servers.",
+                "type": "true_false_spot"
+              },
+              {
+                "category": "practice",
+                "estimated_minutes": 4,
+                "expected_output": "A clear flow diagram proving that S3 can authenticate a user who logged in on S1 without sticky sessions.",
+                "explanation": "Physically drawing the split path forces you to verify where state lives, turning 'stateless' from a buzzword into concrete topology.",
+                "hint": "Keep S1, S2, and S3 completely independent of each other.",
+                "id": "u1_l2_e5",
+                "instruction": "Grab paper, a whiteboard, or a simple text editor and trace a user login + profile view across a stateless horizontally scaled system. Complete every step below before clicking Done.",
+                "language": null,
+                "media": null,
+                "misconception_note": "Make sure arrows for Request 1 and Request 2 don't jump sideways between S1 and S3—stateless servers talk to the shared store, not each other.",
+                "prompt": "Sketch a Horizontally Scaled Request Flow",
+                "starter_code": null,
+                "steps": [
+                  "Draw 1 Client connected to 1 Load Balancer.",
+                  "Draw 3 Stateless App Servers (S1, S2, S3) behind the Load Balancer, all connected to 1 shared Session Store / Database.",
+                  "Trace Request 1 (Login): Client -> Load Balancer -> S1 -> writes session token to Shared Store.",
+                  "Trace Request 2 (View Profile): Client -> Load Balancer -> S3 -> reads session token from Shared Store and returns profile."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/33db717a-ad42-4128-92ea-b32a1e936edb.jpg",
+          "level_type": "lesson",
+          "order_index": 2,
+          "subtitle": "Load balancers and stateless design",
+          "title": "Scaling Up vs. Out",
+          "xp_reward": 25
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Reading data from a hard disk database takes milliseconds, while reading from RAM (in-memory cache like Redis) takes microseconds—often 100x faster. In the Cache-Aside pattern, the server checks the cache first: a 'Cache Hit' returns data immediately, while a 'Cache Miss' fetches from the database and saves a copy in the cache for next time.",
+                    "id": "blk_609872cb",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Caches trade cheap disk space for ultra-fast RAM lookups to avoid repeating expensive database queries.",
+                    "id": "blk_7e60f0be",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Cache = Keeping your favorite mug on the counter instead of walking to the basement storage box.",
+                    "id": "blk_7f9afee0",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Checking the top 10 trending news articles from Redis serves 100,000 readers without hitting the SQL database 100,000 times.",
+                    "filename": null,
+                    "id": "blk_dd33a724",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Reading data from a hard disk database takes milliseconds, while reading from RAM (in-memory cache like Redis) takes microseconds—often 100x faster. In the Cache-Aside pattern, the server checks the cache first: a 'Cache Hit' returns data immediately, while a 'Cache Miss' fetches from the database and saves a copy in the cache for next time.",
+                "example": "Checking the top 10 trending news articles from Redis serves 100,000 readers without hitting the SQL database 100,000 times.",
+                "id": "u1_l3_c1",
+                "key_takeaway": "Caches trade cheap disk space for ultra-fast RAM lookups to avoid repeating expensive database queries.",
+                "mnemonic": "Cache = Keeping your favorite mug on the counter instead of walking to the basement storage box.",
+                "title": "Caching: The Memory Shortcut"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Because RAM is small and database values change, cached data can grow stale. Setting a Time-To-Live (TTL) automatically expires cached entries after a set duration (e.g., 60 seconds), while eviction policies like LRU (Least Recently Used) kick out old items when memory fills up.",
+                    "id": "blk_2712d2ed",
+                    "type": "text"
+                  },
+                  {
+                    "content": "TTL prevents stale data from living forever, and LRU eviction keeps cache memory from overflowing.",
+                    "id": "blk_f14176bf",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "TTL = Expiration date on milk; LRU = Throwing out the oldest forgotten leftovers when the fridge is full.",
+                    "id": "blk_3c49748b",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A stock price cache with a 5-second TTL guarantees users never see prices older than 5 seconds.",
+                    "filename": null,
+                    "id": "blk_d896b82d",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Because RAM is small and database values change, cached data can grow stale. Setting a Time-To-Live (TTL) automatically expires cached entries after a set duration (e.g., 60 seconds), while eviction policies like LRU (Least Recently Used) kick out old items when memory fills up.",
+                "example": "A stock price cache with a 5-second TTL guarantees users never see prices older than 5 seconds.",
+                "id": "u1_l3_c2",
+                "key_takeaway": "TTL prevents stale data from living forever, and LRU eviction keeps cache memory from overflowing.",
+                "mnemonic": "TTL = Expiration date on milk; LRU = Throwing out the oldest forgotten leftovers when the fridge is full.",
+                "title": "TTL & Cache Invalidation"
+              }
+            ],
+            "exercises": [
+              {
+                "explanation": "On a miss, the app falls back to the database and populates the cache so the very next request becomes a fast Cache Hit.",
+                "hint": "Check fast memory first, fall back to slow storage, then remember it for later.",
+                "id": "u1_l3_e1",
+                "items": [
+                  "App server checks Redis cache for the user profile",
+                  "Redis reports a Cache Miss",
+                  "App server queries the primary database for the profile",
+                  "App server writes the profile into Redis with a TTL and returns it to the user"
+                ],
+                "media": null,
+                "misconception_note": "Beginners sometimes put 'write to Redis' before querying the database, which is impossible because you don't have the data yet.",
+                "prompt": "Put the Cache-Aside steps in order when a user requests a profile that is NOT yet cached:",
+                "type": "order_sequence"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "LRU automatically removes items that haven't been requested recently, preserving RAM for the hot, frequently accessed product pages.",
+                "hint": "If your desk is small, keep the tools you just used and put away the ones gathering dust.",
+                "id": "u1_l3_e2",
+                "media": null,
+                "misconception_note": "With infinite TTL and no eviction, the 4GB cache fills up and starts rejecting all new writes or crashing.",
+                "options": [
+                  "Disable caching completely",
+                  "LRU (Least Recently Used) eviction",
+                  "Infinite TTL with no eviction",
+                  "Vertical scaling the client's browser"
+                ],
+                "prompt": "Your Redis cache only has 4GB of RAM, and you want to store 50GB of product pages while keeping the most popular items fast. Which eviction policy fits best?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "TTL",
+                  "staleness"
+                ],
+                "explanation": "Time-To-Live (TTL) bounds how stale cached data can get while drastically cutting database load.",
+                "hint": "Think of the acronym for how long an item stays alive in memory.",
+                "id": "u1_l3_e3",
+                "media": null,
+                "misconception_note": "Caching is rarely 100% real-time unless you explicitly invalidate on every write; a short TTL is a deliberate trade-off.",
+                "prompt": "Complete the caching trade-off statement:",
+                "sentence_parts": [
+                  "To prevent users from seeing outdated data forever, engineers attach a ",
+                  " to cached keys, accepting brief ",
+                  " in exchange for massive speed."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "TTL",
+                  "staleness",
+                  "SPOF",
+                  "vertical scaling"
+                ]
+              },
+              {
+                "category": "practice",
+                "estimated_minutes": 5,
+                "expected_output": "Average ~100 RPS, Peak ~300 RPS, and with a 90% cache hit rate only ~30 RPS actually reach the database.",
+                "explanation": "Rounding 86,400 seconds to 100,000 lets you estimate RPS in seconds during design interviews and shows a 90% cache hit cuts DB load by 10x.",
+                "hint": "86,400 seconds is close enough to 100,000 for rapid estimation.",
+                "id": "u1_l3_e4",
+                "instruction": "System architects estimate scale with quick mental math before writing code. Calculate the numbers below by hand or in a scratchpad to see why caching matters.",
+                "language": null,
+                "media": null,
+                "misconception_note": "Always plan for Peak RPS (2x–5x average), not Daily Average, because traffic clusters during waking hours and viral moments.",
+                "prompt": "Back-of-the-Envelope Capacity Drill",
+                "starter_code": null,
+                "steps": [
+                  "Assume 1 million Daily Active Users (DAU), and each user loads the home feed 10 times per day.",
+                  "Calculate total daily requests: 1,000,000 × 10 = 10,000,000 requests/day.",
+                  "Divide by ~86,400 seconds/day (round to 100,000 seconds for quick mental math) to estimate average Requests Per Second (RPS): ~100 RPS.",
+                  "Multiply average RPS by 3x for peak traffic: ~300 RPS. Now calculate how many DB queries hit your database if a cache achieves a 90% hit rate (hint: only 10% miss!)."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "practice",
+          "order_index": 3,
+          "subtitle": "Caching and architecture sketching",
+          "title": "Traffic & Speed Drills",
+          "xp_reward": 30
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "A resilient beginner architecture layers these exact building blocks together: Clients resolve DNS to hit a redundant Load Balancer, which spreads traffic across Stateless App Servers. Those servers check a fast In-Memory Cache before touching the Database—giving you speed, horizontal scale, and zero web-tier single points of failure.",
+                    "id": "blk_94515c83",
+                    "type": "text"
+                  },
+                  {
+                    "content": "DNS -> Load Balancer -> Stateless Servers -> Cache -> Database is the backbone of scalable web systems.",
+                    "id": "blk_b2140672",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "D-L-S-C-D: Don't Let Servers Crash Daily.",
+                    "id": "blk_7dca0bec",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "When a celebrity shares a product link, the Load Balancer scales out Stateless Servers while Redis absorbs 95% of repeated product reads.",
+                    "filename": null,
+                    "id": "blk_814bec93",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "A resilient beginner architecture layers these exact building blocks together: Clients resolve DNS to hit a redundant Load Balancer, which spreads traffic across Stateless App Servers. Those servers check a fast In-Memory Cache before touching the Database—giving you speed, horizontal scale, and zero web-tier single points of failure.",
+                "example": "When a celebrity shares a product link, the Load Balancer scales out Stateless Servers while Redis absorbs 95% of repeated product reads.",
+                "id": "u1_l4_c1",
+                "key_takeaway": "DNS -> Load Balancer -> Stateless Servers -> Cache -> Database is the backbone of scalable web systems.",
+                "mnemonic": "D-L-S-C-D: Don't Let Servers Crash Daily.",
+                "title": "The Complete Unit 1 Blueprint"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Fixing one bottleneck always exposes the next one downstream. Adding 20 app servers solves web CPU limits, but if all 20 hammer one uncached database, the database becomes your new bottleneck and SPOF. Always trace the full request path end-to-end.",
+                    "id": "blk_630ea0d0",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Scaling one tier without protecting downstream tiers just moves the bottleneck.",
+                    "id": "blk_9f17edd4",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Widening a funnel's top only floods the narrow spout faster.",
+                    "id": "blk_265d864e",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Auto-scaling from 2 to 50 web servers during a flash sale crashes a single database unless a cache shields it.",
+                    "filename": null,
+                    "id": "blk_cc805b00",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Fixing one bottleneck always exposes the next one downstream. Adding 20 app servers solves web CPU limits, but if all 20 hammer one uncached database, the database becomes your new bottleneck and SPOF. Always trace the full request path end-to-end.",
+                "example": "Auto-scaling from 2 to 50 web servers during a flash sale crashes a single database unless a cache shields it.",
+                "id": "u1_l4_c2",
+                "key_takeaway": "Scaling one tier without protecting downstream tiers just moves the bottleneck.",
+                "mnemonic": "Widening a funnel's top only floods the narrow spout faster.",
+                "title": "Watch for Moving Bottlenecks"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Adding more app servers just sends even more queries to the overloaded database. Caching the homepage absorbs repeated reads in RAM and shields the database.",
+                "hint": "Look at which layer is actually choking at 100% CPU.",
+                "id": "u1_l4_e1",
+                "media": null,
+                "misconception_note": "Adding app servers when the database is at 100% CPU actually makes outages worse by opening more concurrent DB connections.",
+                "options": [
+                  "Add 10 more stateless app servers",
+                  "Introduce an in-memory cache (like Redis) for the homepage data",
+                  "Switch DNS to point directly to Server #1",
+                  "Move login sessions from the database onto each server's local RAM"
+                ],
+                "prompt": "A viral tweet sends 20,000 requests/sec to your app's homepage. You already have a Load Balancer and 10 stateless servers, yet latency spikes to 15 seconds and the database CPU hits 100%. What is the fastest high-impact fix?",
+                "type": "multiple_choice"
+              },
+              {
+                "correction": "still leaves the single load balancer itself as a Single Point of Failure",
+                "explanation": "If you only run one load balancer and it crashes, none of your 5 healthy app servers can receive traffic! Production systems run active/passive or clustered load balancers.",
+                "flawed_segment": "guarantees there are zero Single Points of Failure",
+                "hint": "Trace what happens if the traffic cop itself passes out.",
+                "id": "u1_l4_e2",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Engineers often add redundancy to app servers while forgetting the single load balancer sitting right in front of them.",
+                "prompt": "Spot the flaw in this boss-level architecture claim:",
+                "statement": "Deploying 5 stateless app servers behind a single load balancer guarantees there are zero Single Points of Failure left in the web tier.",
+                "type": "true_false_spot"
+              },
+              {
+                "explanation": "Each failure mode maps directly to a core Unit 1 pattern: horizontal scale, statelessness, caching, and active health checks.",
+                "hint": "Diagnose whether the bug is state, hardware ceiling, read load, or routing.",
+                "id": "u1_l4_e3",
+                "media": null,
+                "misconception_note": "Avoid throwing one silver bullet (like 'add a cache') at every symptom—match the tool to the specific bottleneck.",
+                "pairs": [
+                  {
+                    "left": "One server's RAM maxed out at hardware limit",
+                    "right": "Switch to horizontal scaling"
+                  },
+                  {
+                    "left": "Users logged out on every second page refresh",
+                    "right": "Move session state out of server RAM"
+                  },
+                  {
+                    "left": "Identical read queries hammering the database",
+                    "right": "Add a Cache-Aside layer with TTL"
+                  },
+                  {
+                    "left": "Traffic still routed to a dead backend node",
+                    "right": "Enable Load Balancer health checks"
+                  }
+                ],
+                "prompt": "Match each crisis symptom to the architectural solution:",
+                "type": "match_pairs"
+              },
+              {
+                "correct_answers": [
+                  "DNS",
+                  "load balancer",
+                  "stateless",
+                  "cache"
+                ],
+                "explanation": "This four-step pipeline gives you discoverability (DNS), distribution (load balancer), horizontal elasticity (stateless servers), and speed (cache).",
+                "hint": "Follow the packet from domain name to memory lookup.",
+                "id": "u1_l4_e4",
+                "media": null,
+                "misconception_note": "Ensure 'stateless' is paired with horizontal routing behind a load balancer—a stateful server breaks clean scaling.",
+                "prompt": "Assemble the end-to-end scalable read flow:",
+                "sentence_parts": [
+                  "A client resolves ",
+                  " to reach a redundant ",
+                  ", which routes to a ",
+                  " server that checks ",
+                  " before querying the database."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "DNS",
+                  "load balancer",
+                  "stateless",
+                  "cache",
+                  "stateful",
+                  "vertical disk"
+                ]
+              },
+              {
+                "category": "practice",
+                "estimated_minutes": 5,
+                "expected_output": "A 4-point architecture checklist transforming a single stateful box into a load-balanced, stateless, cached multi-tier system.",
+                "explanation": "Auditing flawed designs cements your ability to spot SPOFs, stateful traps, and uncached database bottlenecks in real-world interviews and projects.",
+                "hint": "Check every component from Unit 1: SPOF, state, load balancing, and caching.",
+                "id": "u1_l4_e5",
+                "instruction": "Imagine a friend shows you this setup: '1 large server running both the web app and database, storing user sessions in app memory, with no cache.' Write down your 4-step upgrade plan to make it handle 100x traffic safely.",
+                "language": null,
+                "media": null,
+                "misconception_note": "Don't forget to separate the database from the web server—keeping the DB inside each web server creates split, out-of-sync data.",
+                "prompt": "Boss Audit: Rescue a Fragile Startup Architecture",
+                "starter_code": null,
+                "steps": [
+                  "Identify at least 2 Single Points of Failure in the original setup.",
+                  "Separate the database onto its own machine and externalize user sessions so the web tier becomes stateless.",
+                  "Place redundant Load Balancers in front of at least 2 horizontally scaled web servers.",
+                  "Add a Redis Cache-Aside layer with a reasonable TTL (e.g., 60s) and LRU eviction to shield the database from repeated reads."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 4,
+          "subtitle": "Unit 1 Boss Challenge",
+          "title": "Surviving Viral Traffic",
+          "xp_reward": 50
+        }
+      ],
+      "order_index": 1,
+      "title": "Foundations of Scale"
+    },
+    {
+      "building_type": "atelier",
+      "color_theme": "blue",
+      "description": "Choose the right database, speed up slow queries, and split massive datasets across machines.",
+      "learning_objectives": [
+        "Compare relational (SQL) and non-relational (NoSQL) data models",
+        "Use database indexing and read replicas to reduce read bottlenecks",
+        "Explain sharding strategies and partition key trade-offs"
+      ],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "SQL databases store data in rigid tables with predefined columns and rows, just like interconnected spreadsheets. They use foreign keys to link tables together and guarantee ACID transactions so money transfers or inventory counts never end up half-finished.",
+                    "id": "blk_3c90d3f6",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Choose SQL when your data has clear relationships, strict schemas, and needs rock-solid consistency.",
+                    "id": "blk_9620b879",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "SQL = Structured Questionable-free Ledger (rigid rows, strict rules, zero math errors).",
+                    "id": "blk_13ff266a",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A banking app stores Accounts in one table and Transactions in another so transferring $50 atomically deducts from Alice and adds to Bob.",
+                    "filename": null,
+                    "id": "blk_4ea0b0cd",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "SQL databases store data in rigid tables with predefined columns and rows, just like interconnected spreadsheets. They use foreign keys to link tables together and guarantee ACID transactions so money transfers or inventory counts never end up half-finished.",
+                "example": "A banking app stores Accounts in one table and Transactions in another so transferring $50 atomically deducts from Alice and adds to Bob.",
+                "id": "u2_l1_c1",
+                "key_takeaway": "Choose SQL when your data has clear relationships, strict schemas, and needs rock-solid consistency.",
+                "mnemonic": "SQL = Structured Questionable-free Ledger (rigid rows, strict rules, zero math errors).",
+                "title": "Relational Databases (SQL)"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "NoSQL databases skip rigid tables in favor of flexible structures like JSON documents, key-value pairs, or wide columns. Because records do not require heavy cross-table joins, NoSQL databases easily spread across many servers to handle massive write speeds and changing data shapes.",
+                    "id": "blk_9cfbd72f",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Choose NoSQL when your data shape evolves fast or you need massive horizontal scale with simple lookups.",
+                    "id": "blk_4c8afadf",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "NoSQL = Not Only Tables—think flexible folders instead of locked spreadsheets.",
+                    "id": "blk_f9fee671",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "An e-commerce catalog stores laptops, shoes, and books as separate JSON documents because each product type has totally different attributes.",
+                    "filename": null,
+                    "id": "blk_dd18029c",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "NoSQL databases skip rigid tables in favor of flexible structures like JSON documents, key-value pairs, or wide columns. Because records do not require heavy cross-table joins, NoSQL databases easily spread across many servers to handle massive write speeds and changing data shapes.",
+                "example": "An e-commerce catalog stores laptops, shoes, and books as separate JSON documents because each product type has totally different attributes.",
+                "id": "u2_l1_c2",
+                "key_takeaway": "Choose NoSQL when your data shape evolves fast or you need massive horizontal scale with simple lookups.",
+                "mnemonic": "NoSQL = Not Only Tables—think flexible folders instead of locked spreadsheets.",
+                "title": "Non-Relational Databases (NoSQL)"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Without an index, a database must scan every single row from top to bottom to find one user—a slow full-table scan. An index builds a sorted lookup structure (often a B-Tree) on a specific column so queries jump straight to the matching rows, though every write now takes slightly longer to update the index too.",
+                    "id": "blk_3e0bcbbe",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Indexes make reads dramatically faster at the cost of extra disk space and slightly slower writes.",
+                    "id": "blk_a591d63c",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Index = Back-of-the-book glossary: instant page jump for readers, extra work for the author when editing.",
+                    "id": "blk_db2c8719",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Adding an index on the user_email column turns a 2-second scan of 10 million users into a 3-millisecond lookup.",
+                    "filename": null,
+                    "id": "blk_129e6598",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Without an index, a database must scan every single row from top to bottom to find one user—a slow full-table scan. An index builds a sorted lookup structure (often a B-Tree) on a specific column so queries jump straight to the matching rows, though every write now takes slightly longer to update the index too.",
+                "example": "Adding an index on the user_email column turns a 2-second scan of 10 million users into a 3-millisecond lookup.",
+                "id": "u2_l1_c3",
+                "key_takeaway": "Indexes make reads dramatically faster at the cost of extra disk space and slightly slower writes.",
+                "mnemonic": "Index = Back-of-the-book glossary: instant page jump for readers, extra work for the author when editing.",
+                "title": "Database Indexing: The Book Index"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "SQL databases enforce ACID transactions (Atomicity, Consistency, Isolation, Durability), ensuring a debit and matching credit succeed or fail together as one indivisible unit.",
+                "hint": "Think about which model guarantees an all-or-nothing financial transfer.",
+                "id": "u2_l1_e1",
+                "media": null,
+                "misconception_note": "Beginners often pick NoSQL for every modern app, forgetting that financial ledgers prioritize strict transactional consistency over schema flexibility.",
+                "options": [
+                  "Schema-free JSON documents for flexible fields",
+                  "Relational SQL tables with ACID transactions",
+                  "Skipping indexes so writes happen faster",
+                  "Storing all balances inside browser cookies"
+                ],
+                "prompt": "You are building a payment ledger where transferring funds must either complete both the debit and credit or cancel completely. Which database characteristic matters most here?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "read",
+                  "write"
+                ],
+                "explanation": "An index acts like a sorted shortcut for finding rows (reads), while inserts, updates, and deletes (writes) must keep both the table and the index synchronized.",
+                "hint": "Compare looking up a word in a book versus rewriting the book.",
+                "id": "u2_l1_e2",
+                "media": null,
+                "misconception_note": "Learners sometimes assume indexes are free performance magic and add them to every column, accidentally bogging down write-heavy tables.",
+                "prompt": "Complete the rule about database indexing.",
+                "sentence_parts": [
+                  "Adding an index speeds up ",
+                  " queries by avoiding a full-table scan, but slows down ",
+                  " operations because the index must also be updated."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "read",
+                  "write",
+                  "DNS",
+                  "stateless"
+                ]
+              },
+              {
+                "explanation": "Relational SQL shines for transactional integrity, NoSQL document stores fit varied nested schemas, and indexes eliminate full-table scans on frequent lookup keys.",
+                "hint": null,
+                "id": "u2_l1_e3",
+                "media": null,
+                "misconception_note": "Watch out for thinking SQL cannot scale at all or NoSQL cannot store structured data—the choice is about trade-offs between strict relationships and flexible scale.",
+                "pairs": [
+                  {
+                    "left": "Bank account transfers needing strict consistency",
+                    "right": "SQL (Relational)"
+                  },
+                  {
+                    "left": "Product catalog where every item has unique attributes",
+                    "right": "NoSQL Document Store"
+                  },
+                  {
+                    "left": "Fast lookup of users by email without scanning 5M rows",
+                    "right": "Indexed Column"
+                  }
+                ],
+                "prompt": "Match each data scenario to the best database fit.",
+                "type": "match_pairs"
+              },
+              {
+                "correction": "only index the specific columns frequently used in read queries",
+                "explanation": "Every index adds extra disk writes whenever a new row is inserted. A write-heavy logging table with dozens of indexes will suffer severe write bottlenecks.",
+                "flawed_segment": "put a separate index on every single column",
+                "hint": "Think about what happens during an INSERT when ten indexes exist.",
+                "id": "u2_l1_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Because indexes speed up SELECT queries, people mistakenly think more indexes always equal a faster database overall.",
+                "prompt": "Evaluate this engineering claim about database indexing.",
+                "statement": "To make a write-heavy logging service as fast as possible, engineers should put a separate index on every single column in the table.",
+                "type": "true_false_spot"
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 4,
+                "expected_output": "CREATE INDEX idx_orders_customer_email ON orders (customer_email); — speeds up email lookups at a small write/storage cost.",
+                "explanation": "Indexing customer_email lets the database jump directly to Sam's orders instead of scanning millions of rows on every page load.",
+                "hint": "Look closely at the column right after WHERE.",
+                "id": "u2_l1_e5",
+                "instruction": "Inspect the SQL table and query below, then write the missing index statement in a scratchpad or local SQL tool to eliminate the full-table scan.",
+                "language": "sql",
+                "media": null,
+                "misconception_note": "A common mistake is indexing total_cents or created_at here just because they look numeric, when the WHERE clause actually filters by customer_email.",
+                "prompt": "Spot and Fix a Slow Query Schema",
+                "starter_code": "CREATE TABLE orders (\n  id BIGINT PRIMARY KEY,\n  customer_email VARCHAR(255),\n  total_cents INT,\n  created_at TIMESTAMP\n);\n\n-- Slow query run 5,000 times per minute:\nSELECT id, total_cents FROM orders WHERE customer_email = 'sam@example.com';",
+                "steps": [
+                  "Read the starter SQL schema and notice which column the SELECT query filters on.",
+                  "Write a CREATE INDEX statement targeting that exact lookup column.",
+                  "Identify one trade-off you would tell a teammate before deploying this index to production."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/69b63bdb-5b31-47fb-9d88-12eafbd86581.jpg",
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "Picking the right vault",
+          "title": "SQL vs. NoSQL",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Most apps read data far more often than they write it—think 100 people viewing a post for every 1 person editing it. With Primary-Replica replication, one Primary database handles all writes and copies changes to one or more Read Replicas, which absorb read traffic and act as hot backups if the Primary fails.",
+                    "id": "blk_aa038dfe",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Read replicas scale read traffic and eliminate a single-database Single Point of Failure, though replicas can lag slightly behind writes.",
+                    "id": "blk_0fb679e1",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "One Chef writes the recipe (Primary); five Printers hand out copies to hungry readers (Replicas).",
+                    "id": "blk_dcd695e6",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A news site sends every new article publish to the Primary database while millions of readers fetch articles from 8 regional Read Replicas.",
+                    "filename": null,
+                    "id": "blk_d4180f40",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Most apps read data far more often than they write it—think 100 people viewing a post for every 1 person editing it. With Primary-Replica replication, one Primary database handles all writes and copies changes to one or more Read Replicas, which absorb read traffic and act as hot backups if the Primary fails.",
+                "example": "A news site sends every new article publish to the Primary database while millions of readers fetch articles from 8 regional Read Replicas.",
+                "id": "u2_l2_c1",
+                "key_takeaway": "Read replicas scale read traffic and eliminate a single-database Single Point of Failure, though replicas can lag slightly behind writes.",
+                "mnemonic": "One Chef writes the recipe (Primary); five Printers hand out copies to hungry readers (Replicas).",
+                "title": "Primary-Replica Replication"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Eventually, a single machine cannot hold all your data or handle all your writes—no matter how many read replicas you add. Sharding splits one giant table into smaller chunks (shards) stored on completely separate database servers, each owning a subset of rows.",
+                    "id": "blk_545a81e5",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Sharding scales both storage capacity and write throughput horizontally across independent database machines.",
+                    "id": "blk_c29ee243",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Sharding = Cutting a 10,000-page phonebook into A-F, G-M, and N-Z binders kept in separate rooms.",
+                    "id": "blk_679c77c3",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A chat app puts users with IDs 1–1M on Shard 1, 1M–2M on Shard 2, and 2M–3M on Shard 3 so writes spread across three servers.",
+                    "filename": null,
+                    "id": "blk_d0f1dcf1",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Eventually, a single machine cannot hold all your data or handle all your writes—no matter how many read replicas you add. Sharding splits one giant table into smaller chunks (shards) stored on completely separate database servers, each owning a subset of rows.",
+                "example": "A chat app puts users with IDs 1–1M on Shard 1, 1M–2M on Shard 2, and 2M–3M on Shard 3 so writes spread across three servers.",
+                "id": "u2_l2_c2",
+                "key_takeaway": "Sharding scales both storage capacity and write throughput horizontally across independent database machines.",
+                "mnemonic": "Sharding = Cutting a 10,000-page phonebook into A-F, G-M, and N-Z binders kept in separate rooms.",
+                "title": "Sharding (Horizontal Partitioning)"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "To route queries to the right shard, the database uses a shard key (partition key) like user_id or country_code. Picking a bad shard key creates a hotspot—where one shard gets 90% of the traffic while other shards sit idle—and querying across multiple shards becomes slow and complex.",
+                    "id": "blk_8f0d4395",
+                    "type": "text"
+                  },
+                  {
+                    "content": "A good shard key spreads data and traffic evenly; a bad shard key creates overloaded hotspot machines.",
+                    "id": "blk_01b5bc2d",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Bad key = Putting every celebrity and busy city in Room 1 while Room 2 holds an empty desert.",
+                    "id": "blk_f1dadb6d",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Sharding a global app by country_code overloads the 'US' shard with millions of users while the 'IS' (Iceland) shard stays nearly empty; hashing user_id spreads traffic evenly.",
+                    "filename": null,
+                    "id": "blk_454dfc4e",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "To route queries to the right shard, the database uses a shard key (partition key) like user_id or country_code. Picking a bad shard key creates a hotspot—where one shard gets 90% of the traffic while other shards sit idle—and querying across multiple shards becomes slow and complex.",
+                "example": "Sharding a global app by country_code overloads the 'US' shard with millions of users while the 'IS' (Iceland) shard stays nearly empty; hashing user_id spreads traffic evenly.",
+                "id": "u2_l2_c3",
+                "key_takeaway": "A good shard key spreads data and traffic evenly; a bad shard key creates overloaded hotspot machines.",
+                "mnemonic": "Bad key = Putting every celebrity and busy city in Room 1 while Room 2 holds an empty desert.",
+                "title": "Partition Keys & Hotspots"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 0,
+                "explanation": "Because the bottleneck is overwhelmingly read-heavy (50,000 reads vs. 200 writes), adding Read Replicas spreads read queries across extra machines without the operational complexity of sharding.",
+                "hint": "Look at the ratio of reads to writes.",
+                "id": "u2_l2_e1",
+                "media": null,
+                "misconception_note": "Many learners jump straight to sharding whenever a database slows down, forgetting that read replicas solve read bottlenecks much more simply.",
+                "options": [
+                  "Add Read Replicas behind the Primary database",
+                  "Shard the database into 50 write partitions immediately",
+                  "Remove all indexes from the user table",
+                  "Force users to refresh manually every 10 seconds"
+                ],
+                "prompt": "A social media app sees 50,000 profile views per second but only 200 profile edits per second. The single database CPU is maxed out from reads. What is the simplest, most direct database upgrade?",
+                "type": "multiple_choice"
+              },
+              {
+                "explanation": "All writes go to the Primary first; only after the Primary commits does it replicate the change downstream to Read Replicas.",
+                "hint": "Start with the client making a change, and end with replicas serving updated reads.",
+                "id": "u2_l2_e2",
+                "items": [
+                  "Client sends an UPDATE request to change a username",
+                  "Primary database writes the change to disk",
+                  "Primary streams the change log to Read Replicas",
+                  "Read Replica updates its local copy for future readers"
+                ],
+                "media": null,
+                "misconception_note": "Watch out for thinking clients send writes directly to Read Replicas—sending writes to replicas causes conflicting copies across servers.",
+                "prompt": "Put the steps of a write-then-read cycle in a Primary-Replica setup in the correct order.",
+                "type": "order_sequence"
+              },
+              {
+                "correct_answers": [
+                  "read",
+                  "write"
+                ],
+                "explanation": "Replicas duplicate the whole database to serve more readers, while sharding partitions rows across separate primary machines so writes and disk storage scale out.",
+                "hint": "One copies everything for viewers; the other splits data so multiple servers accept updates.",
+                "id": "u2_l2_e3",
+                "media": null,
+                "misconception_note": "Learners often confuse replication and sharding because both add more database servers, yet they solve very different bottlenecks.",
+                "prompt": "Complete the trade-off between replication and sharding.",
+                "sentence_parts": [
+                  "Read replicas scale ",
+                  " throughput by copying the entire dataset, whereas sharding scales ",
+                  " and storage by splitting rows across machines."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "read",
+                  "write",
+                  "DNS",
+                  "HTML"
+                ]
+              },
+              {
+                "correction": "creates severe hotspots in megacities like New York or Tokyo while small towns sit idle",
+                "explanation": "Cities vary wildly in population and ride volume, so city_name produces uneven partitions and hotspot servers.",
+                "flawed_segment": "guarantees even load across every shard",
+                "hint": "Compare ride volume in Tokyo versus a tiny village.",
+                "id": "u2_l2_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "People naturally pick human-friendly categories like city or country as shard keys without realizing skewed real-world traffic breaks uniform distribution.",
+                "prompt": "Check this shard key design choice for a global ride-sharing app.",
+                "statement": "Sharding a global ride-sharing database by city_name guarantees even load across every shard.",
+                "type": "true_false_spot"
+              },
+              {
+                "explanation": "Replication lag causes brief stale reads, uneven shard keys create hotspots, and splitting related data across machines makes cross-shard joins expensive.",
+                "hint": null,
+                "id": "u2_l2_e5",
+                "media": null,
+                "misconception_note": "Every scaling technique introduces a new trade-off—recognizing which symptom matches which architecture helps you debug fast.",
+                "pairs": [
+                  {
+                    "left": "A reader briefly sees an old profile bio right after updating it",
+                    "right": "Replication Lag"
+                  },
+                  {
+                    "left": "Shard 3 hits 100% CPU while Shards 1, 2, and 4 sit at 5%",
+                    "right": "Hotspot Key"
+                  },
+                  {
+                    "left": "Joining a user on Shard A with orders on Shard B is slow",
+                    "right": "Cross-Shard Query"
+                  }
+                ],
+                "prompt": "Match each scaling problem to the right database concept.",
+                "type": "match_pairs"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/0e2b689d-77c2-4378-b3a3-8a6ec73f1ad1.jpg",
+          "level_type": "lesson",
+          "order_index": 2,
+          "subtitle": "Copying and splitting data",
+          "title": "Replicas & Shards",
+          "xp_reward": 25
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "When reads slow down, don't jump straight to complex sharding. First optimize queries and add indexes, then place an in-memory cache (like Redis) in front of the database for repeated hot lookups, and then add Read Replicas when direct database reads still exceed one machine's limit.",
+                    "id": "blk_66f63e31",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Climb the ladder from cheapest fix to heaviest architecture: Index -> Cache -> Read Replicas -> Shard.",
+                    "id": "blk_f6b0b5c2",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "I Can Read Safely = Index, Cache, Replicas, Shard.",
+                    "id": "blk_bece136a",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "An API cuts database CPU by 80% just by adding one index and caching the homepage leaderboard with a 60-second TTL.",
+                    "filename": null,
+                    "id": "blk_55972ab2",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "When reads slow down, don't jump straight to complex sharding. First optimize queries and add indexes, then place an in-memory cache (like Redis) in front of the database for repeated hot lookups, and then add Read Replicas when direct database reads still exceed one machine's limit.",
+                "example": "An API cuts database CPU by 80% just by adding one index and caching the homepage leaderboard with a 60-second TTL.",
+                "id": "u2_l3_c1",
+                "key_takeaway": "Climb the ladder from cheapest fix to heaviest architecture: Index -> Cache -> Read Replicas -> Shard.",
+                "mnemonic": "I Can Read Safely = Index, Cache, Replicas, Shard.",
+                "title": "The Read-Scaling Ladder"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "To avoid hotspots from alphabetical or regional keys, engineers hash the shard key (for example, hash(user_id) % number_of_shards). Hashing scrambles sequential or popular prefixes into evenly spread bucket numbers across all database servers.",
+                    "id": "blk_8ce3b385",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Consistent hashing on a high-cardinality ID spreads writes uniformly across shards.",
+                    "id": "blk_4a11f024",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Hash = Shuffle the deck before dealing cards to each server.",
+                    "id": "blk_e37cd9ec",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Using hash(user_id) % 4 ensures user 1001, 1002, 1003, and 1004 land across four different shards instead of piling onto Shard 1.",
+                    "filename": null,
+                    "id": "blk_32fd366f",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "To avoid hotspots from alphabetical or regional keys, engineers hash the shard key (for example, hash(user_id) % number_of_shards). Hashing scrambles sequential or popular prefixes into evenly spread bucket numbers across all database servers.",
+                "example": "Using hash(user_id) % 4 ensures user 1001, 1002, 1003, and 1004 land across four different shards instead of piling onto Shard 1.",
+                "id": "u2_l3_c2",
+                "key_takeaway": "Consistent hashing on a high-cardinality ID spreads writes uniformly across shards.",
+                "mnemonic": "Hash = Shuffle the deck before dealing cards to each server.",
+                "title": "Hashing Your Shard Key"
+              }
+            ],
+            "exercises": [
+              {
+                "category": "programming",
+                "estimated_minutes": 5,
+                "expected_output": "Each user ID deterministically maps to a shard number (0-3) spread across multiple shards, and calling the function twice on 'user_101' always returns the same shard.",
+                "explanation": "A deterministic hash lets any stateless application server route requests straight to the owning shard without storing user locations in local server memory.",
+                "hint": "Notice why hashlib.sha256 produces the identical number on every machine.",
+                "id": "u2_l3_e1",
+                "instruction": "Trace or run this lightweight shard-routing snippet in Python (or mentally trace the outputs) to verify how hashing distributes sequential user IDs across 4 shards.",
+                "language": "python",
+                "media": null,
+                "misconception_note": "Using Python's built-in random or unseeded hash() across separate servers breaks routing because each server process would pick a different shard!",
+                "prompt": "Build a Shard Router Function",
+                "starter_code": "import hashlib\n\ndef shard_for_user(user_id: str, num_shards: int = 4) -> int:\n    digest = hashlib.sha256(user_id.encode()).hexdigest()\n    return int(digest, 16) % num_shards\n\nfor uid in ['user_101', 'user_102', 'user_103', 'user_104', 'user_105']:\n    print(uid, '-> Shard', shard_for_user(uid))",
+                "steps": [
+                  "Inspect how shard_for_user converts a user_id string into a deterministic shard index from 0 to 3.",
+                  "Test or trace the function with at least 4 sequential IDs ('user_101' through 'user_104') and verify they do not all land on shard 0.",
+                  "Note why deterministic routing matters: every stateless app server must compute the exact same shard for a given user."
+                ],
+                "type": "guided_activity"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "When thousands of users request the exact same slow query result, a RAM cache with a short TTL absorbs 99% of reads in microseconds—saving you from expensive sharding.",
+                "hint": "Recall Unit 1's memory shortcut for repeated expensive queries.",
+                "id": "u2_l3_e2",
+                "media": null,
+                "misconception_note": "Even in a database unit, caching identical hot reads beats database-level scaling for shared read spikes.",
+                "options": [
+                  "Shard the SQL database into 16 partitions by song_title",
+                  "Cache the 'Top 10 Trending Songs' query result in RAM with a short TTL",
+                  "Move session state onto local app server RAM so the load balancer uses sticky sessions",
+                  "Switch from DNS to hardcoded IP addresses"
+                ],
+                "prompt": "Retrieval Callback: Yesterday's Unit 1 architecture used stateless app servers behind a Load Balancer and a Redis Cache. Today, your SQL database is hitting 95% CPU because 10,000 users per second request the exact same 'Top 10 Trending Songs' list. What is your FIRST best move?",
+                "type": "multiple_choice"
+              },
+              {
+                "explanation": "Always exhaust low-complexity wins (indexes and caching) before introducing multi-node replication lag or complex cross-shard data splitting.",
+                "hint": "Think: Index -> Cache -> Replicas -> Shard.",
+                "id": "u2_l3_e3",
+                "items": [
+                  "Add an index to the slow WHERE column",
+                  "Cache hot repeated queries in RAM with a TTL",
+                  "Add Read Replicas to spread database read load",
+                  "Shard the database across multiple Primary nodes"
+                ],
+                "media": null,
+                "misconception_note": "Over-engineering by sharding on day one adds huge operational pain when a single missing index was the actual culprit.",
+                "prompt": "Order the Read-Scaling Ladder from the simplest first fix to the most complex last resort.",
+                "type": "order_sequence"
+              },
+              {
+                "correct_answers": [
+                  "Single Point of Failure",
+                  "Read Replica"
+                ],
+                "explanation": "Any lone machine whose death stops the app is a Single Point of Failure (SPOF); keeping a synchronized Read Replica lets engineers promote a standby server during an outage.",
+                "hint": "Think back to Unit 1's SPOF lesson plus Unit 2's backup copy.",
+                "id": "u2_l3_e4",
+                "media": null,
+                "misconception_note": "Remember that scaling stateless web servers horizontally doesn't protect you if they all still depend on one un-replicated database!",
+                "prompt": "Connect database high availability back to Unit 1's reliability principles.",
+                "sentence_parts": [
+                  "Running only a single database server creates a ",
+                  ", whereas promoting a healthy ",
+                  " lets the system recover if the Primary machine crashes."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "Single Point of Failure",
+                  "Read Replica",
+                  "Full-Table Scan",
+                  "DNS Resolver"
+                ]
+              },
+              {
+                "correction": "a TTL is still essential so stale cached values expire after underlying data changes",
+                "explanation": "LRU only evicts items when cache memory gets full. Without a TTL (or explicit invalidation), changed database records could stay stale in the cache indefinitely.",
+                "flawed_segment": "setting a TTL is unnecessary",
+                "hint": "What happens if the cache never fills up, yet a user updates their profile?",
+                "id": "u2_l3_e5",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Learners often confuse LRU (capacity management) with TTL (freshness management)—both serve distinct roles.",
+                "prompt": "Spot any flaw in this caching + replication diagnosis.",
+                "statement": "Because a Cache sits in ultra-fast RAM and uses LRU eviction, setting a TTL is unnecessary when reading from a Primary database.",
+                "type": "true_false_spot"
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "practice",
+          "order_index": 3,
+          "subtitle": "Hands-on query & shard drills",
+          "title": "Database Triage Lab",
+          "xp_reward": 30
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Great data systems combine Unit 1 and Unit 2 seamlessly: clients resolve DNS to a Load Balancer, stateless app servers check a fast RAM Cache first, read misses hit indexed Read Replicas, and when data or writes outgrow one machine, Sharding splits the load across multiple Primaries using a balanced partition key.",
+                    "id": "blk_35b3e7c5",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Match the tool to the bottleneck: SQL for strict integrity, NoSQL for flexible scale, Indexes for fast lookups, Caches & Replicas for reads, and Shards for massive writes and storage.",
+                    "id": "blk_d6f52e69",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Route -> Cache -> Index -> Replicate -> Shard.",
+                    "id": "blk_79ce3820",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A global video platform uses SQL for billing, NoSQL/sharded metadata for billions of video comments, Redis caches for trending feeds, and Read Replicas for regional traffic.",
+                    "filename": null,
+                    "id": "blk_9170d6bf",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Great data systems combine Unit 1 and Unit 2 seamlessly: clients resolve DNS to a Load Balancer, stateless app servers check a fast RAM Cache first, read misses hit indexed Read Replicas, and when data or writes outgrow one machine, Sharding splits the load across multiple Primaries using a balanced partition key.",
+                "example": "A global video platform uses SQL for billing, NoSQL/sharded metadata for billions of video comments, Redis caches for trending feeds, and Read Replicas for regional traffic.",
+                "id": "u2_l4_c1",
+                "key_takeaway": "Match the tool to the bottleneck: SQL for strict integrity, NoSQL for flexible scale, Indexes for fast lookups, Caches & Replicas for reads, and Shards for massive writes and storage.",
+                "mnemonic": "Route -> Cache -> Index -> Replicate -> Shard.",
+                "title": "The Full Data Architecture Blueprint"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "High-volume, semi-structured writes at 200 TB outgrow vertical scaling and read replicas; a horizontally sharded NoSQL store using a balanced key like hashed sensor_id handles massive write throughput and storage.",
+                "hint": "Notice BOTH the changing JSON fields AND the 500,000 writes/sec at 200 TB.",
+                "id": "u2_l4_e1",
+                "media": null,
+                "misconception_note": "Vertical scaling hits hardware limits quickly at 200 TB, and Read Replicas cannot scale write throughput because all writes still hit one Primary.",
+                "options": [
+                  "Keep one giant SQL server and buy a slightly faster CPU (vertical scaling only)",
+                  "Use a NoSQL database sharded horizontally by hashed sensor_id",
+                  "Store all 200 TB inside an in-memory cache with no disk storage",
+                  "Remove the Load Balancer so sensors connect directly to one Read Replica"
+                ],
+                "prompt": "Boss Scenario 1: You are designing an analytics platform ingesting 500,000 sensor events per second with changing JSON fields, and older data grows to 200 TB. A single SQL server keeps crashing under write pressure. What is the best architecture?",
+                "type": "multiple_choice"
+              },
+              {
+                "explanation": "Traffic flows from DNS -> Load Balancer -> Stateless App Server -> Cache (miss) -> Indexed Read Replica -> Cache backfill -> Client response.",
+                "hint": "Start at DNS/Load Balancer and finish with saving the fresh answer in cache.",
+                "id": "u2_l4_e2",
+                "items": [
+                  "Client resolves domain via DNS and sends request to Load Balancer",
+                  "Stateless app server checks RAM Cache and gets a cache miss",
+                  "App server queries an indexed Read Replica for the row",
+                  "App server stores the result in Cache with a TTL and replies to Client"
+                ],
+                "media": null,
+                "misconception_note": "Watch out for letting clients talk straight to databases or forgetting to populate the cache after a miss.",
+                "prompt": "Trace a cache-miss read request end-to-end across Unit 1 and Unit 2 components.",
+                "type": "order_sequence"
+              },
+              {
+                "explanation": "Slow single-column filters signal a missing index, uneven shard load points to a hotspot key, brief stale reads after writes indicate replication lag, and total outage from one machine failure is a SPOF.",
+                "hint": null,
+                "id": "u2_l4_e3",
+                "media": null,
+                "misconception_note": "Under pressure, engineers often throw more servers at a problem when a missing index or bad shard key is the real bottleneck.",
+                "pairs": [
+                  {
+                    "left": "Latency spikes to 4s on WHERE email = ? despite low traffic",
+                    "right": "Missing Database Index"
+                  },
+                  {
+                    "left": "Shard #2 is melting at 99% CPU while Shards #1, #3, #4 sit at 8%",
+                    "right": "Hotspot Partition Key"
+                  },
+                  {
+                    "left": "Users occasionally see their old comment for 500ms after posting",
+                    "right": "Replication Lag"
+                  },
+                  {
+                    "left": "All writes freeze when one database server loses power",
+                    "right": "Single Point of Failure"
+                  }
+                ],
+                "prompt": "Boss Triage: Match each emergency alert to its exact root cause.",
+                "type": "match_pairs"
+              },
+              {
+                "correction": "increase read throughput while leaving write throughput limited by the single Primary database",
+                "explanation": "In Primary-Replica replication, all writes still go through the single Primary node—and in fact, updating 10 replicas adds slight overhead rather than multiplying write capacity.",
+                "flawed_segment": "increase our maximum write throughput tenfold",
+                "hint": "Which machine actually processes INSERT and UPDATE statements?",
+                "id": "u2_l4_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Confusing read scaling (replicas) with write scaling (sharding) is one of the most common system design interview mistakes.",
+                "prompt": "Boss Verification: Audit this architecture review statement.",
+                "statement": "Adding 10 Read Replicas to our SQL database will increase our maximum write throughput tenfold.",
+                "type": "true_false_spot"
+              },
+              {
+                "correct_answers": [
+                  "SQL",
+                  "indexes",
+                  "sharding"
+                ],
+                "explanation": "SQL secures transactional integrity, indexes accelerate targeted lookups, and sharding scales both storage and writes horizontally across machines.",
+                "hint": "Think: model -> lookup speed -> horizontal data split.",
+                "id": "u2_l4_e5",
+                "media": null,
+                "misconception_note": "Remember that sharding is a horizontal scaling tool for data—never confuse it with caching (LRU) or session stickiness.",
+                "prompt": "Complete the final Unit 2 architecture summary.",
+                "sentence_parts": [
+                  "Use ",
+                  " when strict ACID transactions matter, add ",
+                  " to eliminate full-table scans, and split massive datasets across machines via ",
+                  " when one Primary can no longer hold the load."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "SQL",
+                  "indexes",
+                  "sharding",
+                  "sticky sessions",
+                  "LRU"
+                ]
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 4,
+          "subtitle": "Unit 2 Boss Challenge",
+          "title": "The Petabyte Crunch",
+          "xp_reward": 45
+        }
+      ],
+      "order_index": 2,
+      "title": "Data at Scale"
+    },
+    {
+      "building_type": "workshop",
+      "color_theme": "purple",
+      "description": "Decouple heavy tasks with queues, protect APIs from abuse, and survive partial system failures.",
+      "learning_objectives": [
+        "Decouple slow background work using message queues",
+        "Protect services using rate limiting and CDNs",
+        "Reason about consistency vs. availability under network partitions"
+      ],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "In synchronous processing, the user waits staring at a loading spinner until every slow task finishes. With asynchronous processing, the API server acknowledges the request right away and hands the heavy work off to run in the background.",
+                    "id": "blk_33408649",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Use async flows whenever a task takes too long and the user does not need the finished result immediately.",
+                    "id": "blk_66b4dc7d",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Drive-Thru vs. Sit-Down: Pay at the window and pull forward for your custom order instead of blocking every car behind you.",
+                    "id": "blk_f2ebb42a",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "When you upload a 10-minute video to YouTube, the page instantly says 'Processing' instead of freezing your browser while the server encodes HD formats.",
+                    "filename": null,
+                    "id": "blk_f48ef580",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "In synchronous processing, the user waits staring at a loading spinner until every slow task finishes. With asynchronous processing, the API server acknowledges the request right away and hands the heavy work off to run in the background.",
+                "example": "When you upload a 10-minute video to YouTube, the page instantly says 'Processing' instead of freezing your browser while the server encodes HD formats.",
+                "id": "u3_l1_c1",
+                "key_takeaway": "Use async flows whenever a task takes too long and the user does not need the finished result immediately.",
+                "mnemonic": "Drive-Thru vs. Sit-Down: Pay at the window and pull forward for your custom order instead of blocking every car behind you.",
+                "title": "Synchronous vs. Asynchronous Processing"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "A message queue acts as a durable waiting room between producers (API servers creating jobs) and consumers called workers (background servers executing jobs). If traffic spikes suddenly, jobs safely pile up in the queue instead of crashing your servers.",
+                    "id": "blk_0daabe7b",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Queues decouple producers from workers and absorb sudden traffic spikes like a shock absorber.",
+                    "id": "blk_3c9502e4",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "The Restaurant Ticket Rail: Waiters (Producers) clip orders onto the rail (Queue) so Chefs (Workers) can cook them at a steady pace.",
+                    "id": "blk_6bdec234",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "During a Black Friday flash sale, checkout servers push receipt-email tasks into RabbitMQ or Amazon SQS so dedicated email workers can send them steadily without slowing down checkouts.",
+                    "filename": null,
+                    "id": "blk_2c1053f3",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "A message queue acts as a durable waiting room between producers (API servers creating jobs) and consumers called workers (background servers executing jobs). If traffic spikes suddenly, jobs safely pile up in the queue instead of crashing your servers.",
+                "example": "During a Black Friday flash sale, checkout servers push receipt-email tasks into RabbitMQ or Amazon SQS so dedicated email workers can send them steadily without slowing down checkouts.",
+                "id": "u3_l1_c2",
+                "key_takeaway": "Queues decouple producers from workers and absorb sudden traffic spikes like a shock absorber.",
+                "mnemonic": "The Restaurant Ticket Rail: Waiters (Producers) clip orders onto the rail (Queue) so Chefs (Workers) can cook them at a steady pace.",
+                "title": "Message Queues & Worker Pools"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Background jobs sometimes fail because an external service hiccups or a payload is corrupted. Workers retry failed jobs with exponential backoff, and after too many failures, move the broken job to a Dead-Letter Queue (DLQ) so it does not block healthy jobs.",
+                    "id": "blk_394dd2ed",
+                    "type": "text"
+                  },
+                  {
+                    "content": "A Dead-Letter Queue isolates repeatedly failing jobs so one poisoned message never clogs the whole pipeline.",
+                    "id": "blk_43c9d3c2",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Airport Lost-and-Found: Unclaimed or damaged bags get moved off the main carousel so everyone else's luggage keeps moving.",
+                    "id": "blk_78b58c78",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "If a billing worker fails 5 times to charge an expired card due to a malformed payload, the job moves to the DLQ for an engineer to inspect later.",
+                    "filename": null,
+                    "id": "blk_19a2a4ab",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Background jobs sometimes fail because an external service hiccups or a payload is corrupted. Workers retry failed jobs with exponential backoff, and after too many failures, move the broken job to a Dead-Letter Queue (DLQ) so it does not block healthy jobs.",
+                "example": "If a billing worker fails 5 times to charge an expired card due to a malformed payload, the job moves to the DLQ for an engineer to inspect later.",
+                "id": "u3_l1_c3",
+                "key_takeaway": "A Dead-Letter Queue isolates repeatedly failing jobs so one poisoned message never clogs the whole pipeline.",
+                "mnemonic": "Airport Lost-and-Found: Unclaimed or damaged bags get moved off the main carousel so everyone else's luggage keeps moving.",
+                "title": "Retries & Dead-Letter Queues (DLQ)"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Generating 5 thumbnails is CPU-heavy and slow, and the user does not need all sizes instantaneously. Pushing a job to a message queue returns fast feedback to the user while workers process thumbnails smoothly in the background.",
+                "hint": "Think about what the user actually needs right away versus what can happen 3 seconds later.",
+                "id": "u3_l1_e1",
+                "media": null,
+                "misconception_note": "Beginners often try to keep everything in one HTTP request and just increase the timeout, which ties up web server threads and still collapses under traffic spikes.",
+                "options": [
+                  "Force users to wait on the upload screen until all 5 thumbnails finish rendering synchronously",
+                  "Save the raw image, push a thumbnail job to a message queue, return success immediately, and let background workers generate thumbnails",
+                  "Delete older user photos whenever new uploads arrive to free CPU",
+                  "Store the raw images inside browser cookies instead of the server"
+                ],
+                "prompt": "A photo-sharing app lets users upload high-resolution images and generates 5 thumbnail sizes for each upload. Users complain uploads time out during peak hours. What is the best architectural fix?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "producer",
+                  "workers"
+                ],
+                "explanation": "Producers create and enqueue messages (jobs), while consumers/workers pull messages from the queue and do the heavy lifting independently.",
+                "hint": "One creates the job ticket; the others do the work.",
+                "id": "u3_l1_e2",
+                "media": null,
+                "misconception_note": "Do not confuse a load balancer with a queue: a load balancer forwards live synchronous requests immediately, whereas a queue stores jobs until a worker is ready.",
+                "prompt": "Complete the sentence about async queue roles.",
+                "sentence_parts": [
+                  "In a message queue architecture, the API server acts as a ",
+                  " that adds jobs, while background services act as ",
+                  " that pull and execute them."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "producer",
+                  "workers",
+                  "DNS resolvers",
+                  "load balancers"
+                ]
+              },
+              {
+                "explanation": "The queue buffers and decouples, the worker pool executes asynchronously, and the DLQ safely isolates poison messages that repeatedly crash workers.",
+                "hint": "Pair the quarantine zone with repeated failures.",
+                "id": "u3_l1_e3",
+                "media": null,
+                "misconception_note": "Learners sometimes think a Dead-Letter Queue automatically fixes broken jobs; in reality, it parks them safely so engineers or separate recovery tools can inspect them.",
+                "pairs": [
+                  {
+                    "left": "Message Queue",
+                    "right": "Buffers job tickets and decouples traffic spikes from processing speed"
+                  },
+                  {
+                    "left": "Worker Pool",
+                    "right": "Background servers that pull and execute queued tasks"
+                  },
+                  {
+                    "left": "Dead-Letter Queue",
+                    "right": "Quarantines jobs that failed after maximum retries"
+                  }
+                ],
+                "prompt": "Match each queuing component to its primary responsibility.",
+                "type": "match_pairs"
+              },
+              {
+                "explanation": "The defining benefit of async flow is returning '202 Accepted' right after safely enqueuing the job, before the slow PDF generation even starts.",
+                "hint": "The API responds as soon as the ticket is safely in the queue.",
+                "id": "u3_l1_e4",
+                "items": [
+                  "User clicks 'Export Report' and sends a request to the API server",
+                  "API server places an 'Export PDF' job onto the message queue",
+                  "API server immediately responds with '202 Accepted: Preparing your report'",
+                  "A background worker pulls the job, builds the PDF, and emails a download link"
+                ],
+                "media": null,
+                "misconception_note": "A common mistake is putting the worker execution before the API response—if you wait for the worker first, the request is still synchronous!",
+                "prompt": "Put the steps of an asynchronous PDF-export request in the correct order.",
+                "type": "order_sequence"
+              },
+              {
+                "category": "practice",
+                "estimated_minutes": 4,
+                "expected_output": "Payment stays synchronous so the user knows if their card worked; Email and Warehouse notification go to async queues, surviving a 10-minute email outage cleanly.",
+                "explanation": "Tracing a real burst scenario clarifies the boundary between synchronous user feedback (payment confirmation) and deferrable side effects (emails, warehouse triggers).",
+                "hint": "Ask yourself: Does the user need to know if this succeeded before leaving the checkout page?",
+                "id": "u3_l1_e5",
+                "instruction": "Grab a sheet of paper or open a scratchpad and trace what happens when 1,000 users click 'Place Order' in the exact same second on an e-commerce app.",
+                "language": null,
+                "media": null,
+                "misconception_note": "Putting payment authorization in a fire-and-forget queue can confuse users who need instant confirmation that their card was accepted or declined.",
+                "prompt": "Design & Trace an Async Order Pipeline",
+                "starter_code": null,
+                "steps": [
+                  "List 3 tasks after clicking 'Place Order': (A) Validate & charge payment card, (B) Send confirmation email, (C) Notify warehouse shipping label printer.",
+                  "Decide which task MUST stay synchronous (user needs immediate pass/fail) and which 2 should go into a message queue.",
+                  "Write down what happens if the email provider goes down for 10 minutes: trace the job moving from the main queue -> retry with backoff -> Dead-Letter Queue without blocking checkouts."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/1b2df27d-9187-4455-94cb-58fbd9b80b9d.jpg",
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "Async processing power",
+          "title": "Queues & Workers",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "A CDN is a globally distributed network of edge servers that cache static assets—like images, videos, CSS, and JavaScript—physically close to your users. Instead of a user in Tokyo waiting for data to cross the ocean from Virginia, a Tokyo edge server delivers it in milliseconds.",
+                    "id": "blk_3431f143",
+                    "type": "text"
+                  },
+                  {
+                    "content": "CDNs slash latency and offload massive static traffic away from your origin servers by caching near users.",
+                    "id": "blk_4b081de6",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Local Coffee Chains: Instead of flying to Seattle for coffee, you grab the exact same roast at your neighborhood corner store.",
+                    "id": "blk_127578f6",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Netflix and Cloudflare place edge servers inside cities worldwide so movie posters and video chunks load near-instantly without hitting the central data center every time.",
+                    "filename": null,
+                    "id": "blk_38ca19e8",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "A CDN is a globally distributed network of edge servers that cache static assets—like images, videos, CSS, and JavaScript—physically close to your users. Instead of a user in Tokyo waiting for data to cross the ocean from Virginia, a Tokyo edge server delivers it in milliseconds.",
+                "example": "Netflix and Cloudflare place edge servers inside cities worldwide so movie posters and video chunks load near-instantly without hitting the central data center every time.",
+                "id": "u3_l2_c1",
+                "key_takeaway": "CDNs slash latency and offload massive static traffic away from your origin servers by caching near users.",
+                "mnemonic": "Local Coffee Chains: Instead of flying to Seattle for coffee, you grab the exact same roast at your neighborhood corner store.",
+                "title": "Content Delivery Networks (CDNs)"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Rate limiting caps how many requests a single user, IP address, or API key can send within a time window (for example, 100 requests per minute). If someone crosses the limit, the server blocks excess calls with HTTP 429 (Too Many Requests) to protect backend resources.",
+                    "id": "blk_41703e2d",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Rate limiters shield APIs from accidental infinite loops, scraping bots, and abusive traffic bursts.",
+                    "id": "blk_dbfd7d91",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Club Bouncer with a Clicker: Once the venue hits capacity or one guest tries to cut the line 50 times a minute, the bouncer holds them back.",
+                    "id": "blk_cca2bc17",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "An authentication API allows only 5 failed login attempts per minute per IP address so attackers cannot brute-force passwords.",
+                    "filename": null,
+                    "id": "blk_0c505d08",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Rate limiting caps how many requests a single user, IP address, or API key can send within a time window (for example, 100 requests per minute). If someone crosses the limit, the server blocks excess calls with HTTP 429 (Too Many Requests) to protect backend resources.",
+                "example": "An authentication API allows only 5 failed login attempts per minute per IP address so attackers cannot brute-force passwords.",
+                "id": "u3_l2_c2",
+                "key_takeaway": "Rate limiters shield APIs from accidental infinite loops, scraping bots, and abusive traffic bursts.",
+                "mnemonic": "Club Bouncer with a Clicker: Once the venue hits capacity or one guest tries to cut the line 50 times a minute, the bouncer holds them back.",
+                "title": "Rate Limiting: Your API's Bouncer"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Two popular rate-limiting algorithms behave differently at window edges. A Fixed Window resets a counter every minute (allowing a double-burst right at 12:00:59 and 12:01:01), while a Token Bucket refills tokens at a steady rate and allows smooth, controlled short bursts.",
+                    "id": "blk_a4ee6b2d",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Token Bucket smooths traffic bursts fairly without suffering from the boundary-spike flaw of Fixed Windows.",
+                    "id": "blk_32bb5691",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Arcade Token Jar: Tokens drip into your jar every second; you can spend saved tokens in a short burst, but once empty, you wait for the next drip.",
+                    "id": "blk_f19718c2",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Stripe uses Token Bucket rate limiting so legitimate integrations can send a quick burst of API calls during a sync while still respecting an average per-second cap.",
+                    "filename": null,
+                    "id": "blk_fe3a5d12",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Two popular rate-limiting algorithms behave differently at window edges. A Fixed Window resets a counter every minute (allowing a double-burst right at 12:00:59 and 12:01:01), while a Token Bucket refills tokens at a steady rate and allows smooth, controlled short bursts.",
+                "example": "Stripe uses Token Bucket rate limiting so legitimate integrations can send a quick burst of API calls during a sync while still respecting an average per-second cap.",
+                "id": "u3_l2_c3",
+                "key_takeaway": "Token Bucket smooths traffic bursts fairly without suffering from the boundary-spike flaw of Fixed Windows.",
+                "mnemonic": "Arcade Token Jar: Tokens drip into your jar every second; you can spend saved tokens in a short burst, but once empty, you wait for the next drip.",
+                "title": "Token Bucket vs. Fixed Window"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 0,
+                "explanation": "The delay comes from physical distance (speed-of-light travel between Frankfurt and Sydney) for static assets. A CDN caches those images on edge servers inside Australia, cutting latency dramatically.",
+                "hint": "How can you move static files physically closer to Australian users?",
+                "id": "u3_l2_e1",
+                "media": null,
+                "misconception_note": "Sharding a database in Frankfurt does nothing to speed up static image delivery across the globe; distance latency requires edge caching.",
+                "options": [
+                  "Put a CDN in front of your static images to cache them at edge locations near Sydney",
+                  "Shard your relational user database across 10 servers in Frankfurt",
+                  "Add a Dead-Letter Queue for failed image requests",
+                  "Switch your API responses from JSON to XML"
+                ],
+                "prompt": "Your company's main origin servers are in Frankfurt, Germany, and users in Sydney, Australia report that your homepage hero images take 2.5 seconds to load. Which addition solves this fastest with minimal code changes?",
+                "type": "multiple_choice"
+              },
+              {
+                "correction": "HTTP status 429 Too Many Requests",
+                "explanation": "404 means a resource does not exist. Rate limiters return 429 Too Many Requests (often paired with a Retry-After header) so clients know they were throttled and when to try again.",
+                "flawed_segment": "HTTP status 404 Not Found",
+                "hint": "Which 4xx status code specifically means 'you are sending too many requests'?",
+                "id": "u3_l2_e2",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Returning 404 or 500 during rate limiting misleads clients into thinking the endpoint is broken or deleted rather than temporarily throttled.",
+                "prompt": "Evaluate this statement about rate limiting responses and algorithms.",
+                "statement": "When a client exceeds a server's rate limit, the API typically responds with HTTP status 404 Not Found to tell the client to slow down.",
+                "type": "true_false_spot"
+              },
+              {
+                "correct_answers": [
+                  "Fixed Window",
+                  "Token Bucket"
+                ],
+                "explanation": "Fixed Window resets abruptly at the end of each interval (e.g., 100 calls at 12:00:59 + 100 calls at 12:01:00 = 200 in 2 seconds). Token Bucket drips tokens continuously, preventing boundary spikes.",
+                "hint": "One resets on rigid clock boundaries; the other refills like a dripping bucket.",
+                "id": "u3_l2_e3",
+                "media": null,
+                "misconception_note": "Learners often think Fixed Window is strictly safer because it sounds rigid, overlooking the double-traffic burst right at the clock reset.",
+                "prompt": "Complete the comparison of rate-limiting algorithms.",
+                "sentence_parts": [
+                  "A ",
+                  " counter can accidentally allow twice the limit right across a minute boundary, whereas a ",
+                  " refills tokens steadily and handles short bursts gracefully."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "Fixed Window",
+                  "Token Bucket",
+                  "Message Queue",
+                  "Dead-Letter Queue"
+                ]
+              },
+              {
+                "explanation": "CDNs bring static assets close to users, rate limiters block abusive request rates, and Cache-Control TTLs ensure edge servers refresh updated files on schedule.",
+                "hint": "Connect TTL with keeping cached edge files fresh.",
+                "id": "u3_l2_e4",
+                "media": null,
+                "misconception_note": "Remember from earlier caching lessons: even a CDN edge server is a cache and still needs TTL rules so updated logos or scripts eventually replace old ones!",
+                "pairs": [
+                  {
+                    "left": "CDN Edge Cache",
+                    "right": "Reduces global latency for static files and offloads origin bandwidth"
+                  },
+                  {
+                    "left": "Per-IP Rate Limiter",
+                    "right": "Stops a single bot from brute-forcing login endpoints"
+                  },
+                  {
+                    "left": "Origin Shield / Cache-Control TTL",
+                    "right": "Prevents stale assets from staying on edge nodes forever"
+                  }
+                ],
+                "prompt": "Match each traffic shield or edge layer to the problem it solves.",
+                "type": "match_pairs"
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 4,
+                "expected_output": "Req 1-5 print '200 OK', Req 6-7 print '429 Too Many Requests', and 'After 2s' prints '200 OK' (with 1 token remaining).",
+                "explanation": "Writing or tracing a 10-line Token Bucket makes the math crystal clear: `min(capacity, ...)` caps saved bursts while steady addition enforces the long-term rate.",
+                "hint": "Watch what `min(capacity, ...)` protects against.",
+                "id": "u3_l2_e5",
+                "instruction": "Read or run this mini Token Bucket simulation in Python (or trace it by hand) to see how capacity, refill rate, and burst requests interact.",
+                "language": "python",
+                "media": null,
+                "misconception_note": "Forgetting the `min(capacity, ...)` cap would let an idle user accumulate millions of tokens overnight and unleash a catastrophic burst.",
+                "prompt": "Simulate a Token Bucket Rate Limiter in Python",
+                "starter_code": "capacity = 5\ntokens = 5\nrefill_rate = 1  # tokens per second\n\ndef allow_request(seconds_since_last, current_tokens):\n    refilled = min(capacity, current_tokens + seconds_since_last * refill_rate)\n    if refilled >= 1:\n        return True, refilled - 1\n    return False, refilled\n\n# Try 7 instant requests (0s gap):\nfor i in range(1, 8):\n    allowed, tokens = allow_request(0, tokens)\n    print(f'Req {i}:', '200 OK' if allowed else '429 Too Many Requests')\n\n# Wait 2 seconds, then try 1 request:\nallowed, tokens = allow_request(2, tokens)\nprint('After 2s:', '200 OK' if allowed else '429 Too Many Requests')",
+                "steps": [
+                  "Inspect how `tokens` starts at `capacity = 5` and refills at `refill_rate = 1` token per second.",
+                  "Trace what happens when 7 requests arrive immediately at t = 0s: the first 5 succeed (burst), and requests 6 and 7 are rejected with 429.",
+                  "Wait 2 seconds (`time_passed = 2`): verify that 2 new tokens refill so 2 more requests succeed."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "lesson",
+          "order_index": 2,
+          "subtitle": "Edge speed and traffic shields",
+          "title": "CDNs & Rate Limiters",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "When a network cable gets cut between two database nodes—a Partition (P)—they cannot talk to each other. At that moment, your distributed system must choose between Consistency (C: refuse writes so nobody sees stale or conflicting data) or Availability (A: keep answering requests even if nodes temporarily disagree).",
+                    "id": "blk_04fd1867",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Because network partitions (P) inevitably happen in distributed systems, your real design choice is between CP (stay strictly accurate) and AP (stay online).",
+                    "id": "blk_e61f9c56",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Split-Brain Bookstore: If two store branches lose phone service, CP closes the checkout until they reconnect (no double-selling the last book); AP keeps selling and reconciles inventory later.",
+                    "id": "blk_63b42a36",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A bank ledger chooses CP during a partition (better to pause transfers than accidentally spend the same $500 twice), whereas a social media 'Likes' counter chooses AP (better to show an approximate count than a blank error page).",
+                    "filename": null,
+                    "id": "blk_3876c929",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "When a network cable gets cut between two database nodes—a Partition (P)—they cannot talk to each other. At that moment, your distributed system must choose between Consistency (C: refuse writes so nobody sees stale or conflicting data) or Availability (A: keep answering requests even if nodes temporarily disagree).",
+                "example": "A bank ledger chooses CP during a partition (better to pause transfers than accidentally spend the same $500 twice), whereas a social media 'Likes' counter chooses AP (better to show an approximate count than a blank error page).",
+                "id": "u3_l3_c1",
+                "key_takeaway": "Because network partitions (P) inevitably happen in distributed systems, your real design choice is between CP (stay strictly accurate) and AP (stay online).",
+                "mnemonic": "Split-Brain Bookstore: If two store branches lose phone service, CP closes the checkout until they reconnect (no double-selling the last book); AP keeps selling and reconciles inventory later.",
+                "title": "The CAP Theorem Under Network Partitions"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "If a downstream payment or recommendation service hangs for 10 seconds per request, all your API server threads pile up waiting for it, causing your entire app to crash—a cascading failure. A Circuit Breaker monitors error rates: when failures spike, it flips Open and immediately returns a fallback response without even calling the broken service.",
+                    "id": "blk_930d5339",
+                    "type": "text"
+                  },
+                  {
+                    "content": "A Circuit Breaker fails fast so one sick microservice does not drag healthy services down with it.",
+                    "id": "blk_a013d9fb",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Home Electrical Breaker: When a toaster shorts out, the breaker trips Open so your whole house does not catch fire; later you flip it to test if the toaster is fixed.",
+                    "id": "blk_728b9d57",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "If the 'Personalized Recommendations' service times out 50% of the time, the Circuit Breaker trips Open and the homepage instantly falls back to showing a cached 'Top 10 Trending' list.",
+                    "filename": null,
+                    "id": "blk_eb7c37c5",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "If a downstream payment or recommendation service hangs for 10 seconds per request, all your API server threads pile up waiting for it, causing your entire app to crash—a cascading failure. A Circuit Breaker monitors error rates: when failures spike, it flips Open and immediately returns a fallback response without even calling the broken service.",
+                "example": "If the 'Personalized Recommendations' service times out 50% of the time, the Circuit Breaker trips Open and the homepage instantly falls back to showing a cached 'Top 10 Trending' list.",
+                "id": "u3_l3_c2",
+                "key_takeaway": "A Circuit Breaker fails fast so one sick microservice does not drag healthy services down with it.",
+                "mnemonic": "Home Electrical Breaker: When a toaster shorts out, the breaker trips Open so your whole house does not catch fire; later you flip it to test if the toaster is fixed.",
+                "title": "Circuit Breakers & Cascading Failures"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Choosing to block requests rather than serve potentially stale or conflicting data during a network partition is a CP choice—prioritizing Consistency over Availability.",
+                "hint": "Recall that P is mandatory in distributed networks; did the system stay online with stale data (A) or block writes to stay accurate (C)?",
+                "id": "u3_l3_e1",
+                "media": null,
+                "misconception_note": "Many beginners answer 'CA', forgetting that across separate data centers, network partitions (P) cannot be wished away—you must tolerate partitions and pick C or A.",
+                "options": [
+                  "AP (Availability over Consistency)",
+                  "CP (Consistency over Availability)",
+                  "CA (No Partition tolerance needed)",
+                  "Horizontal Sharding with a CDN"
+                ],
+                "prompt": "Interleaved Recall + CAP: Suppose you previously set up Primary-Replica database replication across two data centers. Suddenly, the network link between them drops (a Partition). Which trade-off describes refusing writes on the isolated replica so users never read out-of-date balances?",
+                "type": "multiple_choice"
+              },
+              {
+                "explanation": "A Circuit Breaker starts Closed (traffic flows), trips Open when errors cross a threshold (fast-fail + fallback), and later tests recovery in Half-Open before closing again.",
+                "hint": "Start with normal healthy traffic, then trip Open, then probe in Half-Open.",
+                "id": "u3_l3_e2",
+                "items": [
+                  "Circuit is Closed: requests flow normally to the shipping service",
+                  "Shipping service starts timing out on 60% of calls, exceeding the error threshold",
+                  "Circuit trips Open: API immediately returns a fallback estimate instead of waiting",
+                  "After a cooldown timer, circuit enters Half-Open and sends a few test probes to check recovery"
+                ],
+                "media": null,
+                "misconception_note": "Remember electrical terminology: 'Closed' means the bridge is connected and traffic flows; 'Open' means the bridge is lifted and traffic is blocked!",
+                "prompt": "Order the lifecycle of a Circuit Breaker protecting your API from a failing third-party shipping service.",
+                "type": "order_sequence"
+              },
+              {
+                "correction": "Using short timeouts with a circuit breaker and fallback is much safer",
+                "explanation": "Long 60-second timeouts trap valuable worker threads and connection pools while waiting on a dying service, starving healthy endpoints and causing a cascading failure across the whole system.",
+                "flawed_segment": "Setting a 60-second request timeout on downstream microservice calls is better than failing fast",
+                "hint": "What happens to server threads if 1,000 requests per second each wait 60 seconds?",
+                "id": "u3_l3_e3",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Waiting longer feels polite, but under high throughput (remember Latency vs. Throughput!), holding connections open for 60 seconds rapidly exhausts server capacity.",
+                "prompt": "Check this claim about preventing cascading failures and Single Points of Failure (SPOFs).",
+                "statement": "Setting a 60-second request timeout on downstream microservice calls is better than failing fast because it gives slow services plenty of time to recover during heavy load.",
+                "type": "true_false_spot"
+              },
+              {
+                "correct_answers": [
+                  "Open",
+                  "cached"
+                ],
+                "explanation": "Graceful degradation pairs an Open circuit breaker with a fast fallback—like serving cached trending items from RAM (Unit 2 caching!)—so the user experience stays intact.",
+                "hint": "When the circuit cuts off the broken service, it is in the ___ state, and Redis provides ___ data.",
+                "id": "u3_l3_e4",
+                "media": null,
+                "misconception_note": "Watch out for swapping Open and Closed: when the circuit is Open, calls to the failing service are cut off and fallbacks kick in.",
+                "prompt": "Complete the resilience strategy combining caching and circuit breakers.",
+                "sentence_parts": [
+                  "When a recommendation microservice trips the circuit breaker ",
+                  ", the storefront can serve ",
+                  " popular items from Redis memory so users still see a working page."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "Open",
+                  "Closed",
+                  "cached",
+                  "sharded"
+                ]
+              },
+              {
+                "category": "practice",
+                "estimated_minutes": 5,
+                "expected_output": "Seat Checkout = CP (consistency beats double-booking); Venue Map = CDN edge cache; Fraud API = short timeout + Open circuit breaker falling back to local rule checks or queuing review.",
+                "explanation": "Real-world systems rarely pick one rule globally: critical money/seat inventory chooses CP, static assets live on a CDN, and non-fatal external APIs get wrapped in timeouts and circuit breakers.",
+                "hint": "Think: Would you rather double-sell a concert seat, or temporarily pause checkout on that partition?",
+                "id": "u3_l3_e5",
+                "instruction": "Act as the on-call System Architect for an online ticketing app during a major concert launch. Choose the right CAP mode and resilience mechanism for three subsystems.",
+                "language": null,
+                "media": null,
+                "misconception_note": "A frequent rookie error is labeling an entire app 'AP' or 'CP'—good architects apply CP vs. AP per subsystem based on business risk.",
+                "prompt": "Run a Failure Mode Triage Drill",
+                "starter_code": null,
+                "steps": [
+                  "Subsystem 1 — Seat Checkout Inventory (preventing two people from buying Seat A12): Write down whether it needs CP or AP during a network partition, and why.",
+                  "Subsystem 2 — Concert Venue Map & Band Bios (static images/HTML): Write down which edge tool serves this if the main database slows down.",
+                  "Subsystem 3 — External Fraud-Score API (starts hanging for 15 seconds per call): Write down the two defenses (short timeout + circuit breaker fallback) that stop it from crashing ticket checkouts."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/14dcbcf7-caed-48a6-83eb-2567281ec203.jpg",
+          "level_type": "practice",
+          "order_index": 3,
+          "subtitle": "CAP theorem & circuit breakers",
+          "title": "Failure Mode Drills",
+          "xp_reward": 25
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Great system architectures combine all three units into one cohesive flow: CDNs serve static files at the edge, Rate Limiters block abusive bursts before they reach stateless servers behind a Load Balancer, fast Caches and well-indexed/sharded Databases handle core reads and writes, Message Queues offload slow background jobs to Workers, and Circuit Breakers keep one failing dependency from taking down the entire platform.",
+                    "id": "blk_cea35f72",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Resilience comes from layering edge shields, async queues, smart caching, and graceful fallbacks—never relying on a single lucky server.",
+                    "id": "blk_aa15d40f",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "The Medieval Castle: Moat & Gatekeepers (CDN + Rate Limiter) -> Courtyard Guards (Load Balancer + Stateless Servers) -> Fast Pantry & Vaults (Cache + Replicated/Sharded DB) -> Messengers & Firebreaks (Queues + Circuit Breakers).",
+                    "id": "blk_8239a425",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "When millions open a streaming app for a live sports final, the CDN serves the app UI, rate limiters block scrapers, stateless APIs scale horizontally, queues process analytics asynchronously, and circuit breakers disable heavy personalized promos if CPU spikes.",
+                    "filename": null,
+                    "id": "blk_9ad66a3b",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Great system architectures combine all three units into one cohesive flow: CDNs serve static files at the edge, Rate Limiters block abusive bursts before they reach stateless servers behind a Load Balancer, fast Caches and well-indexed/sharded Databases handle core reads and writes, Message Queues offload slow background jobs to Workers, and Circuit Breakers keep one failing dependency from taking down the entire platform.",
+                "example": "When millions open a streaming app for a live sports final, the CDN serves the app UI, rate limiters block scrapers, stateless APIs scale horizontally, queues process analytics asynchronously, and circuit breakers disable heavy personalized promos if CPU spikes.",
+                "id": "u3_l4_c1",
+                "key_takeaway": "Resilience comes from layering edge shields, async queues, smart caching, and graceful fallbacks—never relying on a single lucky server.",
+                "mnemonic": "The Medieval Castle: Moat & Gatekeepers (CDN + Rate Limiter) -> Courtyard Guards (Load Balancer + Stateless Servers) -> Fast Pantry & Vaults (Cache + Replicated/Sharded DB) -> Messengers & Firebreaks (Queues + Circuit Breakers).",
+                "title": "The Resilient End-to-End Blueprint"
+              }
+            ],
+            "exercises": [
+              {
+                "explanation": "This end-to-end sequence weaves together Unit 1 (DNS, Load Balancer, Stateless Servers), Unit 2 (Primary DB), and Unit 3 (CDN, Rate Limiter, Message Queue, Workers).",
+                "hint": "Follow the request from the user's browser inward toward the background workers.",
+                "id": "u3_l4_e1",
+                "items": [
+                  "Client resolves the domain via DNS and fetches the static upload page from a CDN edge server",
+                  "Upload API request passes through a Token Bucket Rate Limiter and a Load Balancer",
+                  "A stateless API server stores the raw video, pushes an encoding job to a Message Queue, and returns 202 Accepted",
+                  "A background Worker pulls the job, encodes the video, and updates metadata in the primary database"
+                ],
+                "media": null,
+                "misconception_note": "Make sure the CDN and Rate Limiter sit at the front edge before the Load Balancer and API servers—putting a rate limiter behind your database would be too late!",
+                "prompt": "Trace the path of a legitimate user's video-upload request through a resilient, scalable architecture from edge to background worker.",
+                "type": "order_sequence"
+              },
+              {
+                "correct_index": 0,
+                "explanation": "Rate limiting shields `/api/search` from abusive per-IP floods (returning 429), while a message queue + worker pool decouples slow email delivery from the critical sign-up response.",
+                "hint": "Match the traffic shield to the scraper attack, and the async buffer to the slow email task.",
+                "id": "u3_l4_e2",
+                "media": null,
+                "misconception_note": "Dead-Letter Queues are for isolating failed async jobs, not for serving live synchronous search queries; and stateful servers break horizontal scaling behind a load balancer.",
+                "options": [
+                  "Add an IP-based Rate Limiter in front of `/api/search` and move welcome emails to a Message Queue with background Workers",
+                  "Move `/api/search` onto a Dead-Letter Queue and disable DNS caching",
+                  "Convert all servers from stateless to stateful and remove database indexes",
+                  "Increase server HTTP timeouts to 120 seconds and turn off the CDN"
+                ],
+                "prompt": "A fast-growing social app notices two problems during a viral event: (1) scrapers are hammering `/api/search` 500 times/second from a few IPs, and (2) sending welcome emails synchronously is timing out sign-ups. Which combination fixes BOTH problems cleanly?",
+                "type": "multiple_choice"
+              },
+              {
+                "correction": "keep API servers stateless (storing sessions in a shared replicated cache/DB) and deploy redundant load balancers",
+                "explanation": "This catches two prior-unit SPOF traps: storing sessions in local server RAM makes servers stateful (losing sessions if one server dies), and a single load balancer itself becomes a Single Point of Failure!",
+                "flawed_segment": "store all user sessions in local server RAM and route requests with a single un-replicated load balancer",
+                "hint": "Check both the session storage rule and whether a single load balancer can be a SPOF.",
+                "id": "u3_l4_e3",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Learners often add a load balancer to remove server SPOFs, forgetting that the load balancer itself must also have active-passive or DNS-based redundancy.",
+                "prompt": "Spot whether this architectural diagnosis is accurate or flawed.",
+                "statement": "To eliminate every Single Point of Failure (SPOF) while keeping reads fast, an architect should store all user sessions in local server RAM and route requests with a single un-replicated load balancer.",
+                "type": "true_false_spot"
+              },
+              {
+                "explanation": "Choosing the right tool depends on the bottleneck: distance latency -> CDN, slow side effects -> Queue, cascading dependency failure -> Circuit Breaker, heavy DB reads -> Index/Cache/Replicas.",
+                "hint": "Connect the Unit 2 Read-Scaling Ladder to the database CPU bottleneck.",
+                "id": "u3_l4_e4",
+                "media": null,
+                "misconception_note": "Avoid reaching for heavy solutions like sharding or queues for every problem—a simple index or cache hit is far cheaper when the issue is repetitive DB reads.",
+                "pairs": [
+                  {
+                    "left": "Global users wait 3 seconds for static CSS & images",
+                    "right": "Cache static assets on a CDN near users"
+                  },
+                  {
+                    "left": "Slow report generation blocks API web threads",
+                    "right": "Offload jobs to a Message Queue and Worker pool"
+                  },
+                  {
+                    "left": "One hanging third-party API crashes your entire app",
+                    "right": "Trip a Circuit Breaker Open with a fast fallback"
+                  },
+                  {
+                    "left": "Database read CPU hits 95% on frequent profile lookups",
+                    "right": "Climb the Read-Scaling Ladder: Index, Cache, or Read Replicas"
+                  }
+                ],
+                "prompt": "Match each system symptom to the best architectural remedy across Units 1–3.",
+                "type": "match_pairs"
+              },
+              {
+                "correct_answers": [
+                  "consistency",
+                  "Dead-Letter Queue"
+                ],
+                "explanation": "Financial ledgers prioritize consistency (CP) over availability during a partition to prevent double-spending, and Dead-Letter Queues quarantine poisoned async jobs after retries exhaust.",
+                "hint": "Think CAP theorem for banks + poison-message quarantine for queues.",
+                "id": "u3_l4_e5",
+                "media": null,
+                "misconception_note": "Do not confuse a CDN edge server (which caches static content) with a Dead-Letter Queue (which quarantines failed background messages).",
+                "prompt": "Complete the final synthesis rule on consistency, resilience, and scaling.",
+                "sentence_parts": [
+                  "During a network partition, a banking system chooses ",
+                  " to protect account accuracy, while a ",
+                  " isolates repeatedly crashing background jobs so healthy queued tasks keep flowing."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "consistency",
+                  "Dead-Letter Queue",
+                  "Fixed Window",
+                  "CDN edge server"
+                ]
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 4,
+          "subtitle": "Unit 3 Boss Challenge",
+          "title": "Architect's Final Exam",
+          "xp_reward": 40
+        }
+      ],
+      "order_index": 3,
+      "title": "Resilience & Async Flow"
+    }
+  ]
+}

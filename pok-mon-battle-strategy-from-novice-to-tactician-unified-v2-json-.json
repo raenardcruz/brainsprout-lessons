@@ -1,0 +1,1591 @@
+{
+  "accent_color": "#58CC02",
+  "activity_mode": "auto",
+  "biome": "autumn",
+  "description": "Master the hidden math, type dynamics, and turn-by-turn decision making behind competitive Pokémon battles. Build lasting intuition for damage, tempo, and team synergy.",
+  "difficulty": "beginner",
+  "icon_emoji": "⚡",
+  "learning_goal": "Deep understanding and long-term recall",
+  "schema_version": 2,
+  "tags": [],
+  "title": "Pokémon Battle Strategy: From Novice to Tactician",
+  "units": [
+    {
+      "building_type": "hut",
+      "color_theme": "green",
+      "description": "Decode type multipliers, STAB bonuses, the Physical/Special split, and turn order to win individual matchups.",
+      "learning_objectives": [
+        "Calculate single and dual-type effectiveness multipliers accurately",
+        "Maximize damage using STAB and the Physical/Special split",
+        "Predict turn order and execute safe tactical switches"
+      ],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Every attacking move has a type that compares against the defender's type. Super effective hits deal 2x damage, not very effective hits deal 0.5x damage, and immunities deal 0x damage regardless of how strong the move looks.",
+                    "id": "blk_a32321e6",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Type advantages multiply your base damage by 2x, 0.5x, or completely negate it at 0x.",
+                    "id": "blk_4ccd9237",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Think of types like rock-paper-scissors with numbers: 2x doubles your punch, 0.5x cuts it in half, and 0x is hitting a ghost.",
+                    "id": "blk_a618a1ba",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Using Thunderbolt (Electric) against Squirtle (Water) deals 2x damage, while using it against Diglett (Ground) deals 0x damage.",
+                    "filename": null,
+                    "id": "blk_dfd04f70",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Every attacking move has a type that compares against the defender's type. Super effective hits deal 2x damage, not very effective hits deal 0.5x damage, and immunities deal 0x damage regardless of how strong the move looks.",
+                "example": "Using Thunderbolt (Electric) against Squirtle (Water) deals 2x damage, while using it against Diglett (Ground) deals 0x damage.",
+                "id": "u1_l1_c1",
+                "key_takeaway": "Type advantages multiply your base damage by 2x, 0.5x, or completely negate it at 0x.",
+                "mnemonic": "Think of types like rock-paper-scissors with numbers: 2x doubles your punch, 0.5x cuts it in half, and 0x is hitting a ghost.",
+                "title": "Effectiveness Multipliers"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Many Pokémon have two types, and you always multiply the effectiveness against BOTH types together. Two weaknesses stack into a devastating 4x weakness, while one weakness and one resistance cancel out to neutral 1x damage.",
+                    "id": "blk_975dff4d",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Dual-type multipliers multiply together—never add or average them.",
+                    "id": "blk_ac464d5d",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Double trouble or double shield: 2 x 2 = 4x, 2 x 0.5 = 1x, and anything x 0 = 0x.",
+                    "id": "blk_b8ac70cc",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Charizard is Fire/Flying. Rock is 2x effective against Fire and 2x against Flying, so Rock Slide deals 4x damage. Water is 2x against Fire and 1x against Flying, dealing 2x total.",
+                    "filename": null,
+                    "id": "blk_b14e945e",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Many Pokémon have two types, and you always multiply the effectiveness against BOTH types together. Two weaknesses stack into a devastating 4x weakness, while one weakness and one resistance cancel out to neutral 1x damage.",
+                "example": "Charizard is Fire/Flying. Rock is 2x effective against Fire and 2x against Flying, so Rock Slide deals 4x damage. Water is 2x against Fire and 1x against Flying, dealing 2x total.",
+                "id": "u1_l1_c2",
+                "key_takeaway": "Dual-type multipliers multiply together—never add or average them.",
+                "mnemonic": "Double trouble or double shield: 2 x 2 = 4x, 2 x 0.5 = 1x, and anything x 0 = 0x.",
+                "title": "Dual-Type Multiplication"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "A great attacking type is not always a great defending type. Ice hits four types for super effective damage, yet it only resists itself and is weak to four common types—making Ice moves amazing on non-Ice Pokémon.",
+                    "id": "blk_cbe6721a",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Evaluate a Pokémon's type for defense and its move types for offense separately.",
+                    "id": "blk_65a1a208",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Glass sword, iron shield: carry Ice for your sword, bring Steel for your shield.",
+                    "id": "blk_57ff12af",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Water Pokémon like Lapras or Starmie often carry Ice Beam to hit Grass and Dragon foes without suffering from Ice's fragile defensive weaknesses.",
+                    "filename": null,
+                    "id": "blk_c6715fbb",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "A great attacking type is not always a great defending type. Ice hits four types for super effective damage, yet it only resists itself and is weak to four common types—making Ice moves amazing on non-Ice Pokémon.",
+                "example": "Water Pokémon like Lapras or Starmie often carry Ice Beam to hit Grass and Dragon foes without suffering from Ice's fragile defensive weaknesses.",
+                "id": "u1_l1_c3",
+                "key_takeaway": "Evaluate a Pokémon's type for defense and its move types for offense separately.",
+                "mnemonic": "Glass sword, iron shield: carry Ice for your sword, bring Steel for your shield.",
+                "title": "Defensive vs. Offensive Typing"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Electric is 2x super effective against Water and 2x super effective against Flying. Multiplying them together (2 x 2) results in 4x damage.",
+                "hint": "Check Electric's effect on Water and Flying separately, then multiply.",
+                "id": "u1_l1_e1",
+                "media": null,
+                "misconception_note": "Beginners often add multipliers (2 + 2) or assume only the primary Water type counts, forgetting that Flying doubles the Electric weakness again.",
+                "options": [
+                  "2x damage",
+                  "4x damage",
+                  "1x neutral damage",
+                  "0.5x damage"
+                ],
+                "prompt": "Gyarados is Water/Flying. If an opponent hits Gyarados with Thunderbolt (Electric), what is the total type multiplier?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "1x neutral",
+                  "0x immune"
+                ],
+                "explanation": "0.5 x 2 equals 1x neutral damage. However, Ground is completely immune to Electric (0x), and 2 x 0 always equals 0x.",
+                "hint": "Multiply the two individual type effects together in both scenarios.",
+                "id": "u1_l1_e2",
+                "media": null,
+                "misconception_note": "Players frequently think Water's weakness to Electric overrides Ground's immunity, forgetting that multiplying by zero always yields zero.",
+                "prompt": "Complete the rule for dual-type interactions",
+                "sentence_parts": [
+                  "When a Fire move hits a Water/Grass Pokémon, the 0.5x resistance and 2x weakness combine to deal ",
+                  " damage, whereas an Electric move hitting a Water/Ground Pokémon deals ",
+                  " damage."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "1x neutral",
+                  "0x immune",
+                  "4x super effective",
+                  "0.25x resisted"
+                ]
+              },
+              {
+                "explanation": "Water/Ground is doubly weak to Grass (2 x 2 = 4x), Bug/Steel is doubly weak to Fire (2 x 2 = 4x), Flying grants total immunity to Ground (2 x 0 = 0x), and Fighting vs Normal/Flying cancels out (2 x 0.5 = 1x).",
+                "hint": "Remember that Flying is immune to Ground and resists Fighting.",
+                "id": "u1_l1_e3",
+                "media": null,
+                "misconception_note": "Notice how Flying turns Rock's 2x Ground weakness into a 0x immunity, completely flipping the matchup.",
+                "pairs": [
+                  {
+                    "left": "Grass move vs. Water/Ground",
+                    "right": "4x super effective"
+                  },
+                  {
+                    "left": "Fire move vs. Bug/Steel",
+                    "right": "4x super effective"
+                  },
+                  {
+                    "left": "Ground move vs. Rock/Flying",
+                    "right": "0x immune"
+                  },
+                  {
+                    "left": "Fighting move vs. Normal/Flying",
+                    "right": "1x neutral"
+                  }
+                ],
+                "prompt": "Match each dual-type scenario to its resulting damage multiplier",
+                "type": "match_pairs"
+              },
+              {
+                "correction": "Ice-type moves are top-tier offensive coverage, especially when used by non-Ice Pokémon",
+                "explanation": "Ice hits Grass, Ground, Flying, and Dragon for 2x damage, making Ice-type moves fantastic offensively even if the Ice type itself is fragile defensively.",
+                "flawed_segment": "Ice-type moves are generally weak and rarely worth teaching to your team",
+                "hint": "Separate defensive typing from offensive move coverage.",
+                "id": "u1_l1_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "New players conflate a type's defensive flaws with its offensive power. Teaching Ice Beam to a Water Pokémon gives you the offense without the defensive weaknesses.",
+                "prompt": "Evaluate this claim about type strategy",
+                "statement": "Because Ice is weak to Fire, Fighting, Rock, and Steel, Ice-type moves are generally weak and rarely worth teaching to your team.",
+                "type": "true_false_spot"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/7ed3cd7c-0d7b-431c-ae46-8cbc1bbd3610.jpg",
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "How multipliers stack and cancel",
+          "title": "Type Matchups & Dual Typing",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Whenever a Pokémon uses an attacking move that shares one of its own types, the move receives a 1.5x power boost called STAB. A 80-power Water move used by a Water Pokémon effectively hits like a 120-power move before type matchups even apply.",
+                    "id": "blk_189b5eeb",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Matching a move's type to the user's type grants an automatic 1.5x STAB damage boost.",
+                    "id": "blk_e0110fd7",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Home-field advantage: your own type hits 50% harder (1.5x).",
+                    "id": "blk_280dd6d7",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A Pikachu (Electric) using Thunderbolt (90 power) hits with 135 effective power (90 x 1.5), out-damaging a non-Electric Pokémon using the exact same move.",
+                    "filename": null,
+                    "id": "blk_d4461ead",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Whenever a Pokémon uses an attacking move that shares one of its own types, the move receives a 1.5x power boost called STAB. A 80-power Water move used by a Water Pokémon effectively hits like a 120-power move before type matchups even apply.",
+                "example": "A Pikachu (Electric) using Thunderbolt (90 power) hits with 135 effective power (90 x 1.5), out-damaging a non-Electric Pokémon using the exact same move.",
+                "id": "u1_l2_c1",
+                "key_takeaway": "Matching a move's type to the user's type grants an automatic 1.5x STAB damage boost.",
+                "mnemonic": "Home-field advantage: your own type hits 50% harder (1.5x).",
+                "title": "Same-Type Attack Bonus (STAB)"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Every damaging move has a category: Physical (orange starburst icon) or Special (blue ripple icon). Physical moves compare your Attack against the target's Defense, while Special moves compare your Special Attack against the target's Special Defense.",
+                    "id": "blk_5d849b46",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Check the move's category icon—not its elemental type—to know which attack and defense stats are used.",
+                    "id": "blk_f2330c2d",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Orange burst = muscle (Attack vs Defense); Blue ripples = mind/energy (Sp. Atk vs Sp. Def).",
+                    "id": "blk_b85fbd1d",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Fire Punch is a Physical Fire move (uses Attack), while Flamethrower is a Special Fire move (uses Sp. Atk). A high-Attack Pokémon like Machamp wants Fire Punch, not Flamethrower.",
+                    "filename": null,
+                    "id": "blk_caadbaba",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Every damaging move has a category: Physical (orange starburst icon) or Special (blue ripple icon). Physical moves compare your Attack against the target's Defense, while Special moves compare your Special Attack against the target's Special Defense.",
+                "example": "Fire Punch is a Physical Fire move (uses Attack), while Flamethrower is a Special Fire move (uses Sp. Atk). A high-Attack Pokémon like Machamp wants Fire Punch, not Flamethrower.",
+                "id": "u1_l2_c2",
+                "key_takeaway": "Check the move's category icon—not its elemental type—to know which attack and defense stats are used.",
+                "mnemonic": "Orange burst = muscle (Attack vs Defense); Blue ripples = mind/energy (Sp. Atk vs Sp. Def).",
+                "title": "The Physical / Special Split"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Smart battlers also look at the defender's defensive split. Even a neutral Special move can out-damage a super effective Physical move if the target has massive Defense and paper-thin Special Defense.",
+                    "id": "blk_94044f08",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Exploit the lower defensive stat on bulky opponents whenever your movepool allows it.",
+                    "id": "blk_c4cd98a8",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Strike the soft side of the shield: Steelix fears Special water jets far more than Physical punches.",
+                    "id": "blk_fe76e2b7",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Blissey has enormous Special Defense and tiny Defense, so Physical Fighting moves crush it while Special moves barely scratch it.",
+                    "filename": null,
+                    "id": "blk_bcfbd7a3",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Smart battlers also look at the defender's defensive split. Even a neutral Special move can out-damage a super effective Physical move if the target has massive Defense and paper-thin Special Defense.",
+                "example": "Blissey has enormous Special Defense and tiny Defense, so Physical Fighting moves crush it while Special moves barely scratch it.",
+                "id": "u1_l2_c3",
+                "key_takeaway": "Exploit the lower defensive stat on bulky opponents whenever your movepool allows it.",
+                "mnemonic": "Strike the soft side of the shield: Steelix fears Special water jets far more than Physical punches.",
+                "title": "Targeting the Weakest Defense"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Shadow Ball uses Gengar's huge Special Attack (130) AND gets the 1.5x Ghost STAB bonus (80 x 1.5 = 120 effective power), easily beating Psychic (90, no STAB) and the Physical moves.",
+                "hint": "Combine Gengar's higher offensive stat with the 1.5x STAB multiplier.",
+                "id": "u1_l2_e1",
+                "media": null,
+                "misconception_note": "Players sometimes pick Psychic because 90 Base Power looks bigger than 80, forgetting that Shadow Ball's 1.5x STAB boosts it to 120 effective power.",
+                "options": [
+                  "Shadow Claw (Ghost, Physical, 70 Base Power)",
+                  "Shadow Ball (Ghost, Special, 80 Base Power)",
+                  "Psychic (Psychic, Special, 90 Base Power)",
+                  "Poison Jab (Poison, Physical, 80 Base Power)"
+                ],
+                "prompt": "Gengar (Ghost/Poison) has very high Special Attack (130) and low Physical Attack (65). Which move will deal the most raw damage against a neutral target?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "Attack",
+                  "Defense"
+                ],
+                "explanation": "Because Ice Punch is categorized as Physical, damage is calculated using Attack versus Defense—even though Ice moves were historically associated with Special energy.",
+                "hint": "Match the Physical category to the non-Special offensive and defensive stats.",
+                "id": "u1_l2_e2",
+                "media": null,
+                "misconception_note": "A common outdated assumption is that all Fire, Water, Grass, or Ice moves are Special. Modern Pokémon games decide Physical vs. Special per individual move.",
+                "prompt": "Fill in how stats and categories interact during an attack",
+                "sentence_parts": [
+                  "Ice Punch is a Physical move, so it uses the attacker's ",
+                  " stat against the defender's ",
+                  " stat."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "Attack",
+                  "Defense",
+                  "Special Attack",
+                  "Special Defense"
+                ]
+              },
+              {
+                "explanation": "STAB rewards matching your Pokémon's own type (1.5x), Physical and Special dictate which stat pair applies, and coverage moves fill gaps in your STAB types.",
+                "hint": "Distinguish attacker-side bonuses from defender-side matchups.",
+                "id": "u1_l2_e3",
+                "media": null,
+                "misconception_note": "Do not confuse STAB with Super Effective: STAB depends on the user's type (1.5x), while Super Effective depends on the defender's type (2x).",
+                "pairs": [
+                  {
+                    "left": "STAB Bonus",
+                    "right": "1.5x power when move type matches user type"
+                  },
+                  {
+                    "left": "Physical Move",
+                    "right": "Uses Attack vs. Defense"
+                  },
+                  {
+                    "left": "Special Move",
+                    "right": "Uses Sp. Atk vs. Sp. Def"
+                  },
+                  {
+                    "left": "Coverage Move",
+                    "right": "Non-STAB move chosen to hit specific weaknesses"
+                  }
+                ],
+                "prompt": "Match each battle concept to its exact mechanical effect",
+                "type": "match_pairs"
+              },
+              {
+                "explanation": "Against Water/Grass, Fire is 1x neutral (2 x 0.5). Ember gets 1.5x STAB (40 x 1.5 = 60), wait—let's check! Actually Quick Attack (Normal, no STAB) is 40, Ember (Fire, STAB) is 60, Body Slam (Normal, no STAB) is 85, and Flamethrower (Fire, STAB) is 135!",
+                "hint": "First figure out Quick Attack vs. Ember: both have 40 base power, but one gets STAB.",
+                "id": "u1_l2_e4",
+                "items": [
+                  "Ember (Fire, 40 Base Power)",
+                  "Quick Attack (Normal, 40 Base Power)",
+                  "Body Slam (Normal, 85 Base Power)",
+                  "Flamethrower (Fire, 90 Base Power)"
+                ],
+                "media": null,
+                "misconception_note": "Oops, check carefully: Ember has 40 base power, same as Quick Attack, so Quick Attack (40) < Ember (60 with STAB) < Body Slam (85) < Flamethrower (135 with STAB). Always apply STAB before comparing base powers!",
+                "prompt": "Order these four attacks from LOWEST to HIGHEST effective power when used by a Fire-type Pokémon with equal Attack and Sp. Atk against a neutral Water/Grass target",
+                "type": "order_sequence"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/3ce70a85-de38-48b9-84f8-a0b9c7a060ae.jpg",
+          "level_type": "lesson",
+          "order_index": 2,
+          "subtitle": "Matching moves to the right stats",
+          "title": "STAB & The Physical/Special Split",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Each turn resolves in strict order: Switching happens first, then Priority moves (like Quick Attack or Protect), and finally standard moves ordered from highest Speed to lowest Speed. Being faster lets you knock out a threat before it even gets to attack.",
+                    "id": "blk_5e9b096f",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Switching and Priority brackets bypass normal Speed, while standard moves go fastest-to-slowest.",
+                    "id": "blk_83ffe752",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "VIP line at the door: Switches go first, Priority moves cut in line, then everyone else lines up by Speed.",
+                    "id": "blk_35db16cd",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Even if Alakazam has higher Speed than Scizor, Scizor's Bullet Punch (+1 Priority) will still strike first.",
+                    "filename": null,
+                    "id": "blk_6d73a53d",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Each turn resolves in strict order: Switching happens first, then Priority moves (like Quick Attack or Protect), and finally standard moves ordered from highest Speed to lowest Speed. Being faster lets you knock out a threat before it even gets to attack.",
+                "example": "Even if Alakazam has higher Speed than Scizor, Scizor's Bullet Punch (+1 Priority) will still strike first.",
+                "id": "u1_l3_c1",
+                "key_takeaway": "Switching and Priority brackets bypass normal Speed, while standard moves go fastest-to-slowest.",
+                "mnemonic": "VIP line at the door: Switches go first, Priority moves cut in line, then everyone else lines up by Speed.",
+                "title": "Speed & Move Priority"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "When you face a bad matchup, staying in to take a 2x or 4x hit wastes your Pokémon for free. Instead, switch to a teammate that resists or is immune to the opponent's obvious incoming move, absorbing minimal damage while seizing the advantage.",
+                    "id": "blk_f4373bb9",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Switch into an expected attack using a teammate that resists or is immune to it.",
+                    "id": "blk_791b0b2c",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Never catch a fireball with paper—step aside and let your Water wall soak it up.",
+                    "id": "blk_220f50e0",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "If your Scizor (Bug/Steel) faces a Charizard, switching to a Water/Ground Pokémon like Swampert safely absorbs the incoming Fire attack and forces Charizard out.",
+                    "filename": null,
+                    "id": "blk_ab5d323a",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "When you face a bad matchup, staying in to take a 2x or 4x hit wastes your Pokémon for free. Instead, switch to a teammate that resists or is immune to the opponent's obvious incoming move, absorbing minimal damage while seizing the advantage.",
+                "example": "If your Scizor (Bug/Steel) faces a Charizard, switching to a Water/Ground Pokémon like Swampert safely absorbs the incoming Fire attack and forces Charizard out.",
+                "id": "u1_l3_c2",
+                "key_takeaway": "Switch into an expected attack using a teammate that resists or is immune to it.",
+                "mnemonic": "Never catch a fireball with paper—step aside and let your Water wall soak it up.",
+                "title": "The Safe Switch-In"
+              }
+            ],
+            "exercises": [
+              {
+                "explanation": "Switches always occur before attacks. Next, higher Priority brackets (+4 Protect, then +2, then +1) act regardless of Speed. Finally, 0-Priority moves act in Speed order.",
+                "hint": "Priority brackets beat raw Speed, and switching beats everything except Pursuit.",
+                "id": "u1_l3_e1",
+                "items": [
+                  "Player A switches out their active Pokémon",
+                  "Player B uses Protect (+4 Priority)",
+                  "Player A's incoming Pokémon uses Quick Attack (+1 Priority, Speed 80)",
+                  "Wait—if Player A switched, they cannot attack the same turn; instead suppose Player A uses Aqua Jet (+1 Priority, Speed 110) while Player B uses Extreme Speed (+2 Priority, Speed 70): Extreme Speed resolves first",
+                  "Slowest standard move (0 Priority, Speed 60) resolves last"
+                ],
+                "media": null,
+                "misconception_note": "Players often think high Speed beats a Priority move, or that an attacker hits a Pokémon before it can switch out (except for Pursuit).",
+                "prompt": "Order the actions in a single battle turn from FIRST to execute to LAST to execute",
+                "type": "order_sequence"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Ferrothorn is 4x weak to Fire and slower, so staying in loses it for nothing. Switching to a Rock/Water Pokémon (like Kabutops or Drednaw) absorbs Fire at 0.25x or 0.5x and forces Charizard to flee from a 4x Rock weakness.",
+                "hint": "Remember that your switch-in must survive the Fire attack Charizard is about to use this turn.",
+                "id": "u1_l3_e2",
+                "media": null,
+                "misconception_note": "Beginners often sacrifice a slow Pokémon to chip 10% damage, or switch in a frail counter (like Ice) that gets roasted by the incoming Fire attack on the switch.",
+                "options": [
+                  "Stay in and use a Grass move to deal damage before fainting",
+                  "Switch to a Rock/Water teammate that resists Fire and threatens 4x Rock damage",
+                  "Stay in and use a Steel move because Steel resists many types",
+                  "Switch to an Ice-type Pokémon to hit Flying for 2x damage"
+                ],
+                "prompt": "Your Ferrothron (Grass/Steel) is facing an enemy Charizard (Fire/Flying). You are slower than Charizard. What is the strongest tactical play?",
+                "type": "multiple_choice"
+              },
+              {
+                "correction": "Lucario will strike first because +1 Priority always acts before 0 Priority moves",
+                "explanation": "Priority brackets are checked before Speed. Only when two moves share the exact same Priority tier does Speed decide who goes first.",
+                "flawed_segment": "Pikachu will strike first because its Speed is much higher",
+                "hint": "Compare the Priority tiers (+1 vs 0) before looking at Speed.",
+                "id": "u1_l3_e3",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Speed is only a tiebreaker within the same Priority bracket—it cannot overcome a +1 Priority advantage.",
+                "prompt": "Check the accuracy of this Speed and Priority statement",
+                "statement": "If a fast Pikachu (Speed 120) uses Thunderbolt (0 Priority) and a slow Lucario (Speed 70) uses Vacuum Wave (+1 Priority), Pikachu will strike first because its Speed is much higher.",
+                "type": "true_false_spot"
+              },
+              {
+                "correct_answers": [
+                  "resists",
+                  "super effective"
+                ],
+                "explanation": "A good switch-in takes little damage on entry by resisting (or being immune to) the incoming move, then immediately pressures the opponent with a super effective counterattack.",
+                "hint": "Defense comes first on the turn you switch in; offense comes next turn.",
+                "id": "u1_l3_e4",
+                "media": null,
+                "misconception_note": "Switching to a Pokémon solely because it has a strong attack—without checking whether it survives the switch-in hit—is called a blind switch and often loses two Pokémon.",
+                "prompt": "Complete the tactical switching principle",
+                "sentence_parts": [
+                  "When switching into a bad matchup, you should pick a teammate that ",
+                  " the opponent's most likely attack and threatens a ",
+                  " move on the following turn."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "resists",
+                  "super effective",
+                  "is weak to",
+                  "not very effective"
+                ]
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "practice",
+          "order_index": 3,
+          "subtitle": "Playing around Speed and bad matchups",
+          "title": "Turn Order & Tactical Switching",
+          "xp_reward": 25
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Before clicking a move, run a quick mental checklist: (1) Who moves first via Priority or Speed? (2) Does the move get 1.5x STAB? (3) Does it match my higher Attack or Sp. Atk? (4) What is the combined dual-type multiplier?",
+                    "id": "blk_ebc65118",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Combining turn order, STAB, stat category, and dual-type math prevents almost all beginner blunders.",
+                    "id": "blk_b2fc961c",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Speed, STAB, Split, Stack: check all four before you attack.",
+                    "id": "blk_093091a1",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A fast Jolteon using STAB Special Thunderbolt against Gyarados checks all four: faster Speed, 1.5x STAB, uses high Sp. Atk, and 4x dual-type stack.",
+                    "filename": null,
+                    "id": "blk_a0133f46",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Before clicking a move, run a quick mental checklist: (1) Who moves first via Priority or Speed? (2) Does the move get 1.5x STAB? (3) Does it match my higher Attack or Sp. Atk? (4) What is the combined dual-type multiplier?",
+                "example": "A fast Jolteon using STAB Special Thunderbolt against Gyarados checks all four: faster Speed, 1.5x STAB, uses high Sp. Atk, and 4x dual-type stack.",
+                "id": "u1_l4_c1",
+                "key_takeaway": "Combining turn order, STAB, stat category, and dual-type math prevents almost all beginner blunders.",
+                "mnemonic": "Speed, STAB, Split, Stack: check all four before you attack.",
+                "title": "The 4-Step Damage Checklist"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Once you understand safe switch-ins, realize your opponent knows them too. If your opponent has a Charizard facing your Swampert, they will likely switch to a Grass Pokémon—giving you a chance to hit their incoming switch with an Ice move.",
+                    "id": "blk_072a4f96",
+                    "type": "text"
+                  },
+                  {
+                    "content": "When you force an obvious switch, use a coverage move that punishes their expected switch-in.",
+                    "id": "blk_e2b44de3",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Aim where the rabbit is running, not where it is standing.",
+                    "id": "blk_acec991b",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Using Ice Beam instead of Waterfall when your Swampert threatens Charizard catches an incoming Grass counter for 2x damage.",
+                    "filename": null,
+                    "id": "blk_47e96bb9",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Once you understand safe switch-ins, realize your opponent knows them too. If your opponent has a Charizard facing your Swampert, they will likely switch to a Grass Pokémon—giving you a chance to hit their incoming switch with an Ice move.",
+                "example": "Using Ice Beam instead of Waterfall when your Swampert threatens Charizard catches an incoming Grass counter for 2x damage.",
+                "id": "u1_l4_c2",
+                "key_takeaway": "When you force an obvious switch, use a coverage move that punishes their expected switch-in.",
+                "mnemonic": "Aim where the rabbit is running, not where it is standing.",
+                "title": "Predicting the Opponent's Switch"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Psychic checks every box: it uses Alakazam's massive 135 Sp. Atk, receives 1.5x STAB (90 x 1.5 = 135), and hits Fighting for 2x (total 270 effective power). Dazzling Gleam hits 2x without STAB (160), and Psycho Cut uses Alakazam's awful 50 Attack.",
+                "hint": "Check STAB, Base Power, Type Effectiveness, and Special vs. Physical.",
+                "id": "u1_l4_e1",
+                "media": null,
+                "misconception_note": "Choosing Psycho Cut just because it is Psychic-type ignores the Physical/Special split and wastes more than half of Alakazam's offensive power.",
+                "options": [
+                  "Psycho Cut (Psychic, Physical, 70 Base Power)",
+                  "Psychic (Psychic, Special, 90 Base Power)",
+                  "Dazzling Gleam (Fairy, Special, 80 Base Power)",
+                  "Shadow Ball (Ghost, Special, 80 Base Power)"
+                ],
+                "prompt": "Your Alakazam (Psychic, Sp. Atk 135, Attack 50) faces a Machamp (Fighting, weak to Psychic). Which move deals the MOST damage?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "STAB",
+                  "4x"
+                ],
+                "explanation": "Charizard is Fire-type, so Flamethrower gets 1.5x STAB. Both Bug and Steel are weak to Fire (2 x 2 = 4x). Multiplying 1.5 x 4 equals 6x effective power!",
+                "hint": "1.5 multiplied by what number equals 6?",
+                "id": "u1_l4_e2",
+                "media": null,
+                "misconception_note": "Do not add 1.5 + 4; all combat multipliers in Pokémon multiply together.",
+                "prompt": "Calculate the combined offensive multiplier",
+                "sentence_parts": [
+                  "When a Fire/Flying Charizard uses Flamethrower against a Bug/Steel Scizor, the 1.5x ",
+                  " bonus combines with a ",
+                  " type effectiveness multiplier for 6x total power."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "STAB",
+                  "4x",
+                  "2x",
+                  "Priority"
+                ]
+              },
+              {
+                "explanation": "Each scenario applies one core Unit 1 skill: safe switching, Priority overrides, targeting the weaker defense stat, and predicting opponent switches.",
+                "hint": "Pair each tactical problem with its direct Unit 1 countermeasure.",
+                "id": "u1_l4_e3",
+                "media": null,
+                "misconception_note": "Against a faster low-HP foe, raw Speed stats do not help you unless you pick a Priority move.",
+                "pairs": [
+                  {
+                    "left": "Your Grass/Steel faces a faster Fire type",
+                    "right": "Switch to a Water teammate to absorb Fire"
+                  },
+                  {
+                    "left": "Opponent is at 10% HP and faster than you",
+                    "right": "Use a +1 Priority move to finish first"
+                  },
+                  {
+                    "left": "Opponent has huge Defense and tiny Sp. Def",
+                    "right": "Attack with a Special move"
+                  },
+                  {
+                    "left": "Your Water Pokémon forces out a Fire foe",
+                    "right": "Use Ice coverage to hit an incoming Grass switch"
+                  }
+                ],
+                "prompt": "Match each battle situation to the sharpest strategic response",
+                "type": "match_pairs"
+              },
+              {
+                "explanation": "Survival comes first (safe switching), followed by turn order (Priority/Speed), stat alignment (Physical/Special), and final multiplier math (STAB + typing).",
+                "hint": "Survival and turn order must be confirmed before optimizing damage.",
+                "id": "u1_l4_e4",
+                "items": [
+                  "Check if you need to switch out of a 2x or 4x fatal weakness",
+                  "Compare Priority brackets and Speed to see who acts first",
+                  "Select a move matching your Pokémon's stronger Attack or Sp. Atk",
+                  "Verify final damage factoring in 1.5x STAB and dual-type multipliers"
+                ],
+                "media": null,
+                "misconception_note": "Calculating big damage numbers is pointless if you are slower and get knocked out before moving—always check survival and turn order first.",
+                "prompt": "Order the steps of the 4-Step Damage & Tempo Checklist when choosing your turn action",
+                "type": "order_sequence"
+              },
+              {
+                "correction": null,
+                "explanation": "Everything in this statement is accurate: Grass is 2x against Water and 2x against Ground (4x total); Ground makes it completely immune to Electric (2 x 0 = 0x); and dual-type Pokémon receive 1.5x STAB on both of their types.",
+                "flawed_segment": null,
+                "hint": "Verify all three claims independently: Grass weakness, Electric immunity, and dual STAB.",
+                "id": "u1_l4_e5",
+                "is_true": true,
+                "media": null,
+                "misconception_note": "Some beginners wrongly believe dual-type Pokémon only get STAB on their first listed type—in reality, they get full 1.5x STAB on both types.",
+                "prompt": "Spot whether this Boss-level claim holds up",
+                "statement": "A Water/Ground Pokémon like Swampert takes 4x damage from Grass moves, takes 0x damage from Electric moves, and deals 1.5x STAB damage with both Water and Ground moves.",
+                "type": "true_false_spot"
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 4,
+          "subtitle": "Combine math, typing, and tempo",
+          "title": "Unit 1 Boss: Matchup Mastery",
+          "xp_reward": 40
+        }
+      ],
+      "order_index": 1,
+      "title": "Combat Foundations & Damage Math"
+    },
+    {
+      "building_type": "workshop",
+      "color_theme": "blue",
+      "description": "Control the pace of battle using status conditions, stat boosts, entry hazards, and balanced team synergies.",
+      "learning_objectives": [
+        "Use Burn and Paralysis to cripple specific enemy threats",
+        "Identify safe windows to boost stats and sweep",
+        "Construct defensive and offensive type cores like Fire-Water-Grass"
+      ],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Status moves don't deal instant damage, yet they can neutralize a terrifying opponent for the rest of the match. Burn cuts a Pokemon's Physical Attack damage in half (while chipping 1/16 max HP per turn), and Paralysis cuts Speed in half with a 25% chance to skip a turn entirely.",
+                    "id": "blk_13ad1a92",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Use Burn to shut down Physical attackers and Paralysis to neutralize fast sweepers.",
+                    "id": "blk_32cc43b1",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Burn breaks Brawn (Physical Attack); Paralysis pauses Pace (Speed).",
+                    "id": "blk_12a4089f",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Using Will-O-Wisp on an enemy Machamp immediately cuts its punch damage in half, turning a threat into harmless chip.",
+                    "filename": null,
+                    "id": "blk_93fa2ce1",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Status moves don't deal instant damage, yet they can neutralize a terrifying opponent for the rest of the match. Burn cuts a Pokemon's Physical Attack damage in half (while chipping 1/16 max HP per turn), and Paralysis cuts Speed in half with a 25% chance to skip a turn entirely.",
+                "example": "Using Will-O-Wisp on an enemy Machamp immediately cuts its punch damage in half, turning a threat into harmless chip.",
+                "id": "u2_l1_c1",
+                "key_takeaway": "Use Burn to shut down Physical attackers and Paralysis to neutralize fast sweepers.",
+                "mnemonic": "Burn breaks Brawn (Physical Attack); Paralysis pauses Pace (Speed).",
+                "title": "Burn & Paralysis: Tactical Crippling"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Sleep completely stops a target from acting for 1 to 3 turns, giving you precious free turns to switch or power up. While regular Poison deals a steady 1/8 HP per turn, Toxic (Badly Poisoned) escalates every turn—1/16, then 2/16, 3/16, and beyond—specifically to break sturdy defensive walls.",
+                    "id": "blk_a12e0517",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Toxic's escalating damage punishes bulky walls that try to outlast you with healing moves.",
+                    "id": "blk_74d1aa17",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Regular Poison is a steady leak; Toxic is a snowball rolling downhill.",
+                    "id": "blk_e77a2cf9",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A bulky Blissey can heal off regular Poison easily, but Toxic damage eventually grows too large for Soft-Boiled to keep up.",
+                    "filename": null,
+                    "id": "blk_f84a972f",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Sleep completely stops a target from acting for 1 to 3 turns, giving you precious free turns to switch or power up. While regular Poison deals a steady 1/8 HP per turn, Toxic (Badly Poisoned) escalates every turn—1/16, then 2/16, 3/16, and beyond—specifically to break sturdy defensive walls.",
+                "example": "A bulky Blissey can heal off regular Poison easily, but Toxic damage eventually grows too large for Soft-Boiled to keep up.",
+                "id": "u2_l1_c2",
+                "key_takeaway": "Toxic's escalating damage punishes bulky walls that try to outlast you with healing moves.",
+                "mnemonic": "Regular Poison is a steady leak; Toxic is a snowball rolling downhill.",
+                "title": "Sleep, Poison & Toxic"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Entry hazards like Stealth Rock and Spikes stay on the opponent's side of the battlefield and hurt every Pokemon that switches in. Unlike Spikes' flat damage, Stealth Rock deals Rock-type damage scaled to the incoming Pokemon's Rock weakness—up to 50% of max HP at 4x weakness!",
+                    "id": "blk_6355cf23",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Set Stealth Rock early to rack up free damage every time your opponent switches.",
+                    "id": "blk_d0453297",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Stealth Rock turns every enemy switch-in into a tax on their HP bar.",
+                    "id": "blk_838c386c",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A Fire/Flying Charizard is 4x weak to Rock, so it loses half its entire HP bar the instant it switches into Stealth Rock.",
+                    "filename": null,
+                    "id": "blk_cf773b7d",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Entry hazards like Stealth Rock and Spikes stay on the opponent's side of the battlefield and hurt every Pokemon that switches in. Unlike Spikes' flat damage, Stealth Rock deals Rock-type damage scaled to the incoming Pokemon's Rock weakness—up to 50% of max HP at 4x weakness!",
+                "example": "A Fire/Flying Charizard is 4x weak to Rock, so it loses half its entire HP bar the instant it switches into Stealth Rock.",
+                "id": "u2_l1_c3",
+                "key_takeaway": "Set Stealth Rock early to rack up free damage every time your opponent switches.",
+                "mnemonic": "Stealth Rock turns every enemy switch-in into a tax on their HP bar.",
+                "title": "Entry Hazards: Punishing Switches"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Burn cuts the target's Physical Attack damage in half right away while also dealing 1/16 HP chip damage each turn, directly blunting Conkeldurr's punches.",
+                "hint": "Look for the status condition that directly halves Physical Attack power.",
+                "id": "u2_l1_e1",
+                "media": null,
+                "misconception_note": "Paralysis can slow Conkeldurr down and occasionally skip a turn, but it does not reduce the massive damage of its Physical attacks when it does move.",
+                "options": [
+                  "Regular Poison",
+                  "Burn",
+                  "Paralysis",
+                  "Confusion"
+                ],
+                "prompt": "Your opponent's Physical powerhouse Conkeldurr is threatening to break through your defensive core. Which status condition neutralizes its damage output most effectively?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "weakness",
+                  "50%"
+                ],
+                "explanation": "Stealth Rock deals 12.5% base damage multiplied by Rock effectiveness: 2x weak takes 25%, and 4x weak (like Fire/Flying) takes 50%.",
+                "hint": "Fire and Flying are both weak to Rock, creating a 4x multiplier.",
+                "id": "u2_l1_e2",
+                "media": null,
+                "misconception_note": "Unlike regular moves, Stealth Rock damage ignores the Defense stat and only checks type effectiveness against Rock.",
+                "prompt": "Complete the rule about Stealth Rock damage.",
+                "sentence_parts": [
+                  "Stealth Rock scales with the incoming Pokemon's ",
+                  " to Rock, meaning a Fire/Flying Pokemon loses ",
+                  " of its max HP upon switching in."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "weakness",
+                  "50%",
+                  "Speed",
+                  "25%",
+                  "Defense"
+                ]
+              },
+              {
+                "explanation": "Each non-damaging tool solves a different problem: Burn stops Physical threats, Paralysis stops fast sweepers, Toxic breaks healers, and Stealth Rock punishes switching.",
+                "hint": null,
+                "id": "u2_l1_e3",
+                "media": null,
+                "misconception_note": "Don't mix up Burn and Paralysis—Burn lowers Physical Attack, whereas Paralysis lowers Speed.",
+                "pairs": [
+                  {
+                    "left": "Burn",
+                    "right": "Halves Physical Attack damage and chips HP"
+                  },
+                  {
+                    "left": "Paralysis",
+                    "right": "Halves Speed and causes a 25% turn skip chance"
+                  },
+                  {
+                    "left": "Toxic",
+                    "right": "Deals escalating damage each consecutive turn"
+                  },
+                  {
+                    "left": "Stealth Rock",
+                    "right": "Damages every incoming enemy switch-in"
+                  }
+                ],
+                "prompt": "Match each status or hazard to its primary tactical effect.",
+                "type": "match_pairs"
+              },
+              {
+                "explanation": "Setting hazards first ensures every switch costs HP; landing Toxic starts the escalating timer; playing patiently lets indirect damage force the opponent out or knock them out.",
+                "hint": "Start with the field effect that stays active for the whole match.",
+                "id": "u2_l1_e4",
+                "items": [
+                  "Set Stealth Rock on an early turn to punish future switches",
+                  "Inflict Toxic on the opponent's incoming defensive wall",
+                  "Switch safely or use healing moves while Toxic damage escalates",
+                  "Clean up the weakened team once walls fall into KO range"
+                ],
+                "media": null,
+                "misconception_note": "Waiting until late in the game to set Stealth Rock wastes its value, since fewer switches remain.",
+                "prompt": "Order the ideal sequence for wearing down an opponent's defensive team with indirect damage.",
+                "type": "order_sequence"
+              },
+              {
+                "correction": "Physical Attack damage",
+                "explanation": "Burn only halves Physical Attack damage—it leaves Special Attackers like Alakazam hitting at full power (aside from minor 1/16 HP burn chip).",
+                "flawed_segment": "Special Attack damage",
+                "hint": "Think about which attacking stat Alakazam uses and what Burn actually reduces.",
+                "id": "u2_l1_e5",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Many beginners assume Burn halves all attack stats, just like they forget the Physical/Special split from Unit 1.",
+                "prompt": "Decide if this tactical claim is accurate.",
+                "statement": "Using Will-O-Wisp to Burn an Alakazam will cut its Special Attack damage in half.",
+                "type": "true_false_spot"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/23e53341-50cc-4001-a5aa-1311bc07e087.jpg",
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "Winning battles without direct attacks",
+          "title": "Status Conditions & Hazards",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Setup moves like Swords Dance (+2 Attack) or Calm Mind (+1 Sp. Atk and +1 Sp. Def) raise your stats in stages. Each positive stage adds +50% to the base stat (+1 = 1.5x, +2 = 2.0x), turning normal hits into devastating knockouts—until you switch out, which resets all boosts.",
+                    "id": "blk_b2b0ebd6",
+                    "type": "text"
+                  },
+                  {
+                    "content": "One turn of setup can double your damage output, but switching out erases every boost.",
+                    "id": "blk_b820e07f",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Stat boosts are glued to the field, not the Pokemon—leave the arena and they vanish.",
+                    "id": "blk_bf61501e",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A single Swords Dance doubles Lucario's Physical Attack to 2.0x, letting it break bulky walls that normally survive two hits.",
+                    "filename": null,
+                    "id": "blk_32a99cec",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Setup moves like Swords Dance (+2 Attack) or Calm Mind (+1 Sp. Atk and +1 Sp. Def) raise your stats in stages. Each positive stage adds +50% to the base stat (+1 = 1.5x, +2 = 2.0x), turning normal hits into devastating knockouts—until you switch out, which resets all boosts.",
+                "example": "A single Swords Dance doubles Lucario's Physical Attack to 2.0x, letting it break bulky walls that normally survive two hits.",
+                "id": "u2_l2_c1",
+                "key_takeaway": "One turn of setup can double your damage output, but switching out erases every boost.",
+                "mnemonic": "Stat boosts are glued to the field, not the Pokemon—leave the arena and they vanish.",
+                "title": "How Stat Stages Multiply Power"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Boosting is risky because you give your opponent a free action while you power up. A safe setup window happens when the active foe cannot threaten you—such as when it is Asleep, Burned, heavily resisted by your type, or forced to switch out.",
+                    "id": "blk_1913e138",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Only set up when you can comfortably survive the opponent's response or force them to switch.",
+                    "id": "blk_0835d010",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Never build a campfire in a hurricane—wait for a calm turn to set up.",
+                    "id": "blk_687cfd68",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Switching Gyarados into a Fire-type forces the opponent to retreat, handing Gyarados a free turn to use Dragon Dance.",
+                    "filename": null,
+                    "id": "blk_bf52b0bd",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Boosting is risky because you give your opponent a free action while you power up. A safe setup window happens when the active foe cannot threaten you—such as when it is Asleep, Burned, heavily resisted by your type, or forced to switch out.",
+                "example": "Switching Gyarados into a Fire-type forces the opponent to retreat, handing Gyarados a free turn to use Dragon Dance.",
+                "id": "u2_l2_c2",
+                "key_takeaway": "Only set up when you can comfortably survive the opponent's response or force them to switch.",
+                "mnemonic": "Never build a campfire in a hurricane—wait for a calm turn to set up.",
+                "title": "Finding a Safe Setup Window"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Being greedy with setup moves can cost you the match. If your unboosted attack already knocks out the current opponent—or if a faster revenge killer can KO you next turn—attacking immediately protects your HP and secures the knockout.",
+                    "id": "blk_1315e53a",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Attack immediately when you already have the KO or lack the HP to survive a setup turn.",
+                    "id": "blk_43e30967",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "If one punch finishes the fight, don't spend a turn stretching.",
+                    "id": "blk_0768fa75",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "If your Scizor can already KO a weakened Gengar with Bullet Punch, clicking Swords Dance instead risks taking a fatal Shadow Ball or Flamethrower.",
+                    "filename": null,
+                    "id": "blk_e0db67bf",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Being greedy with setup moves can cost you the match. If your unboosted attack already knocks out the current opponent—or if a faster revenge killer can KO you next turn—attacking immediately protects your HP and secures the knockout.",
+                "example": "If your Scizor can already KO a weakened Gengar with Bullet Punch, clicking Swords Dance instead risks taking a fatal Shadow Ball or Flamethrower.",
+                "id": "u2_l2_c3",
+                "key_takeaway": "Attack immediately when you already have the KO or lack the HP to survive a setup turn.",
+                "mnemonic": "If one punch finishes the fight, don't spend a turn stretching.",
+                "title": "Attack Immediately vs. Setting Up"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "A Burned Snorlax dealing only 15% damage creates a textbook safe setup window. Boosting with Dragon Dance lets Gyarados power up safely to sweep the remaining team.",
+                "hint": "The active opponent poses almost no threat—use that free breathing room.",
+                "id": "u2_l2_e1",
+                "media": null,
+                "misconception_note": "Also remember: a Pokemon can only hold one major status condition at a time, so Toxic fails on an already Burned foe.",
+                "options": [
+                  "Switch out immediately to preserve Gyarados",
+                  "Use Dragon Dance to boost Attack and Speed",
+                  "Attack immediately with your weakest move to save PP",
+                  "Use Toxic on Snorlax since it is already Burned"
+                ],
+                "prompt": "You send in your healthy Dragon Dance Gyarados against an opponent's Burned Snorlax whose attacks barely do 15% damage, while two bulky foes wait in the back. What is the best move?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "2.0x",
+                  "reset"
+                ],
+                "explanation": "Each positive stage adds 0.5x, so +2 stages equals 2.0x damage. However, switching out clears all stat stage changes back to 0.",
+                "hint": "Two stages = +100% power, and switching wipes the slate clean.",
+                "id": "u2_l2_e2",
+                "media": null,
+                "misconception_note": "New players often switch out a boosted Pokemon expecting it to stay at +2 Attack when it returns later.",
+                "prompt": "Complete the rule about stat stage boosts.",
+                "sentence_parts": [
+                  "Using Swords Dance raises Attack by two stages, doubling it to ",
+                  ", but all stat boosts immediately ",
+                  " if the Pokemon switches out."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "2.0x",
+                  "reset",
+                  "1.5x",
+                  "persist",
+                  "triple"
+                ]
+              },
+              {
+                "explanation": "Pure damage boosters like Swords Dance spike power by +2, dual boosters like Dragon Dance and Calm Mind trade raw power for Speed or bulk, and switching resets them all.",
+                "hint": null,
+                "id": "u2_l2_e3",
+                "media": null,
+                "misconception_note": "Dragon Dance boosts Attack and Speed by +1 each—not +2 like Swords Dance.",
+                "pairs": [
+                  {
+                    "left": "Swords Dance",
+                    "right": "+2 stages to Physical Attack"
+                  },
+                  {
+                    "left": "Dragon Dance",
+                    "right": "+1 stage to Physical Attack and +1 to Speed"
+                  },
+                  {
+                    "left": "Calm Mind",
+                    "right": "+1 stage to Special Attack and +1 to Special Defense"
+                  },
+                  {
+                    "left": "Switching Out",
+                    "right": "Clears all accumulated stat boosts"
+                  }
+                ],
+                "prompt": "Match each setup move or action to its stat effect.",
+                "type": "match_pairs"
+              },
+              {
+                "explanation": "Setting up too early gets you forced out by healthy counters, wasting your boost. Clearing checks first ensures that once you boost, nothing can stop the sweep.",
+                "hint": "Preparation comes before bringing out the star sweeper.",
+                "id": "u2_l2_e4",
+                "items": [
+                  "Weaken or eliminate the opponent's faster threats and sturdy counters",
+                  "Switch your setup sweeper in against a passive or crippled foe",
+                  "Use a stat-boosting move during the safe setup window",
+                  "Sweep the remaining weakened team with boosted attacks"
+                ],
+                "media": null,
+                "misconception_note": "Sending out your sweeper on turn 1 usually forces it to switch out later, losing all its boosts.",
+                "prompt": "Put the steps of executing a clean late-game setup sweep in order.",
+                "type": "order_sequence"
+              },
+              {
+                "correction": "attacking immediately for the knockout is the safest play",
+                "explanation": "If you already have a guaranteed knockout—especially against the opponent's final Pokemon—attacking immediately ends the game without risking a critical hit or status move.",
+                "flawed_segment": "using Quiver Dance first is always the safest play",
+                "hint": "Why take an extra hit when the battle can end right now?",
+                "id": "u2_l2_e5",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Greedily stacking extra boosts when you don't need them gives the opponent unnecessary chances to hit you back or land a lucky crit.",
+                "prompt": "Decide if this claim about setup boosts is accurate.",
+                "statement": "When your Volcarona can already knock out the opponent's last weakened Pokemon in one hit, using Quiver Dance first is always the safest play.",
+                "type": "true_false_spot"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "lesson",
+          "order_index": 2,
+          "subtitle": "When to power up vs attack immediately",
+          "title": "Stat Boosts & Setup Windows",
+          "xp_reward": 25
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "A team core is a small group of teammates whose types cover each other's weaknesses. In a Fire-Water-Grass core, Water covers Fire's weakness to Water/Ground, Grass covers Water's weakness to Electric/Grass, and Fire covers Grass's weakness to Fire/Ice/Bug—creating reliable safe switch-ins.",
+                    "id": "blk_5b959610",
+                    "type": "text"
+                  },
+                  {
+                    "content": "A balanced type core lets you pivot away from bad matchups without sacrificing a teammate.",
+                    "id": "blk_c0b04e88",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Rock-Paper-Scissors as teammates: every partner shields the one next to it.",
+                    "id": "blk_847bd94b",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "When an Electric-type threatens your Water-type Slowbro, switching into your Grass-type Venusaur turns a 2x weakness into a safe 0.5x resistance.",
+                    "filename": null,
+                    "id": "blk_a0bbb00c",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "A team core is a small group of teammates whose types cover each other's weaknesses. In a Fire-Water-Grass core, Water covers Fire's weakness to Water/Ground, Grass covers Water's weakness to Electric/Grass, and Fire covers Grass's weakness to Fire/Ice/Bug—creating reliable safe switch-ins.",
+                "example": "When an Electric-type threatens your Water-type Slowbro, switching into your Grass-type Venusaur turns a 2x weakness into a safe 0.5x resistance.",
+                "id": "u2_l3_c1",
+                "key_takeaway": "A balanced type core lets you pivot away from bad matchups without sacrificing a teammate.",
+                "mnemonic": "Rock-Paper-Scissors as teammates: every partner shields the one next to it.",
+                "title": "The Classic Fire-Water-Grass Core"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Great cores pair defensive type coverage with offensive variety. Remember the Physical/Special split from Unit 1: if your Fire attacker hits Physically and your Grass attacker hits Specially, a single high-Defense wall cannot stall out your entire core.",
+                    "id": "blk_ad0c2924",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Combine defensive type coverage with a mix of Physical and Special attackers so one wall can't stop your team.",
+                    "id": "blk_f8e9c25a",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Shield each other on defense; split Physical and Special on offense.",
+                    "id": "blk_dd008884",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Pairing a Physical Infernape with a Special Roserade lets Roserade break high-Defense Water walls that would wall Infernape.",
+                    "filename": null,
+                    "id": "blk_83f0fad9",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Great cores pair defensive type coverage with offensive variety. Remember the Physical/Special split from Unit 1: if your Fire attacker hits Physically and your Grass attacker hits Specially, a single high-Defense wall cannot stall out your entire core.",
+                "example": "Pairing a Physical Infernape with a Special Roserade lets Roserade break high-Defense Water walls that would wall Infernape.",
+                "id": "u2_l3_c2",
+                "key_takeaway": "Combine defensive type coverage with a mix of Physical and Special attackers so one wall can't stop your team.",
+                "mnemonic": "Shield each other on defense; split Physical and Special on offense.",
+                "title": "Defensive vs. Offensive Synergy"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Combining Unit 1's Dual-Type Multiplication and Safe Switch-In rules with core synergy: Ferrothorn takes 4x from Fire, so pivoting to Water-type Slowbro cuts Fire damage to 0.5x while threatening a super effective 1.5x STAB Water attack back.",
+                "hint": "Recall Unit 1's Safe Switch-In: pick the core partner that resists Fire.",
+                "id": "u2_l3_e1",
+                "media": null,
+                "misconception_note": "Both Venusaur and Scizor are weak to Fire (Scizor is even 4x weak!), so switching them in would lose a teammate immediately.",
+                "options": [
+                  "A Grass/Poison Venusaur to absorb any status moves",
+                  "A Water-type Slowbro that resists Fire and threatens Water STAB",
+                  "A Steel/Bug Scizor to resist Normal moves",
+                  "Keep Ferrothorn in and use Stealth Rock"
+                ],
+                "prompt": "Your Grass/Steel Ferrothorn (which has a 4x dual-type weakness to Fire!) is facing an opponent's Charizard. Using your Fire-Water-Grass core, which teammate provides the safest switch-in?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "Grass",
+                  "resists"
+                ],
+                "explanation": "Grass resists Electric (0.5x damage), making it the natural partner to cover Water's Electric weakness.",
+                "hint": "Which of the remaining two core types takes half damage from Electric?",
+                "id": "u2_l3_e2",
+                "media": null,
+                "misconception_note": "Grass resists Electric (0.5x), whereas Ground is immune (0x)—don't confuse a resistance with a full immunity.",
+                "prompt": "Complete the core pivot rule.",
+                "sentence_parts": [
+                  "In a Fire-Water-Grass core, when an Electric-type threatens your Water-type, your ",
+                  "-type partner can switch in safely because it ",
+                  " Electric moves."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "Grass",
+                  "resists",
+                  "Fire",
+                  "is immune to",
+                  "is weak to"
+                ]
+              },
+              {
+                "explanation": "Cores work on two axes: defensive cores absorb hits via resistances, while offensive cores—including mixing Physical and Special attackers from Unit 1—overload enemy walls.",
+                "hint": null,
+                "id": "u2_l3_e3",
+                "media": null,
+                "misconception_note": "Type diversity alone isn't enough if all three partners use only Physical attacks and get walled by one Steel-type tank.",
+                "pairs": [
+                  {
+                    "left": "Defensive Core",
+                    "right": "Teammates resist each other's primary type weaknesses"
+                  },
+                  {
+                    "left": "Offensive Core",
+                    "right": "Partners defeat the specific walls that stop each other"
+                  },
+                  {
+                    "left": "Physical + Special Split Duo",
+                    "right": "Prevents one high-Defense wall from stalling your team"
+                  },
+                  {
+                    "left": "Steel-Fairy-Dragon Core",
+                    "right": "A famous three-type trio with strong resistances and immunities"
+                  }
+                ],
+                "prompt": "Match each core-building concept to its strategic purpose.",
+                "type": "match_pairs"
+              },
+              {
+                "explanation": "Building around a core starts by spotting your lead's flaws, patching them with defensive pivots, balancing offensive damage categories, and adding support moves.",
+                "hint": "Start with the problems your main Pokemon faces, then add partners to solve them.",
+                "id": "u2_l3_e4",
+                "items": [
+                  "Identify your main attacker's type weaknesses and the walls that stop it",
+                  "Add a partner that resists those weaknesses to serve as a safe switch-in",
+                  "Complete the triangle with a third partner covering the second's weak spots",
+                  "Confirm your core mixes Physical and Special damage plus status or hazard utility"
+                ],
+                "media": null,
+                "misconception_note": "Adding support moves before fixing glaring type weaknesses often leaves the whole team swept by one common type.",
+                "prompt": "Order the logical steps for building a balanced 3-Pokemon core around your favorite attacker.",
+                "type": "order_sequence"
+              },
+              {
+                "correction": null,
+                "explanation": "Accurate! By combining Unit 1's Physical/Special split with Unit 2's Fire-Water-Grass core, your Special Grass attacker can target the wall's weaker Special Defense.",
+                "flawed_segment": null,
+                "hint": "Think about targeting the opponent's weaker defensive stat.",
+                "id": "u2_l3_e5",
+                "is_true": true,
+                "media": null,
+                "misconception_note": "Players who stack three Physical attackers in a balanced type core still get shut down by one high-Defense tank.",
+                "prompt": "Decide if this team-building claim is accurate.",
+                "statement": "Pairing a Physical Fire attacker with a Special Grass attacker helps a Fire-Water-Grass core avoid getting stalled out by a single high-Defense Physical wall.",
+                "type": "true_false_spot"
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/af5c5d48-8e13-426c-9196-3e50a2509012.jpg",
+          "level_type": "practice",
+          "order_index": 3,
+          "subtitle": "Covering weaknesses across teammates",
+          "title": "Building Balanced Cores",
+          "xp_reward": 30
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Championship play weaves Unit 1 and Unit 2 together on every single turn. Check type multipliers, STAB, Speed, and Physical/Special matchups first—then decide whether to pivot through your core, set hazards or status to control the pace, or seize a safe window to boost and sweep.",
+                    "id": "blk_57712d28",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Great turns combine math (types, STAB, stats) with pace control (hazards, status, setup, and cores).",
+                    "id": "blk_fe052ff6",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Check Math -> Control Pace -> Claim the Sweep.",
+                    "id": "blk_2b0c08ae",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Spot a 4x weakness to knock out a threat immediately, Burn a Physical wallbreaker you can't OHKO, or pivot through your core to set up a late-game sweep.",
+                    "filename": null,
+                    "id": "blk_ffc20e7c",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Championship play weaves Unit 1 and Unit 2 together on every single turn. Check type multipliers, STAB, Speed, and Physical/Special matchups first—then decide whether to pivot through your core, set hazards or status to control the pace, or seize a safe window to boost and sweep.",
+                "example": "Spot a 4x weakness to knock out a threat immediately, Burn a Physical wallbreaker you can't OHKO, or pivot through your core to set up a late-game sweep.",
+                "id": "u2_l4_c1",
+                "key_takeaway": "Great turns combine math (types, STAB, stats) with pace control (hazards, status, setup, and cores).",
+                "mnemonic": "Check Math -> Control Pace -> Claim the Sweep.",
+                "title": "The Tactician's Turn-by-Turn Checklist"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Because Gyarados is Water/Flying, Electric deals 2x x 2x = 4x damage—plus Rotom-Wash gets a 1.5x STAB boost on Thunderbolt! With Stealth Rock already chipping 25%, Thunderbolt scores an instant knockout instead of wasting a turn on status.",
+                "hint": "Combine Stealth Rock chip with Unit 1's Dual-Type Multiplication and STAB rules.",
+                "id": "u2_l4_e1",
+                "media": null,
+                "misconception_note": "Using Will-O-Wisp or Thunder Wave here can even miss (Will-O-Wisp has 85% accuracy) and lets Gyarados use Dragon Dance or switch out safely.",
+                "options": [
+                  "Use Will-O-Wisp to halve Gyarados's Attack just in case",
+                  "Attack immediately with STAB Thunderbolt for a 4x super effective OHKO",
+                  "Switch to your Grass-type partner to preserve Rotom-Wash",
+                  "Use Thunder Wave to slow Gyarados down before attacking"
+                ],
+                "prompt": "Championship Turn 4: Your healthy Rotom-Wash faces an opponent's Gyarados (Water/Flying) that just switched in on Stealth Rock (taking 25% HP). Rotom-Wash has Thunderbolt (Special Electric), Will-O-Wisp, and Thunder Wave. What is the strongest play?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "Stealth Rock",
+                  "Toxic"
+                ],
+                "explanation": "Stealth Rock taxes every defensive pivot with entry damage, and Toxic ramps up turn by turn until healing moves can no longer outpace it.",
+                "hint": "One tool stays on the field for switches; the other ramps up every turn.",
+                "id": "u2_l4_e2",
+                "media": null,
+                "misconception_note": "Regular Burn deals only 1/16 HP per turn, which most bulky healing walls can effortlessly ignore.",
+                "prompt": "Complete this championship anti-stall strategy.",
+                "sentence_parts": [
+                  "Against a defensive team that switches constantly, setting ",
+                  " early punishes every switch-in, while inflicting ",
+                  " breaks bulky healers with escalating damage each turn."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "Stealth Rock",
+                  "Toxic",
+                  "Paralysis",
+                  "Swords Dance",
+                  "Burn"
+                ]
+              },
+              {
+                "explanation": "Winning at high levels means reading the current board state: neutralize threats with status, cash in guaranteed KOs, boost only when safe, and rely on your core to escape bad matchups.",
+                "hint": null,
+                "id": "u2_l4_e3",
+                "media": null,
+                "misconception_note": "Treating every turn as a chance to boost—even when you're threatened or already have a KO—throws away games.",
+                "pairs": [
+                  {
+                    "left": "A healthy Physical sweeper threatens your bulky support",
+                    "right": "Inflict Burn to cut its Physical Attack in half"
+                  },
+                  {
+                    "left": "The active foe can be knocked out right now in one hit",
+                    "right": "Attack immediately instead of risking a greedy boost"
+                  },
+                  {
+                    "left": "The active foe is Asleep or crippled and harmless",
+                    "right": "Use a setup move during this safe window"
+                  },
+                  {
+                    "left": "A 4x Fire weakness leaves your Grass/Steel wall exposed",
+                    "right": "Pivot to your Water-type core partner for a safe switch-in"
+                  }
+                ],
+                "prompt": "Match each battle situation to the optimal tactical response.",
+                "type": "match_pairs"
+              },
+              {
+                "explanation": "Early hazards generate value all game, core pivoting preserves HP while scouting, status breaks key threats and walls, and the boosted sweeper closes out the weakened team.",
+                "hint": "Build pressure early, protect your team in the mid-game, and finish with a sweep.",
+                "id": "u2_l4_e4",
+                "items": [
+                  "Establish Stealth Rock early to chip every enemy switch-in",
+                  "Pivot through your Fire-Water-Grass core to absorb attacks safely",
+                  "Cripple enemy threats with Burn or wear down walls with Toxic",
+                  "Bring in your sweeper during a safe window to boost and finish the match"
+                ],
+                "media": null,
+                "misconception_note": "Trying to sweep before enemy walls are weakened or statused usually stalls out your momentum.",
+                "prompt": "Order this winning championship game plan from Turn 1 to endgame.",
+                "type": "order_sequence"
+              },
+              {
+                "correction": null,
+                "explanation": "Spot on! Rock is 1x against Water and 2x against Flying (1 x 2 = 2x, so 25% HP from Stealth Rock). Electric is 2x against Water and 2x against Flying (2 x 2 = 4x super effective damage).",
+                "flawed_segment": null,
+                "hint": "Multiply the two type matchups separately for Rock and Electric.",
+                "id": "u2_l4_e5",
+                "is_true": true,
+                "media": null,
+                "misconception_note": "Don't add multipliers together or confuse Gyarados's Rock weakness (2x) with a 4x weakness like Charizard's Fire/Flying.",
+                "prompt": "Decide if this dual-type hazard and damage calculation is accurate.",
+                "statement": "Because Gyarados is Water/Flying, Stealth Rock deals 2x damage on switch-in (25% HP) while an Electric-type Thunderbolt deals 4x super effective damage.",
+                "type": "true_false_spot"
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 4,
+          "subtitle": "Full-team tactical decision making",
+          "title": "Unit 2 Boss: Championship Simulation",
+          "xp_reward": 50
+        }
+      ],
+      "order_index": 2,
+      "title": "Status, Setup & Team Cores"
+    }
+  ]
+}

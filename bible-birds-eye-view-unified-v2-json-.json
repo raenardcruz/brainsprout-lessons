@@ -1,0 +1,2180 @@
+{
+  "accent_color": "#F59E0B",
+  "activity_mode": "auto",
+  "biome": "meadow",
+  "description": "Journey across time from the very first sunrise to the promise of a forever home! Discover how every Bible story connects into one giant, exciting timeline.",
+  "difficulty": "beginner",
+  "icon_emoji": "📖",
+  "learning_goal": "Master core concepts with spaced repetition & 3D island progression",
+  "schema_version": 2,
+  "tags": [],
+  "title": "Bible Birds Eye View",
+  "units": [
+    {
+      "building_type": "greenhouse",
+      "color_theme": "green",
+      "description": "Every great story needs a beginning, and the Bible starts with God making a wonderful world. In this unit, children explore how sin broke that peaceful world and how God promised to fix it through Abraham's family.",
+      "learning_objectives": [],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "At the very start of the timeline, God created the sky, oceans, animals, and the first two people, Adam and Eve. Everything God made was completely good, peaceful, and full of life. People were given the special job of caring for God's world as His friends.",
+                    "id": "blk_5b530aa0",
+                    "type": "text"
+                  },
+                  {
+                    "content": "God lovingly created everything out of nothing and called it very good.",
+                    "id": "blk_be68a950",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Six days to build, day seven to chill!",
+                    "id": "blk_44b46f41",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Just like an artist paints a bright picture on a blank canvas, God filled an empty universe with stars, trees, and animals.",
+                    "filename": null,
+                    "id": "blk_07b11092",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "At the very start of the timeline, God created the sky, oceans, animals, and the first two people, Adam and Eve. Everything God made was completely good, peaceful, and full of life. People were given the special job of caring for God's world as His friends.",
+                "example": "Just like an artist paints a bright picture on a blank canvas, God filled an empty universe with stars, trees, and animals.",
+                "id": "c1",
+                "key_takeaway": "God lovingly created everything out of nothing and called it very good.",
+                "mnemonic": "Six days to build, day seven to chill!",
+                "title": "God Speaks the World Into Life"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "God gave Adam and Eve one simple rule in the Garden of Eden so they could trust Him. When they chose to disobey, sin entered the world and broke their closeness with God. Even then, God promised that one day a Rescuer would fix what was broken.",
+                    "id": "blk_048ad734",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Disobeying God brought sadness into the world, but God immediately promised a Rescuer.",
+                    "id": "blk_085832de",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "One bite broke the bliss, but God promised a fix!",
+                    "id": "blk_956ebd15",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Like dropping a favorite mug that cracks on the floor, sin broke our perfect world, and only God could put it back together.",
+                    "filename": null,
+                    "id": "blk_96117d55",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "God gave Adam and Eve one simple rule in the Garden of Eden so they could trust Him. When they chose to disobey, sin entered the world and broke their closeness with God. Even then, God promised that one day a Rescuer would fix what was broken.",
+                "example": "Like dropping a favorite mug that cracks on the floor, sin broke our perfect world, and only God could put it back together.",
+                "id": "c2",
+                "key_takeaway": "Disobeying God brought sadness into the world, but God immediately promised a Rescuer.",
+                "mnemonic": "One bite broke the bliss, but God promised a fix!",
+                "title": "When Sin Entered the Story"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 0,
+                "explanation": "The Bible starts in Genesis with God creating the heavens, the earth, animals, and people.",
+                "hint": null,
+                "id": "ex1",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "God created the universe and everything in it",
+                  "King David built a giant palace",
+                  "Moses sailed across the sea",
+                  "Paul wrote letters to churches"
+                ],
+                "prompt": "What happened at the very beginning of the Bible's timeline?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Choosing their own way instead of God's way introduced sin and sadness into the good world.",
+                "hint": null,
+                "id": "ex2",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "They immediately built a giant boat",
+                  "Sin entered the world and broke their closeness with God",
+                  "The sun stopped shining forever",
+                  "They moved to a huge stone city"
+                ],
+                "prompt": "What happened when Adam and Eve disobeyed God in the garden?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 2,
+                "explanation": "Even in sadness, God gave the first promise of a Rescuer who would make things right.",
+                "hint": null,
+                "id": "ex3",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "That He would forget about people forever",
+                  "That animals would rule the world",
+                  "That one day a Rescuer would defeat evil",
+                  "That gardens would never grow again"
+                ],
+                "prompt": "What did God promise right after Adam and Eve sinned?",
+                "type": "multiple_choice"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "Creation and the Garden of Eden",
+          "title": "A Brand New World",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Years later, people on earth became very unkind and violent, so God sent a great flood to wash the world clean. God rescued Noah, his family, and pairs of animals inside a huge wooden boat called an ark. Afterward, God placed a rainbow in the sky as a promise never to flood the whole earth again.",
+                    "id": "blk_3e6b04f7",
+                    "type": "text"
+                  },
+                  {
+                    "content": "God saved Noah's family and placed a rainbow in the sky to show His faithfulness.",
+                    "id": "blk_08f3f2a2",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Rain came down, ark stayed afloat, rainbow shines on God's promise note!",
+                    "id": "blk_111bfd69",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Seeing a bright rainbow after a summer storm reminds us of God's promise to Noah.",
+                    "filename": null,
+                    "id": "blk_bef02221",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Years later, people on earth became very unkind and violent, so God sent a great flood to wash the world clean. God rescued Noah, his family, and pairs of animals inside a huge wooden boat called an ark. Afterward, God placed a rainbow in the sky as a promise never to flood the whole earth again.",
+                "example": "Seeing a bright rainbow after a summer storm reminds us of God's promise to Noah.",
+                "id": "c1",
+                "key_takeaway": "God saved Noah's family and placed a rainbow in the sky to show His faithfulness.",
+                "mnemonic": "Rain came down, ark stayed afloat, rainbow shines on God's promise note!",
+                "title": "Noah and the Fresh Start"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Next on the timeline, God chose an ordinary man named Abraham and told him to move to a new land. God promised that Abraham's descendants would become as numerous as the stars in the sky. Best of all, God promised to bless the entire world through Abraham's family line.",
+                    "id": "blk_45673b20",
+                    "type": "text"
+                  },
+                  {
+                    "content": "God chose Abraham's family to be the special group through whom He would bless the whole world.",
+                    "id": "blk_008c8fa8",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Count the stars up in the sky—Abraham's family climbs that high!",
+                    "id": "blk_2331ad75",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Trying to count every tiny star on a clear night shows just how big God's promise to Abraham was.",
+                    "filename": null,
+                    "id": "blk_2c24320a",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Next on the timeline, God chose an ordinary man named Abraham and told him to move to a new land. God promised that Abraham's descendants would become as numerous as the stars in the sky. Best of all, God promised to bless the entire world through Abraham's family line.",
+                "example": "Trying to count every tiny star on a clear night shows just how big God's promise to Abraham was.",
+                "id": "c2",
+                "key_takeaway": "God chose Abraham's family to be the special group through whom He would bless the whole world.",
+                "mnemonic": "Count the stars up in the sky—Abraham's family climbs that high!",
+                "title": "Abraham's Big Family Promise"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "God used the ark to rescue Noah, his family, and the animals from the flood.",
+                "hint": null,
+                "id": "ex1",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "To sail to the moon",
+                  "To keep his family and the animals safe during a great flood",
+                  "To store extra wheat for winter",
+                  "To race against neighboring kings"
+                ],
+                "prompt": "Why did God tell Noah to build a giant wooden ark?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 2,
+                "explanation": "The rainbow was God's covenant sign that He would never destroy the whole earth with a flood again.",
+                "hint": null,
+                "id": "ex2",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "A comet",
+                  "A silver cloud",
+                  "A rainbow",
+                  "A golden crown"
+                ],
+                "prompt": "What sign did God put in the sky after the flood ended?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 0,
+                "explanation": "God told Abraham to look at the countless stars to picture how huge his family would become.",
+                "hint": null,
+                "id": "ex3",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "The stars in the night sky",
+                  "Drops of ink in a bottle",
+                  "Leaves on a single tree",
+                  "Stones inside a small box"
+                ],
+                "prompt": "What did God compare Abraham's future family to?",
+                "type": "multiple_choice"
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "practice",
+          "order_index": 2,
+          "subtitle": "Noah's Ark and Abraham's Promise",
+          "title": "The Rainbow & The Stars",
+          "xp_reward": 25
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "The very first book of the Bible, Genesis, moves through four huge chapters of history: Creation, the Fall into sin, Noah's Flood, and God's promise to Abraham. Remembering these four stepping stones helps you see how the rest of the Bible begins. Every promise made here echoes through the rest of the timeline.",
+                    "id": "blk_6f1c8416",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Creation, Fall, Flood, and Abraham form the four opening pillars of the Bible's timeline.",
+                    "id": "blk_ec12b2aa",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "C-F-F-A: Create, Fall, Flood, Abraham!",
+                    "id": "blk_b76226b8",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Think of Genesis like four giant stepping stones leading across a river into the rest of the Bible.",
+                    "filename": null,
+                    "id": "blk_9e9a6ad3",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "The very first book of the Bible, Genesis, moves through four huge chapters of history: Creation, the Fall into sin, Noah's Flood, and God's promise to Abraham. Remembering these four stepping stones helps you see how the rest of the Bible begins. Every promise made here echoes through the rest of the timeline.",
+                "example": "Think of Genesis like four giant stepping stones leading across a river into the rest of the Bible.",
+                "id": "c1",
+                "key_takeaway": "Creation, Fall, Flood, and Abraham form the four opening pillars of the Bible's timeline.",
+                "mnemonic": "C-F-F-A: Create, Fall, Flood, Abraham!",
+                "title": "The Four Big Moments of Genesis"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Even when Adam and Eve hid or when people built a proud tower at Babel, God never abandoned His rescue plan. By calling Abraham, God zoomed in on one family so He could eventually bring blessings to every nation. God's patience and love hold the whole early timeline together.",
+                    "id": "blk_0680977e",
+                    "type": "text"
+                  },
+                  {
+                    "content": "From the very start, God's goal was to rescue and bless every nation through His promised plan.",
+                    "id": "blk_91a47307",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "One family chosen so the whole world glows!",
+                    "id": "blk_f36dfed0",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Like planting one tiny acorn that grows into a giant oak tree shading the whole yard, God started with one family to bless the world.",
+                    "filename": null,
+                    "id": "blk_b4c6ea0f",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Even when Adam and Eve hid or when people built a proud tower at Babel, God never abandoned His rescue plan. By calling Abraham, God zoomed in on one family so He could eventually bring blessings to every nation. God's patience and love hold the whole early timeline together.",
+                "example": "Like planting one tiny acorn that grows into a giant oak tree shading the whole yard, God started with one family to bless the world.",
+                "id": "c2",
+                "key_takeaway": "From the very start, God's goal was to rescue and bless every nation through His promised plan.",
+                "mnemonic": "One family chosen so the whole world glows!",
+                "title": "God Never Gives Up on People"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "The Bible opens with Creation, followed by the Fall into sin, Noah's Flood, and then God's call to Abraham.",
+                "hint": null,
+                "id": "ex1",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Noah's Flood -> Creation -> Abraham -> The Fall",
+                  "Creation -> The Fall -> Noah's Flood -> Abraham",
+                  "Abraham -> Creation -> The Fall -> Noah's Flood",
+                  "The Fall -> Abraham -> Creation -> Noah's Flood"
+                ],
+                "prompt": "Which order correctly lists the early events of the Bible timeline?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 2,
+                "explanation": "God's promise to Abraham was meant to spread blessings to every family on earth.",
+                "hint": null,
+                "id": "ex2",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "So they could hide away from everyone else",
+                  "Because Abraham built the tallest tower",
+                  "So that all nations of the world would be blessed through them",
+                  "Because Abraham already owned every kingdom"
+                ],
+                "prompt": "Why did God bless Abraham's family?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 2,
+                "explanation": "Genesis means 'beginnings' and tells the story from Creation through Abraham's family.",
+                "hint": null,
+                "id": "ex3",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Psalms",
+                  "Revelation",
+                  "Genesis",
+                  "Matthew"
+                ],
+                "prompt": "Which book of the Bible contains Creation, Noah, and Abraham?",
+                "type": "multiple_choice"
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 3,
+          "subtitle": "Putting Genesis in order",
+          "title": "Beginnings Master Challenge",
+          "xp_reward": 35
+        }
+      ],
+      "order_index": 1,
+      "title": "Unit 1: Creation & Big Promises"
+    },
+    {
+      "building_type": "hut",
+      "color_theme": "blue",
+      "description": "Abraham's family grew into twelve tribes and eventually ended up as slaves in Egypt. Here, learners follow Joseph, Moses, the thrilling Exodus across the sea, and Joshua leading Israel into the Promised Land.",
+      "learning_objectives": [],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Abraham's great-grandson Joseph was sold into slavery in Egypt by his jealous brothers. Even in prison, Joseph trusted God, who helped him understand dreams and become a top leader in Egypt. When a huge famine hit, Joseph saved both Egypt and his own family from starving.",
+                    "id": "blk_4548d57d",
+                    "type": "text"
+                  },
+                  {
+                    "content": "God turned the hard things in Joseph's life into a way to rescue his whole family.",
+                    "id": "blk_778d5e01",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "From a deep dark pit to a palace sit!",
+                    "id": "blk_8d7bd6af",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Even when puzzle pieces look messy on the table, God puts Joseph's life together into a rescue picture.",
+                    "filename": null,
+                    "id": "blk_f70746fb",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Abraham's great-grandson Joseph was sold into slavery in Egypt by his jealous brothers. Even in prison, Joseph trusted God, who helped him understand dreams and become a top leader in Egypt. When a huge famine hit, Joseph saved both Egypt and his own family from starving.",
+                "example": "Even when puzzle pieces look messy on the table, God puts Joseph's life together into a rescue picture.",
+                "id": "c1",
+                "key_takeaway": "God turned the hard things in Joseph's life into a way to rescue his whole family.",
+                "mnemonic": "From a deep dark pit to a palace sit!",
+                "title": "Joseph's Amazing Turnaround"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Because of Joseph, Abraham's family moved to Egypt where there was plenty of food. Over hundreds of years, their small family grew into a giant nation called Israel. Eventually, a new king forgot Joseph and forced the Israelites to work as slaves.",
+                    "id": "blk_06c5c70d",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Israel grew into a huge nation in Egypt, but later became trapped in hard slavery.",
+                    "id": "blk_c95689a5",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Guests became great, then trapped by Pharaoh's gate.",
+                    "id": "blk_973ff66f",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Imagine visiting a friend's house for dinner, staying for years, and later being locked inside to do chores all day.",
+                    "filename": null,
+                    "id": "blk_343a55c0",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Because of Joseph, Abraham's family moved to Egypt where there was plenty of food. Over hundreds of years, their small family grew into a giant nation called Israel. Eventually, a new king forgot Joseph and forced the Israelites to work as slaves.",
+                "example": "Imagine visiting a friend's house for dinner, staying for years, and later being locked inside to do chores all day.",
+                "id": "c2",
+                "key_takeaway": "Israel grew into a huge nation in Egypt, but later became trapped in hard slavery.",
+                "mnemonic": "Guests became great, then trapped by Pharaoh's gate.",
+                "title": "Growing Big in a Foreign Land"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Joseph's brothers were jealous of him and sold him to travelers heading to Egypt.",
+                "hint": null,
+                "id": "ex1",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "He won a chariot race there",
+                  "His jealous brothers sold him as a slave",
+                  "He sailed there looking for gold",
+                  "Moses invited him to visit"
+                ],
+                "prompt": "How did Joseph end up living in Egypt?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 0,
+                "explanation": "God gave Joseph wisdom to save food during seven abundant years before the famine arrived.",
+                "hint": null,
+                "id": "ex2",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "He stored up extra grain during seven good years",
+                  "He built a bridge across the desert",
+                  "He dug a tunnel to Canaan",
+                  "He bought ships from across the sea"
+                ],
+                "prompt": "How did Joseph help Egypt and his family during the famine?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 2,
+                "explanation": "A new Egyptian king feared how big Israel had grown and forced them into slavery.",
+                "hint": null,
+                "id": "ex3",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "They became rulers of the whole world",
+                  "They moved back to the Garden of Eden",
+                  "A new Pharaoh made them work as slaves",
+                  "They forgot how to speak"
+                ],
+                "prompt": "What happened to the Israelites in Egypt long after Joseph died?",
+                "type": "multiple_choice"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "Joseph and the move to Egypt",
+          "title": "From Coats to Crowns in Egypt",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "God heard His people crying for help and spoke to Moses from a burning bush. After ten powerful miracles called plagues, Pharaoh finally let Israel leave Egypt, and God parted the Red Sea so they could walk across on dry ground! This giant rescue is called the Exodus.",
+                    "id": "blk_c13bde1b",
+                    "type": "text"
+                  },
+                  {
+                    "content": "God used Moses and mighty miracles to rescue Israel out of slavery in Egypt.",
+                    "id": "blk_66d5d294",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Ten plagues, dry sea, God set Israel free!",
+                    "id": "blk_35991dfa",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Like a superhero parting two giant walls of water, God cleared a dry path right through the middle of the sea.",
+                    "filename": null,
+                    "id": "blk_7fcbf83b",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "God heard His people crying for help and spoke to Moses from a burning bush. After ten powerful miracles called plagues, Pharaoh finally let Israel leave Egypt, and God parted the Red Sea so they could walk across on dry ground! This giant rescue is called the Exodus.",
+                "example": "Like a superhero parting two giant walls of water, God cleared a dry path right through the middle of the sea.",
+                "id": "c1",
+                "key_takeaway": "God used Moses and mighty miracles to rescue Israel out of slavery in Egypt.",
+                "mnemonic": "Ten plagues, dry sea, God set Israel free!",
+                "title": "Moses Leads the Exodus"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Out in the desert at Mount Sinai, God gave Moses the Ten Commandments carved on stone tablets. These rules showed the Israelites how to love God and treat their neighbors fairly. God also had them build a special travel-tent called the Tabernacle so He could stay right in the middle of their camp.",
+                    "id": "blk_06f07bd3",
+                    "type": "text"
+                  },
+                  {
+                    "content": "At Mount Sinai, God gave Israel the Ten Commandments and a special tent to worship Him.",
+                    "id": "blk_6d60760e",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Ten rules on stone, God's tent is His home!",
+                    "id": "blk_c5c6d593",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Just like rules in a board game help everyone play fairly and have fun, God's laws taught Israel how to live happily together.",
+                    "filename": null,
+                    "id": "blk_a08064b2",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Out in the desert at Mount Sinai, God gave Moses the Ten Commandments carved on stone tablets. These rules showed the Israelites how to love God and treat their neighbors fairly. God also had them build a special travel-tent called the Tabernacle so He could stay right in the middle of their camp.",
+                "example": "Just like rules in a board game help everyone play fairly and have fun, God's laws taught Israel how to live happily together.",
+                "id": "c2",
+                "key_takeaway": "At Mount Sinai, God gave Israel the Ten Commandments and a special tent to worship Him.",
+                "mnemonic": "Ten rules on stone, God's tent is His home!",
+                "title": "Rules for Living With God"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "God spoke to Moses from a miraculous burning bush in the desert.",
+                "hint": null,
+                "id": "ex1",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Through a talking dove",
+                  "From a bush that was on fire without burning up",
+                  "By sending a message on a boat",
+                  "Through a golden trumpet"
+                ],
+                "prompt": "How did God first call Moses to rescue the Israelites?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 2,
+                "explanation": "God split the Red Sea open so His people could escape safely.",
+                "hint": null,
+                "id": "ex2",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "The sea froze into solid ice",
+                  "Giant bridges grew out of the sand",
+                  "God parted the water so they walked across on dry land",
+                  "Eagles carried everyone across"
+                ],
+                "prompt": "What miracle happened when the Israelites were trapped at the Red Sea?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 0,
+                "explanation": "At Mount Sinai, God gave Israel His laws and instructions for the worship tent.",
+                "hint": null,
+                "id": "ex3",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "The Ten Commandments and plans for the Tabernacle",
+                  "A map to Rome",
+                  "A crown for King Solomon",
+                  "Seeds for a giant vineyard"
+                ],
+                "prompt": "What did God give Moses at Mount Sinai?",
+                "type": "multiple_choice"
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "practice",
+          "order_index": 2,
+          "subtitle": "The Exodus and Ten Commandments",
+          "title": "Moses & The Great Escape",
+          "xp_reward": 25
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "When Israel reached the border of the Promised Land, most of them got scared and didn't trust God to help them enter. Because of their fear, they wandered in the desert for forty years while God cared for them with daily bread from heaven called manna. Only Joshua and Caleb trusted God completely from the start.",
+                    "id": "blk_d224e912",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Lack of trust kept Israel in the desert for forty years, though God still fed them daily.",
+                    "id": "blk_312e241f",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Forty years of desert sand, fed each morning by God's hand!",
+                    "id": "blk_51a1fb6e",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Imagine walking right up to the door of a theme park, getting scared, and walking around the parking lot for forty years instead of going in.",
+                    "filename": null,
+                    "id": "blk_55f0fd4d",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "When Israel reached the border of the Promised Land, most of them got scared and didn't trust God to help them enter. Because of their fear, they wandered in the desert for forty years while God cared for them with daily bread from heaven called manna. Only Joshua and Caleb trusted God completely from the start.",
+                "example": "Imagine walking right up to the door of a theme park, getting scared, and walking around the parking lot for forty years instead of going in.",
+                "id": "c1",
+                "key_takeaway": "Lack of trust kept Israel in the desert for forty years, though God still fed them daily.",
+                "mnemonic": "Forty years of desert sand, fed each morning by God's hand!",
+                "title": "Forty Years in the Desert"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "After Moses passed away, brave Joshua became the new leader and led Israel across the Jordan River into Canaan, the Promised Land. At the fortified city of Jericho, Israel marched and blew trumpets as God told them, and the thick stone walls tumbled flat! God kept His old promise to give Abraham's family a home.",
+                    "id": "blk_736140bf",
+                    "type": "text"
+                  },
+                  {
+                    "content": "God used Joshua to lead Israel into the Promised Land and topple Jericho's walls.",
+                    "id": "blk_aaf8fa30",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "March, shout, blow the horn—Jericho's giant walls are torn!",
+                    "id": "blk_8ed7a4fc",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A marching band knocking down a brick fortress sounds impossible, showing that God Himself won the battle for Israel.",
+                    "filename": null,
+                    "id": "blk_ed810615",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "After Moses passed away, brave Joshua became the new leader and led Israel across the Jordan River into Canaan, the Promised Land. At the fortified city of Jericho, Israel marched and blew trumpets as God told them, and the thick stone walls tumbled flat! God kept His old promise to give Abraham's family a home.",
+                "example": "A marching band knocking down a brick fortress sounds impossible, showing that God Himself won the battle for Israel.",
+                "id": "c2",
+                "key_takeaway": "God used Joshua to lead Israel into the Promised Land and topple Jericho's walls.",
+                "mnemonic": "March, shout, blow the horn—Jericho's giant walls are torn!",
+                "title": "Joshua and the Falling Walls"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 2,
+                "explanation": "Ten of the twelve spies discouraged the people, causing them to doubt God's promise.",
+                "hint": null,
+                "id": "ex1",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "They forgot how to walk",
+                  "They got lost looking for Egypt",
+                  "They feared the people living there and didn't trust God",
+                  "Joshua told them to wait for winter"
+                ],
+                "prompt": "Why did the Israelites wander in the desert for forty years before entering the Promised Land?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Joshua succeeded Moses and led Israel into Canaan.",
+                "hint": null,
+                "id": "ex2",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Noah",
+                  "Joshua",
+                  "Joseph",
+                  "Abraham"
+                ],
+                "prompt": "Who led the Israelites across the Jordan River into the Promised Land after Moses?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 0,
+                "explanation": "First Joseph brought the family to Egypt, later Moses led them out, they wandered forty years, and Joshua led them home.",
+                "hint": null,
+                "id": "ex3",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Joseph in Egypt -> Exodus with Moses -> Desert Wanderings -> Joshua enters Canaan",
+                  "Joshua enters Canaan -> Joseph in Egypt -> Moses -> Creation",
+                  "Moses -> Joseph in Egypt -> Noah -> Joshua",
+                  "Desert Wanderings -> Joseph -> Exodus -> Creation"
+                ],
+                "prompt": "How does Unit 2 fit into the Bible's chronological timeline?",
+                "type": "multiple_choice"
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 3,
+          "subtitle": "Wilderness wanderings and Joshua",
+          "title": "Crossing Into Promise",
+          "xp_reward": 35
+        }
+      ],
+      "order_index": 2,
+      "title": "Unit 2: Rescue & A New Home"
+    },
+    {
+      "building_type": "watchtower",
+      "color_theme": "purple",
+      "description": "Once settled in the Promised Land, Israel went through cycles of forgetting God, being rescued by brave judges, and then asking for human kings. Discover Saul, David, Solomon, and how the kingdom split in two.",
+      "learning_objectives": [],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "After Joshua died, Israel had no single king and kept forgetting God to worship fake idols. Whenever enemies attacked them, they cried out to God, and He sent rescue heroes called Judges like Deborah, Gideon, and Samson. Sadly, as soon as things were peaceful again, Israel repeated the same mistake!",
+                    "id": "blk_3036895f",
+                    "type": "text"
+                  },
+                  {
+                    "content": "During the time of the Judges, Israel kept drifting away from God and needing rescue.",
+                    "id": "blk_11a83f2b",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Sin, Sadness, Cry out, Save—over and over like an ocean wave!",
+                    "id": "blk_9e6d1d75",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Like forgetting to clean your room until it gets messy, asking for help, and then making a mess all over again.",
+                    "filename": null,
+                    "id": "blk_4d3c05ea",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "After Joshua died, Israel had no single king and kept forgetting God to worship fake idols. Whenever enemies attacked them, they cried out to God, and He sent rescue heroes called Judges like Deborah, Gideon, and Samson. Sadly, as soon as things were peaceful again, Israel repeated the same mistake!",
+                "example": "Like forgetting to clean your room until it gets messy, asking for help, and then making a mess all over again.",
+                "id": "c1",
+                "key_takeaway": "During the time of the Judges, Israel kept drifting away from God and needing rescue.",
+                "mnemonic": "Sin, Sadness, Cry out, Save—over and over like an ocean wave!",
+                "title": "The Up-and-Down Judges Cycle"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Even in those messy times of the Judges, faithful people like Ruth loved God and cared for others. Ruth chose to stay with her hurting mother-in-law Naomi and later married a kind man named Boaz. God honored Ruth's kindness by making her the great-grandmother of King David!",
+                    "id": "blk_f8c342c6",
+                    "type": "text"
+                  },
+                  {
+                    "content": "God noticed Ruth's loyalty and wove her into the family tree of future kings.",
+                    "id": "blk_3b4fec6d",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Loyal Ruth stayed by Naomi's side, and became a royal great-grandma with pride!",
+                    "id": "blk_569f2bfc",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Even in a dark room, one tiny flashlight shines bright—Ruth's kindness shone brightly during a dark period.",
+                    "filename": null,
+                    "id": "blk_37a3b1b6",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Even in those messy times of the Judges, faithful people like Ruth loved God and cared for others. Ruth chose to stay with her hurting mother-in-law Naomi and later married a kind man named Boaz. God honored Ruth's kindness by making her the great-grandmother of King David!",
+                "example": "Even in a dark room, one tiny flashlight shines bright—Ruth's kindness shone brightly during a dark period.",
+                "id": "c2",
+                "key_takeaway": "God noticed Ruth's loyalty and wove her into the family tree of future kings.",
+                "mnemonic": "Loyal Ruth stayed by Naomi's side, and became a royal great-grandma with pride!",
+                "title": "Ruth's Loyal Kindness"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Judges like Deborah and Gideon were military and spiritual rescuers God raised up when Israel cried for help.",
+                "hint": null,
+                "id": "ex1",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "A referee at the Olympic games",
+                  "A rescue leader God sent to deliver Israel from enemies",
+                  "A builder who fixed broken ships",
+                  "A king who ruled from a golden throne"
+                ],
+                "prompt": "What was a 'Judge' in this part of the Bible timeline?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "The Book of Judges shows a repeating loop of disobedience, trouble, prayer, and rescue.",
+                "hint": null,
+                "id": "ex2",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Israel moved back to Egypt every summer",
+                  "Israel forgot God, got into trouble, cried for help, and was rescued",
+                  "The Red Sea parted every single month",
+                  "Israel built a new ark each year"
+                ],
+                "prompt": "What kept happening over and over during the time of the Judges?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Ruth's faithful love led her to Boaz, making her part of King David's family line.",
+                "hint": null,
+                "id": "ex3",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "She sailed to Babylon",
+                  "She became the great-grandmother of King David",
+                  "She wrote the Ten Commandments",
+                  "She tore down Jericho's walls"
+                ],
+                "prompt": "Why is Ruth's story special in the timeline?",
+                "type": "multiple_choice"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "Deborah, Gideon, Samson, and Ruth",
+          "title": "Heroes & Cycles of the Judges",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Israel told the prophet Samuel they wanted a human king just like all the nations around them. King Saul started strong as the first king, but stopped obeying God. So God chose a young shepherd boy named David—who famously defeated the giant Goliath with a sling and stone—to become Israel's greatest king and write many Psalms.",
+                    "id": "blk_529bc3c0",
+                    "type": "text"
+                  },
+                  {
+                    "content": "After Saul disobeyed, God chose David, a shepherd who loved God, to lead Israel.",
+                    "id": "blk_bf30ebf2",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Saul was tall, David was small, but trusting God made David beat the giant wall!",
+                    "id": "blk_3405344f",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "When David faced giant Goliath, he didn't rely on heavy armor; he trusted God with just five smooth stones.",
+                    "filename": null,
+                    "id": "blk_4433ab8d",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Israel told the prophet Samuel they wanted a human king just like all the nations around them. King Saul started strong as the first king, but stopped obeying God. So God chose a young shepherd boy named David—who famously defeated the giant Goliath with a sling and stone—to become Israel's greatest king and write many Psalms.",
+                "example": "When David faced giant Goliath, he didn't rely on heavy armor; he trusted God with just five smooth stones.",
+                "id": "c1",
+                "key_takeaway": "After Saul disobeyed, God chose David, a shepherd who loved God, to lead Israel.",
+                "mnemonic": "Saul was tall, David was small, but trusting God made David beat the giant wall!",
+                "title": "From Saul to Shepherd King David"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "David's son Solomon became king next and asked God for wisdom instead of money or power. God made him super wise, and Solomon wrote many Proverbs and built a magnificent stone Temple in Jerusalem to replace the old travel-tent. Under Saul, David, and Solomon, all twelve tribes stayed together as one united kingdom.",
+                    "id": "blk_228717e4",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Wise King Solomon built God's grand Temple in Jerusalem during Israel's golden era.",
+                    "id": "blk_81455e3c",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Saul, David, Solomon—three kings ruling all as one!",
+                    "id": "blk_1e7ff22f",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Think of the Tabernacle as a camping tent and Solomon's Temple as a permanent, sparkling marble palace for worship.",
+                    "filename": null,
+                    "id": "blk_9bd06506",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "David's son Solomon became king next and asked God for wisdom instead of money or power. God made him super wise, and Solomon wrote many Proverbs and built a magnificent stone Temple in Jerusalem to replace the old travel-tent. Under Saul, David, and Solomon, all twelve tribes stayed together as one united kingdom.",
+                "example": "Think of the Tabernacle as a camping tent and Solomon's Temple as a permanent, sparkling marble palace for worship.",
+                "id": "c2",
+                "key_takeaway": "Wise King Solomon built God's grand Temple in Jerusalem during Israel's golden era.",
+                "mnemonic": "Saul, David, Solomon—three kings ruling all as one!",
+                "title": "Solomon's Wisdom and Temple"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 2,
+                "explanation": "Saul was the first king, followed by David, and then David's son Solomon.",
+                "hint": null,
+                "id": "ex1",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "David, Solomon, Saul",
+                  "Solomon, Saul, David",
+                  "Saul, David, Solomon",
+                  "Samuel, Joshua, David"
+                ],
+                "prompt": "Who were Israel's first three kings in chronological order?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Solomon humbly asked for wisdom, and God blessed him with wisdom, wealth, and peace.",
+                "hint": null,
+                "id": "ex2",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Ten thousand fast horses",
+                  "Wisdom to rule the people well",
+                  "A giant wooden ship",
+                  "Longer life than Noah"
+                ],
+                "prompt": "What special gift did King Solomon ask God for?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Solomon built the permanent Temple in Jerusalem where people came to worship God.",
+                "hint": null,
+                "id": "ex3",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "The Tower of Babel",
+                  "The Temple of God",
+                  "The Pyramids",
+                  "The Garden of Eden"
+                ],
+                "prompt": "What permanent building did Solomon construct in Jerusalem?",
+                "type": "multiple_choice"
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "practice",
+          "order_index": 2,
+          "subtitle": "Saul, David, and Solomon",
+          "title": "Israel's First Three Kings",
+          "xp_reward": 25
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Near the end of his life, Solomon sadly started worshiping idols, and right after he died, the kingdom tore into two parts! Ten tribes in the north kept the name Israel, while two tribes in the south became the kingdom of Judah. Instead of working together, the two halves often fought.",
+                    "id": "blk_59171d41",
+                    "type": "text"
+                  },
+                  {
+                    "content": "After Solomon died, the united kingdom split into Israel in the north and Judah in the south.",
+                    "id": "blk_ca9b2484",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Ten went North as Israel; two stayed South as Judah!",
+                    "id": "blk_86a8a59d",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Imagine one big LEGO castle snapping down the middle into two separate castles that stop sharing.",
+                    "filename": null,
+                    "id": "blk_ef8abedf",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Near the end of his life, Solomon sadly started worshiping idols, and right after he died, the kingdom tore into two parts! Ten tribes in the north kept the name Israel, while two tribes in the south became the kingdom of Judah. Instead of working together, the two halves often fought.",
+                "example": "Imagine one big LEGO castle snapping down the middle into two separate castles that stop sharing.",
+                "id": "c1",
+                "key_takeaway": "After Solomon died, the united kingdom split into Israel in the north and Judah in the south.",
+                "mnemonic": "Ten went North as Israel; two stayed South as Judah!",
+                "title": "The Great Kingdom Split"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "This era of kings gave us the poetic and wisdom books of the Bible! David wrote heartfelt songs in Psalms, and Solomon shared smart life advice in Proverbs and Ecclesiastes. Knowing where these books sit on the timeline reminds us they were written while Israel had kings in Jerusalem.",
+                    "id": "blk_018d38f3",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Books like Psalms and Proverbs were written during the era of Israel's united kings.",
+                    "id": "blk_739d24ed",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Kings on the throne wrote songs and wise quotes of their own!",
+                    "id": "blk_36a8ccdf",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Psalms is like Israel's worship playlist, and Proverbs is like a pocket guide for making wise choices.",
+                    "filename": null,
+                    "id": "blk_f25b332b",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "This era of kings gave us the poetic and wisdom books of the Bible! David wrote heartfelt songs in Psalms, and Solomon shared smart life advice in Proverbs and Ecclesiastes. Knowing where these books sit on the timeline reminds us they were written while Israel had kings in Jerusalem.",
+                "example": "Psalms is like Israel's worship playlist, and Proverbs is like a pocket guide for making wise choices.",
+                "id": "c2",
+                "key_takeaway": "Books like Psalms and Proverbs were written during the era of Israel's united kings.",
+                "mnemonic": "Kings on the throne wrote songs and wise quotes of their own!",
+                "title": "Wisdom Books on the Timeline"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "The united kingdom divided into the Northern Kingdom of Israel and the Southern Kingdom of Judah.",
+                "hint": null,
+                "id": "ex1",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "They sailed across the sea",
+                  "They split into two kingdoms: Israel (North) and Judah (South)",
+                  "They tore down the Temple themselves",
+                  "They chose Moses to rule again"
+                ],
+                "prompt": "What happened to the twelve tribes of Israel right after King Solomon died?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "David wrote many Psalms and Solomon wrote many Proverbs during the royal era.",
+                "hint": null,
+                "id": "ex2",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Genesis and Exodus",
+                  "Psalms and Proverbs",
+                  "Matthew and Luke",
+                  "Joshua and Judges"
+                ],
+                "prompt": "Which Bible books came mostly from the days of David and Solomon?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 0,
+                "explanation": "First came the Judges, then the three united kings (Saul, David, Solomon), and finally the split into two kingdoms.",
+                "hint": null,
+                "id": "ex3",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Judges -> Saul -> David -> Solomon -> Split Kingdom",
+                  "Split Kingdom -> Judges -> Solomon -> David -> Saul",
+                  "David -> Judges -> Saul -> Split Kingdom -> Solomon",
+                  "Solomon -> Judges -> Split Kingdom -> Saul -> David"
+                ],
+                "prompt": "Which timeline sequence correctly summarizes Unit 3?",
+                "type": "multiple_choice"
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 3,
+          "subtitle": "North and South divide",
+          "title": "A Kingdom Split in Two",
+          "xp_reward": 35
+        }
+      ],
+      "order_index": 3,
+      "title": "Unit 3: Judges, Kings & Wisdom"
+    },
+    {
+      "building_type": "lighthouse",
+      "color_theme": "gold",
+      "description": "When the divided kingdoms ignored God, He sent brave prophets to warn them and share future hope. When they didn't listen, both kingdoms were conquered, carried away into exile, and eventually brought back home.",
+      "learning_objectives": [],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "During the divided kingdom, many kings led people to worship fake statues and treat poor neighbors unfairly. God sent brave messengers called prophets—like Elijah, Isaiah, and Jonah—to warn people to turn back to God. Prophets were like spiritual alarm clocks trying to wake the nation up!",
+                    "id": "blk_f801ef69",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Prophets were messengers God sent to warn kings and people to return to Him.",
+                    "id": "blk_9f97e594",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Prophets spoke loud and clear: Turn back to God, rescue is near!",
+                    "id": "blk_711dbd1d",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Just like a smoke alarm beeps loudly to keep a family safe from fire, prophets spoke boldly to warn Israel away from danger.",
+                    "filename": null,
+                    "id": "blk_85fc376c",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "During the divided kingdom, many kings led people to worship fake statues and treat poor neighbors unfairly. God sent brave messengers called prophets—like Elijah, Isaiah, and Jonah—to warn people to turn back to God. Prophets were like spiritual alarm clocks trying to wake the nation up!",
+                "example": "Just like a smoke alarm beeps loudly to keep a family safe from fire, prophets spoke boldly to warn Israel away from danger.",
+                "id": "c1",
+                "key_takeaway": "Prophets were messengers God sent to warn kings and people to return to Him.",
+                "mnemonic": "Prophets spoke loud and clear: Turn back to God, rescue is near!",
+                "title": "Prophets Sound the Alarm"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Prophets didn't just bring warnings—they also gave amazing clues about a future Rescuer called the Messiah! Isaiah wrote that a special King from David's family would one day be born to bring peace forever. Even in dark times, God gave His people hope to look forward to.",
+                    "id": "blk_960ed90d",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Prophets promised that a forever King, the Messiah, would one day come to rescue everyone.",
+                    "id": "blk_0953ab3d",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Dark clouds above, but prophets point to a King of love!",
+                    "id": "blk_b6ba29eb",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Seeing tiny green sprouts in late winter reminds you that spring is coming—prophets gave clues that Jesus was coming.",
+                    "filename": null,
+                    "id": "blk_530dfa7a",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Prophets didn't just bring warnings—they also gave amazing clues about a future Rescuer called the Messiah! Isaiah wrote that a special King from David's family would one day be born to bring peace forever. Even in dark times, God gave His people hope to look forward to.",
+                "example": "Seeing tiny green sprouts in late winter reminds you that spring is coming—prophets gave clues that Jesus was coming.",
+                "id": "c2",
+                "key_takeaway": "Prophets promised that a forever King, the Messiah, would one day come to rescue everyone.",
+                "mnemonic": "Dark clouds above, but prophets point to a King of love!",
+                "title": "Promises of a Coming King"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Prophets spoke on God's behalf, calling people to repent and sharing promises about the future.",
+                "hint": null,
+                "id": "ex1",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "To collect taxes for Pharaoh",
+                  "To deliver God's messages of warning and hope to the people",
+                  "To build giant pyramids",
+                  "To lead armies across the Red Sea"
+                ],
+                "prompt": "What was the main job of a prophet in the Old Testament?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "God sent Jonah to warn Nineveh, and after running away at sea, Jonah was swallowed by a big fish.",
+                "hint": null,
+                "id": "ex2",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Solomon",
+                  "Jonah",
+                  "Joshua",
+                  "Boaz"
+                ],
+                "prompt": "Who was the prophet who tried to run away on a ship and ended up inside a giant fish?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 0,
+                "explanation": "Prophets foretold the coming of the Messiah, Jesus, long before He was born.",
+                "hint": null,
+                "id": "ex3",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "That a coming Rescuer and forever King would bring peace",
+                  "That Adam and Eve would come back to Eden",
+                  "That the ocean would dry up forever",
+                  "That everyone would move back to Egypt"
+                ],
+                "prompt": "What hopeful promise did prophets like Isaiah share?",
+                "type": "multiple_choice"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "Warnings and promises of hope",
+          "title": "God's Messengers: The Prophets",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Sadly, most people ignored the prophets' warnings. First, the northern kingdom of Israel was conquered by Assyria, and later the southern kingdom of Judah was conquered by Babylon, whose army destroyed Jerusalem's Temple. Living far away in another country as captives is called the Exile.",
+                    "id": "blk_6e6ceb1a",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Because they kept disobeying God, Israel and Judah were conquered and taken away into exile.",
+                    "id": "blk_a26fb172",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Ignored the call, the cities fall, off to exile go them all.",
+                    "id": "blk_a7e89f57",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Exile was like being sent away from your cozy home to live in a stranger's house far across the map.",
+                    "filename": null,
+                    "id": "blk_ecac50ac",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Sadly, most people ignored the prophets' warnings. First, the northern kingdom of Israel was conquered by Assyria, and later the southern kingdom of Judah was conquered by Babylon, whose army destroyed Jerusalem's Temple. Living far away in another country as captives is called the Exile.",
+                "example": "Exile was like being sent away from your cozy home to live in a stranger's house far across the map.",
+                "id": "c1",
+                "key_takeaway": "Because they kept disobeying God, Israel and Judah were conquered and taken away into exile.",
+                "mnemonic": "Ignored the call, the cities fall, off to exile go them all.",
+                "title": "Carried Away Into Exile"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Even in exile, God protected faithful believers like Daniel and Esther! Daniel kept praying to God even when it landed him in a den of hungry lions, and God shut the lions' mouths. Later, brave Queen Esther risked her life to save her Jewish people from a wicked plot.",
+                    "id": "blk_0211338d",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Even far from home in exile, God cared for brave believers like Daniel and Esther.",
+                    "id": "blk_7fa40850",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Daniel in the lions' den, Esther brave for her countrymen!",
+                    "id": "blk_67e7f203",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Even when your surroundings change completely, like moving to a new school, God is still right there with you.",
+                    "filename": null,
+                    "id": "blk_b4debc0b",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Even in exile, God protected faithful believers like Daniel and Esther! Daniel kept praying to God even when it landed him in a den of hungry lions, and God shut the lions' mouths. Later, brave Queen Esther risked her life to save her Jewish people from a wicked plot.",
+                "example": "Even when your surroundings change completely, like moving to a new school, God is still right there with you.",
+                "id": "c2",
+                "key_takeaway": "Even far from home in exile, God cared for brave believers like Daniel and Esther.",
+                "mnemonic": "Daniel in the lions' den, Esther brave for her countrymen!",
+                "title": "Brave Faith in Foreign Lands"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Exile refers to the time when Israel and Judah were taken captive into foreign empires like Assyria and Babylon.",
+                "hint": null,
+                "id": "ex1",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "A joyful harvest festival",
+                  "Being conquered and forced to live far away from home",
+                  "Building a second ark",
+                  "Crowning a brand-new judge"
+                ],
+                "prompt": "What does 'Exile' mean in the Bible timeline?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 0,
+                "explanation": "God sent an angel to shut the lions' mouths because Daniel stayed faithful to Him in Babylon.",
+                "hint": null,
+                "id": "ex2",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Daniel",
+                  "Gideon",
+                  "Saul",
+                  "Abraham"
+                ],
+                "prompt": "Which brave believer survived a night in a den of lions during the exile?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Esther bravely approached the Persian king to rescue her people from danger.",
+                "hint": null,
+                "id": "ex3",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "She built a stone wall all by herself",
+                  "She risked speaking to the king to save the Jewish people",
+                  "She sailed back to Canaan alone",
+                  "She defeated a giant with a sling"
+                ],
+                "prompt": "How did Queen Esther show courage while living in a foreign empire?",
+                "type": "multiple_choice"
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "practice",
+          "order_index": 2,
+          "subtitle": "Fall of Israel & Judah, Daniel & Esther",
+          "title": "Far From Home in Exile",
+          "xp_reward": 25
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "After seventy years in Babylon, a new Persian king let the Jewish people return home to Jerusalem! Leaders like Ezra taught God's Word again, and Nehemiah led the workers to rebuild the broken city walls while they also rebuilt the Temple. The people had returned, though they were still ruled by outside empires.",
+                    "id": "blk_99292e54",
+                    "type": "text"
+                  },
+                  {
+                    "content": "After seventy years, God brought His people back home to rebuild the Temple and Jerusalem's walls.",
+                    "id": "blk_b32c82a2",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Ezra taught the scroll, Nehemiah made the walls whole!",
+                    "id": "blk_05830fd1",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Like returning after a storm to stack bricks back up and reopen a neighborhood clubhouse, Israel rebuilt Jerusalem.",
+                    "filename": null,
+                    "id": "blk_2b3961e3",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "After seventy years in Babylon, a new Persian king let the Jewish people return home to Jerusalem! Leaders like Ezra taught God's Word again, and Nehemiah led the workers to rebuild the broken city walls while they also rebuilt the Temple. The people had returned, though they were still ruled by outside empires.",
+                "example": "Like returning after a storm to stack bricks back up and reopen a neighborhood clubhouse, Israel rebuilt Jerusalem.",
+                "id": "c1",
+                "key_takeaway": "After seventy years, God brought His people back home to rebuild the Temple and Jerusalem's walls.",
+                "mnemonic": "Ezra taught the scroll, Nehemiah made the walls whole!",
+                "title": "Return and Rebuild!"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Once the Old Testament ends with the prophet Malachi, about four hundred quiet years pass before the New Testament begins! During those waiting years, the Roman Empire took over the land, and everyone wondered when God's promised Messiah King would finally arrive. The stage was set for the biggest moment in history!",
+                    "id": "blk_de5fc3f3",
+                    "type": "text"
+                  },
+                  {
+                    "content": "The Old Testament closes with the return from exile and 400 years of waiting for the Messiah.",
+                    "id": "blk_c81c8f8c",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Old Testament closes the door; 400 years until the Savior's at the floor!",
+                    "id": "blk_9fa4ef03",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Think of those 400 years like the quiet pause in a movie theater right after the previews finish and before the main feature starts.",
+                    "filename": null,
+                    "id": "blk_e54a8d4b",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Once the Old Testament ends with the prophet Malachi, about four hundred quiet years pass before the New Testament begins! During those waiting years, the Roman Empire took over the land, and everyone wondered when God's promised Messiah King would finally arrive. The stage was set for the biggest moment in history!",
+                "example": "Think of those 400 years like the quiet pause in a movie theater right after the previews finish and before the main feature starts.",
+                "id": "c2",
+                "key_takeaway": "The Old Testament closes with the return from exile and 400 years of waiting for the Messiah.",
+                "mnemonic": "Old Testament closes the door; 400 years until the Savior's at the floor!",
+                "title": "The Four Hundred Years of Waiting"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Nehemiah organized the people to rebuild Jerusalem's broken city walls in just 52 days.",
+                "hint": null,
+                "id": "ex1",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "A giant wooden boat",
+                  "The protective stone walls around the city",
+                  "A pyramid for Pharaoh",
+                  "The Garden of Eden"
+                ],
+                "prompt": "What did Nehemiah help the returning Jewish people rebuild in Jerusalem?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Around 400 years passed between the prophet Malachi and the birth of Jesus.",
+                "hint": null,
+                "id": "ex2",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Noah built a second ark",
+                  "About 400 quiet years of waiting for the promised Messiah",
+                  "King David was born",
+                  "Israel moved back to Babylon forever"
+                ],
+                "prompt": "What happened between the end of the Old Testament and the start of the New Testament?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 0,
+                "explanation": "First prophets warned the divided kingdoms, then came exile, then returning to rebuild, and finally waiting for the Messiah.",
+                "hint": null,
+                "id": "ex3",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Prophets warn -> Exile in Babylon -> Return & Rebuild -> 400 Years of Waiting",
+                  "Return & Rebuild -> Prophets warn -> Exile -> Waiting",
+                  "Exile -> 400 Years of Waiting -> Prophets warn -> Return",
+                  "Waiting -> Return -> Prophets warn -> Exile"
+                ],
+                "prompt": "Which order correctly traces Unit 4 on the timeline?",
+                "type": "multiple_choice"
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 3,
+          "subtitle": "Rebuilding Jerusalem and the Silent Years",
+          "title": "Coming Home & Waiting",
+          "xp_reward": 35
+        }
+      ],
+      "order_index": 4,
+      "title": "Unit 4: Prophets, Exile & Return"
+    },
+    {
+      "building_type": "observatory",
+      "color_theme": "coral",
+      "description": "The long wait ends with the greatest turning point on the timeline: Jesus! Children explore Jesus' life, His death and resurrection, the birth of the Church through the apostles, and God's promise of a brand-new forever home.",
+      "learning_objectives": [],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "After four hundred years of waiting, God kept every promise from Genesis and the prophets by sending His Son, Jesus! Born in Bethlehem to Mary and Joseph, Jesus grew up to be the Messiah King everyone had waited for. Four books called the Gospels—Matthew, Mark, Luke, and John—tell His amazing story.",
+                    "id": "blk_9918a359",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Jesus is God's promised Rescuer and King who arrived right on time in Bethlehem.",
+                    "id": "blk_890846f7",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "M-M-L-J: Matthew, Mark, Luke, John tell of God's own Son!",
+                    "id": "blk_2a9b2b7b",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Every earlier promise in the Old Testament was like an arrow pointing straight toward Jesus' arrival.",
+                    "filename": null,
+                    "id": "blk_d5c02f98",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "After four hundred years of waiting, God kept every promise from Genesis and the prophets by sending His Son, Jesus! Born in Bethlehem to Mary and Joseph, Jesus grew up to be the Messiah King everyone had waited for. Four books called the Gospels—Matthew, Mark, Luke, and John—tell His amazing story.",
+                "example": "Every earlier promise in the Old Testament was like an arrow pointing straight toward Jesus' arrival.",
+                "id": "c1",
+                "key_takeaway": "Jesus is God's promised Rescuer and King who arrived right on time in Bethlehem.",
+                "mnemonic": "M-M-L-J: Matthew, Mark, Luke, John tell of God's own Son!",
+                "title": "God Enters the Story as a Baby"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Jesus chose twelve helpers called disciples and traveled around teaching people about God's Kingdom using unforgettable stories called parables. He showed God's power and kindness by healing sick people, calming wild storms, and feeding thousands with one boy's small lunch. Jesus showed everyone what God's love looks like up close!",
+                    "id": "blk_e2541e95",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Jesus taught about God's Kingdom and did loving miracles that proved He was God's Son.",
+                    "id": "blk_f2ef6471",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Stories to teach, miracles to heal—showing God's love is totally real!",
+                    "id": "blk_c4862eee",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Feeding 5,000 hungry people with five loaves and two fish showed Jesus can do the impossible out of love.",
+                    "filename": null,
+                    "id": "blk_1db0884c",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Jesus chose twelve helpers called disciples and traveled around teaching people about God's Kingdom using unforgettable stories called parables. He showed God's power and kindness by healing sick people, calming wild storms, and feeding thousands with one boy's small lunch. Jesus showed everyone what God's love looks like up close!",
+                "example": "Feeding 5,000 hungry people with five loaves and two fish showed Jesus can do the impossible out of love.",
+                "id": "c2",
+                "key_takeaway": "Jesus taught about God's Kingdom and did loving miracles that proved He was God's Son.",
+                "mnemonic": "Stories to teach, miracles to heal—showing God's love is totally real!",
+                "title": "Love, Parables, and Miracles"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "The four Gospels—Matthew, Mark, Luke, and John—record Jesus' birth, teachings, miracles, death, and resurrection.",
+                "hint": null,
+                "id": "ex1",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Genesis, Exodus, Leviticus, Numbers",
+                  "Matthew, Mark, Luke, John",
+                  "Psalms, Proverbs, Isaiah, Daniel",
+                  "Joshua, Judges, Ruth, Esther"
+                ],
+                "prompt": "Which four books at the start of the New Testament tell the story of Jesus' life?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Jesus told everyday stories called parables to help people understand God's Kingdom.",
+                "hint": null,
+                "id": "ex2",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Plagues",
+                  "Parables",
+                  "Tablets",
+                  "Exiles"
+                ],
+                "prompt": "What are the short, memorable teaching stories Jesus told called?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Jesus' compassionate miracles showed both His love for people and His power as God's Son.",
+                "hint": null,
+                "id": "ex3",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "He built a golden palace in Rome",
+                  "He healed the sick, calmed storms, and fed huge crowds",
+                  "He conquered Egypt with chariots",
+                  "He rebuilt Jericho's stone walls"
+                ],
+                "prompt": "How did Jesus show He had God's power while on earth?",
+                "type": "multiple_choice"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "Jesus' birth, teaching, and miracles",
+          "title": "The Promised King Arrives",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Even though Jesus never sinned once, jealous leaders had Him arrested and nailed to a wooden cross. Jesus willingly gave His life to pay for all the brokenness and sin that started way back in Eden. Because of the cross, anyone who trusts Jesus can be forgiven and become God's friend again!",
+                    "id": "blk_0f3221e1",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Jesus died on the cross to take the punishment for sin and bring people back to God.",
+                    "id": "blk_ce8ce9ea",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "No sin of His own, yet on the cross He atoned!",
+                    "id": "blk_4013df3a",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Imagine breaking a window and having a generous big brother step in and pay the full repair bill for you—that is what Jesus did for our sin.",
+                    "filename": null,
+                    "id": "blk_a08a805f",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Even though Jesus never sinned once, jealous leaders had Him arrested and nailed to a wooden cross. Jesus willingly gave His life to pay for all the brokenness and sin that started way back in Eden. Because of the cross, anyone who trusts Jesus can be forgiven and become God's friend again!",
+                "example": "Imagine breaking a window and having a generous big brother step in and pay the full repair bill for you—that is what Jesus did for our sin.",
+                "id": "c1",
+                "key_takeaway": "Jesus died on the cross to take the punishment for sin and bring people back to God.",
+                "mnemonic": "No sin of His own, yet on the cross He atoned!",
+                "title": "Jesus Takes Our Sin on the Cross"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "The story didn't stop at a dark tomb—three days later, Jesus rose from the dead! Women visiting His tomb found the heavy stone rolled away and heard the joyful news that Jesus was alive. His resurrection proved that love and life are stronger than sin and death forever.",
+                    "id": "blk_9e0ed879",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Three days after dying, Jesus rose from the dead, defeating sin and death forever.",
+                    "id": "blk_c1c66272",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Day one cross, day three empty stone—Jesus lives and sits on the throne!",
+                    "id": "blk_657096df",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Just as a buried seed bursts out into a bright flower, Jesus came out of the tomb alive forever.",
+                    "filename": null,
+                    "id": "blk_c6b64aec",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "The story didn't stop at a dark tomb—three days later, Jesus rose from the dead! Women visiting His tomb found the heavy stone rolled away and heard the joyful news that Jesus was alive. His resurrection proved that love and life are stronger than sin and death forever.",
+                "example": "Just as a buried seed bursts out into a bright flower, Jesus came out of the tomb alive forever.",
+                "id": "c2",
+                "key_takeaway": "Three days after dying, Jesus rose from the dead, defeating sin and death forever.",
+                "mnemonic": "Day one cross, day three empty stone—Jesus lives and sits on the throne!",
+                "title": "Alive Again on Easter Morning!"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Jesus gave His life as a loving rescue so anyone who believes in Him can be forgiven.",
+                "hint": null,
+                "id": "ex1",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Because He lost a battle with Rome",
+                  "To take the punishment for our sin and bring us back to God",
+                  "Because His disciples told Him to",
+                  "To escape to another island"
+                ],
+                "prompt": "Why did Jesus willingly die on the cross?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Jesus conquered death and walked out of the tomb alive on the third day.",
+                "hint": null,
+                "id": "ex2",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "A flood covered Jerusalem",
+                  "Jesus rose back to life",
+                  "The Temple walls collapsed",
+                  "Moses returned to lead Israel"
+                ],
+                "prompt": "What happened three days after Jesus was buried in a tomb?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 0,
+                "explanation": "Jesus is the promised Rescuer from Genesis who repaired the broken closeness between people and God.",
+                "hint": null,
+                "id": "ex3",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "The broken relationship with God caused by sin in Eden",
+                  "The height of the Tower of Babel",
+                  "The dryness of the Red Sea",
+                  "The size of Solomon's palace"
+                ],
+                "prompt": "Which early Old Testament problem did Jesus' cross and resurrection finally fix?",
+                "type": "multiple_choice"
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "practice",
+          "order_index": 2,
+          "subtitle": "How Jesus rescued the world",
+          "title": "The Cross & The Empty Tomb",
+          "xp_reward": 25
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Before returning to heaven, Jesus sent the Holy Spirit at Pentecost to give His followers courage to share the good news everywhere. In the Book of Acts, Peter, Paul, and other believers traveled across the world starting churches and writing helpful letters called Epistles. Abraham's promise—blessing every nation—was coming true!",
+                    "id": "blk_71f2d480",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Empowered by the Holy Spirit, the early church carried the message of Jesus to the nations.",
+                    "id": "blk_7607fc04",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Spirit came down, the Church spread to every town!",
+                    "id": "blk_964ddbdb",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Like ripples spreading across a whole pond from one splash, the good news spread from Jerusalem across the world.",
+                    "filename": null,
+                    "id": "blk_2da6e41c",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Before returning to heaven, Jesus sent the Holy Spirit at Pentecost to give His followers courage to share the good news everywhere. In the Book of Acts, Peter, Paul, and other believers traveled across the world starting churches and writing helpful letters called Epistles. Abraham's promise—blessing every nation—was coming true!",
+                "example": "Like ripples spreading across a whole pond from one splash, the good news spread from Jerusalem across the world.",
+                "id": "c1",
+                "key_takeaway": "Empowered by the Holy Spirit, the early church carried the message of Jesus to the nations.",
+                "mnemonic": "Spirit came down, the Church spread to every town!",
+                "title": "Good News Spreads Everywhere"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "The last book of the Bible, Revelation, peeks ahead at the final chapter of God's timeline. One day Jesus will return, wipe away every tear, and make a brand-new heaven and new earth with no more sickness, sadness, or sin. The Bible begins in a garden and ends in a glorious garden-city where God lives with His people forever!",
+                    "id": "blk_655a9ff8",
+                    "type": "text"
+                  },
+                  {
+                    "content": "The Bible's timeline ends with Jesus returning to make a brand-new, joyful world forever.",
+                    "id": "blk_7c0fe2c2",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Garden start to Garden-city end—forever with our Savior and Friend!",
+                    "id": "blk_bdb22d45",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Notice how the Bible comes full circle: Creation was good, sin broke it, Jesus rescued it, and New Creation makes it perfect forever.",
+                    "filename": null,
+                    "id": "blk_083f7ad4",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "The last book of the Bible, Revelation, peeks ahead at the final chapter of God's timeline. One day Jesus will return, wipe away every tear, and make a brand-new heaven and new earth with no more sickness, sadness, or sin. The Bible begins in a garden and ends in a glorious garden-city where God lives with His people forever!",
+                "example": "Notice how the Bible comes full circle: Creation was good, sin broke it, Jesus rescued it, and New Creation makes it perfect forever.",
+                "id": "c2",
+                "key_takeaway": "The Bible's timeline ends with Jesus returning to make a brand-new, joyful world forever.",
+                "mnemonic": "Garden start to Garden-city end—forever with our Savior and Friend!",
+                "title": "The Happy Ending: A New Creation"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "At Pentecost, the Holy Spirit filled Jesus' followers and launched the global mission of the Church.",
+                "hint": null,
+                "id": "ex1",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "The Jordan River parted again",
+                  "God sent the Holy Spirit so believers could boldly share about Jesus",
+                  "King Solomon built another Temple",
+                  "Jonah preached to Nineveh"
+                ],
+                "prompt": "What happened at Pentecost in the Book of Acts?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Revelation promises a New Creation where God lives with His people in endless joy and peace.",
+                "hint": null,
+                "id": "ex2",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Everyone stays lost in the desert",
+                  "Jesus returns and makes a brand-new heaven and earth with no more sadness",
+                  "Israel goes back into slavery in Egypt",
+                  "Noah builds a bigger boat"
+                ],
+                "prompt": "How does the very last book of the Bible, Revelation, finish the timeline?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_index": 0,
+                "explanation": "From Creation and Abraham, through the Exodus, Judges and Kings, Exile and Return, to Jesus, the Church, and the New Creation—it is one connected rescue story!",
+                "hint": null,
+                "id": "ex3",
+                "media": null,
+                "misconception_note": "",
+                "options": [
+                  "Creation -> Exodus -> Kings -> Exile -> Jesus -> Church -> New Creation",
+                  "Creation -> Jesus -> Kings -> Exodus -> Exile -> Church -> New Creation",
+                  "Exodus -> Creation -> Exile -> Kings -> Church -> Jesus -> New Creation",
+                  "Kings -> Creation -> Exodus -> Jesus -> Exile -> New Creation -> Church"
+                ],
+                "prompt": "Which big-picture timeline puts the entire Bible story in the right order?",
+                "type": "multiple_choice"
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 3,
+          "subtitle": "Acts, Paul's journeys, and Revelation",
+          "title": "The Church & Forever Home",
+          "xp_reward": 35
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Add lesson explanation, code, images, audio, or video blocks here.",
+                    "id": "blk_1",
+                    "type": "text"
+                  }
+                ],
+                "body": "Add lesson explanation, code, images, audio, or video blocks here.",
+                "example": null,
+                "id": "c1",
+                "key_takeaway": "Key concept summary.",
+                "mnemonic": null,
+                "title": "Lesson 4"
+              }
+            ],
+            "exercises": []
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "lesson",
+          "order_index": 4,
+          "subtitle": "Interactive concept card + quiz",
+          "title": "Lesson 4",
+          "xp_reward": 20
+        }
+      ],
+      "order_index": 5,
+      "title": "Unit 5: Jesus & The Growing Church"
+    }
+  ]
+}

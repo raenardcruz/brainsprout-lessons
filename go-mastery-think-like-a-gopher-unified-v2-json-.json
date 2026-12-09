@@ -1,0 +1,2566 @@
+{
+  "accent_color": "#00ADD8",
+  "activity_mode": "auto",
+  "biome": "tropical",
+  "description": "Master Go from first principles—from static types and zero values to slices, explicit error handling, and fearless concurrency.",
+  "difficulty": "beginner",
+  "icon_emoji": "🐹",
+  "learning_goal": "Deep understanding and long-term recall",
+  "schema_version": 2,
+  "tags": [
+    "programming"
+  ],
+  "title": "Go Mastery: Think Like a Gopher",
+  "units": [
+    {
+      "building_type": "villa",
+      "color_theme": "blue",
+      "description": "Understand how Go compiles and runs, how variables hold typed memory with safe zero values, and how functions and loops flow.",
+      "learning_objectives": [
+        "Explain the roles of package main, import, and func main() in an executable Go program",
+        "Choose between var declarations and := short declarations while predicting zero values",
+        "Write loops with for, conditionals with if, and functions returning multiple values"
+      ],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "The very first non-comment line in every Go file declares its package. If you want to build an executable program that runs on its own, that package MUST be named main, and it MUST contain a function named main() as the entry point.",
+                    "id": "blk_27b05f7d",
+                    "type": "text"
+                  },
+                  {
+                    "content": "package main + func main() = an executable Go program.",
+                    "id": "blk_915c1880",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Think of package main as the 'Main Gate' of a building—without it, the operating system doesn't know where to walk in.",
+                    "id": "blk_5c0b0b51",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "package main tells the Go compiler: compile this into a standalone binary rather than a reusable library.",
+                    "filename": null,
+                    "id": "blk_d2a77f10",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "The very first non-comment line in every Go file declares its package. If you want to build an executable program that runs on its own, that package MUST be named main, and it MUST contain a function named main() as the entry point.",
+                "example": "package main tells the Go compiler: compile this into a standalone binary rather than a reusable library.",
+                "id": "u1_l1_c1",
+                "key_takeaway": "package main + func main() = an executable Go program.",
+                "mnemonic": "Think of package main as the 'Main Gate' of a building—without it, the operating system doesn't know where to walk in.",
+                "title": "Every Go File Belongs to a Package"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Go refuses to compile if you import a package you never use, keeping codebases clean and build times blazingly fast. Inside any imported package like fmt, identifiers starting with a Capital letter (like fmt.Println) are exported and usable outside that package, while lowercase identifiers stay private.",
+                    "id": "blk_a50ab361",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Capitalized = Public (Exported); lowercase = Private to the package.",
+                    "id": "blk_087ea3ba",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "CAPital letters can be seen across the CAPital city; lowercase stays local at home.",
+                    "id": "blk_4bc3f1e2",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "fmt.Println(\"Hi\") works because Println starts with an uppercase P; fmt.println would fail to compile.",
+                    "filename": null,
+                    "id": "blk_3861c4f9",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Go refuses to compile if you import a package you never use, keeping codebases clean and build times blazingly fast. Inside any imported package like fmt, identifiers starting with a Capital letter (like fmt.Println) are exported and usable outside that package, while lowercase identifiers stay private.",
+                "example": "fmt.Println(\"Hi\") works because Println starts with an uppercase P; fmt.println would fail to compile.",
+                "id": "u1_l1_c2",
+                "key_takeaway": "Capitalized = Public (Exported); lowercase = Private to the package.",
+                "mnemonic": "CAPital letters can be seen across the CAPital city; lowercase stays local at home.",
+                "title": "Strict Imports & Exported Names"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Go is a compiled language that translates your code directly into native machine code with no virtual machine required. During development, 'go run main.go' compiles to a temporary binary and runs it immediately, while 'go build' saves a permanent executable file.",
+                    "id": "blk_880b7ebe",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Use 'go run' to test fast and 'go build' to produce a deployable binary.",
+                    "id": "blk_6621d17a",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "'go run' is a test drive; 'go build' puts the car in your garage.",
+                    "id": "blk_4b4440ee",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Running 'go build hello.go' creates a standalone './hello' executable you can run without Go installed.",
+                    "filename": null,
+                    "id": "blk_20f290bf",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Go is a compiled language that translates your code directly into native machine code with no virtual machine required. During development, 'go run main.go' compiles to a temporary binary and runs it immediately, while 'go build' saves a permanent executable file.",
+                "example": "Running 'go build hello.go' creates a standalone './hello' executable you can run without Go installed.",
+                "id": "u1_l1_c3",
+                "key_takeaway": "Use 'go run' to test fast and 'go build' to produce a deployable binary.",
+                "mnemonic": "'go run' is a test drive; 'go build' puts the car in your garage.",
+                "title": "Compiled Speed with Script-Like Convenience"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Go requires BOTH `package main` AND `func main()` to produce an executable program. A file in `package utils` is treated as a library package, not a runnable entry point.",
+                "hint": "Check both parts of the executable contract in Go.",
+                "id": "u1_l1_e1",
+                "media": null,
+                "misconception_note": "Beginners coming from Python or JavaScript often assume any file with top-level code or a main function can be executed directly, overlooking `package main`.",
+                "options": [
+                  "It prints Ready normally because func main() exists",
+                  "It fails to run as a program because the package is not named main",
+                  "It compiles into a library and prints Ready twice",
+                  "It automatically renames the package to main during compilation"
+                ],
+                "prompt": "You create a file named app.go with `package utils` and `func main() { fmt.Println(\"Ready\") }`. What happens when you run `go run app.go`?",
+                "type": "multiple_choice"
+              },
+              {
+                "correction": "treats unused imports as a hard compile error and refuses to build",
+                "explanation": "Go intentionally turns unused imports (and unused local variables) into compile-time errors so dead code never piles up and builds remain fast.",
+                "flawed_segment": "simply emits a minor warning and builds your binary anyway",
+                "hint": "Think about Go's philosophy toward unused imports.",
+                "id": "u1_l1_e2",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "In languages like C, Java, or Python, unused imports are ignored or only flagged by optional linters; Go enforces cleanliness at compile time.",
+                "prompt": "Inspect this claim about Go's compiler rules:",
+                "statement": "If you import the \"fmt\" package in Go but forget to call any function from it, the compiler simply emits a minor warning and builds your binary anyway.",
+                "type": "true_false_spot"
+              },
+              {
+                "correct_answers": [
+                  "main",
+                  "fmt",
+                  "Println"
+                ],
+                "explanation": "An executable uses `package main`, imports `\"fmt\"`, enters at `func main()`, and calls the exported (capitalized) `fmt.Println` function.",
+                "hint": "Remember the capitalization rule for exported functions in `fmt`.",
+                "id": "u1_l1_e3",
+                "media": null,
+                "misconception_note": "",
+                "prompt": "Complete a valid Hello World program in Go:",
+                "sentence_parts": [
+                  "package ",
+                  "\nimport \"",
+                  "\"\nfunc main() {\n    fmt.",
+                  "(\"Hello, Gopher!\")\n}"
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "main",
+                  "fmt",
+                  "Println",
+                  "println",
+                  "app",
+                  "start"
+                ]
+              },
+              {
+                "explanation": "Every Go file must declare its package first, followed by import declarations, and then top-level functions such as `func main()`.",
+                "hint": "Identity comes before borrowed tools, which come before executable logic.",
+                "id": "u1_l1_e4",
+                "items": [
+                  "package main",
+                  "import \"fmt\"",
+                  "func main() {",
+                  "    fmt.Println(\"Booting...\")",
+                  "}"
+                ],
+                "media": null,
+                "misconception_note": "Putting `import` above `package` is a classic syntax mistake when switching from Python or JavaScript.",
+                "prompt": "Arrange the lines of a Go source file in the exact syntactic order required by the compiler:",
+                "type": "order_sequence"
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 4,
+                "expected_output": "First run prints 'Hello from Go!'. Adding unused \"math\" triggers 'imported and not used: \"math\"'. Removing it and running `go build hello.go` creates an executable file.",
+                "explanation": "Experiencing both `go run` and the compiler's strict unused-import check builds muscle memory for Go's feedback loop.",
+                "hint": "Use `import ( \"fmt\" \"math\" )` on separate lines inside parentheses.",
+                "id": "u1_l1_e5",
+                "instruction": "Create a file named `hello.go`, run it directly with `go run`, and then test Go's unused-import rule before fixing it and building a binary.",
+                "language": "go",
+                "media": null,
+                "misconception_note": "If you test in the online Go Playground instead of a local terminal, `go build` isn't needed—use the Run button and verify the unused-import error there.",
+                "prompt": "Write, Run, and Build Your First Go Binary",
+                "starter_code": "package main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tfmt.Println(\"Hello from Go!\")\n}",
+                "steps": [
+                  "Create `hello.go` with the starter code below.",
+                  "Run `go run hello.go` in your terminal and observe the output.",
+                  "Add `\"math\"` to the import block without using it, run `go run hello.go`, and read the compiler error.",
+                  "Remove the unused `\"math\"` import and run `go build hello.go` to produce an executable binary."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/6d08b59a-418b-42b9-a3c0-e7b0e2b00263.jpg",
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "Packages, imports, and main()",
+          "title": "Anatomy of a Go Program",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Go is statically typed: every variable has one fixed type for its lifetime. Inside functions, you can use the short declaration operator `:=` (like `age := 25`), which declares the variable and infers its type automatically. Outside functions—or when you want to specify a type explicitly without an initial value—you use `var` (like `var count int`).",
+                    "id": "blk_6b72564f",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Use `:=` inside functions for quick declare-and-assign; use `var` at package level or for explicit zero-value declarations.",
+                    "id": "blk_f70e0e85",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "`:=` is the 'Gopher's shortcut' (colon + equals = create AND assign), and it only lives inside `{}` function walls.",
+                    "id": "blk_8c5c2aef",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "`name := \"Ada\"` creates a `string` inside `main()`. At package level outside `main()`, you must write `var name = \"Ada\"`.",
+                    "filename": null,
+                    "id": "blk_19e50d91",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Go is statically typed: every variable has one fixed type for its lifetime. Inside functions, you can use the short declaration operator `:=` (like `age := 25`), which declares the variable and infers its type automatically. Outside functions—or when you want to specify a type explicitly without an initial value—you use `var` (like `var count int`).",
+                "example": "`name := \"Ada\"` creates a `string` inside `main()`. At package level outside `main()`, you must write `var name = \"Ada\"`.",
+                "id": "u1_l2_c1",
+                "key_takeaway": "Use `:=` inside functions for quick declare-and-assign; use `var` at package level or for explicit zero-value declarations.",
+                "mnemonic": "`:=` is the 'Gopher's shortcut' (colon + equals = create AND assign), and it only lives inside `{}` function walls.",
+                "title": "Two Ways to Declare: var vs :="
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "When you declare a variable with `var` without assigning a value, Go never leaves random garbage bytes in memory. Instead, Go automatically initializes it to its predictable zero value: `0` for numbers (`int`, `float64`), `false` for `bool`, and `\"\"` (empty string) for `string`.",
+                    "id": "blk_3b1ddc08",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Every uninitialized Go variable starts with a deterministic zero value (0, false, or \"\").",
+                    "id": "blk_f1207f62",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Go's Zero-Value Promise: numbers start at 0, booleans stay skeptical (false), and strings stay silent (\"\").",
+                    "id": "blk_341a7f7b",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "`var score int` and `var active bool` immediately equal `0` and `false`—safe to print or compute with right away.",
+                    "filename": null,
+                    "id": "blk_2bef89ac",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "When you declare a variable with `var` without assigning a value, Go never leaves random garbage bytes in memory. Instead, Go automatically initializes it to its predictable zero value: `0` for numbers (`int`, `float64`), `false` for `bool`, and `\"\"` (empty string) for `string`.",
+                "example": "`var score int` and `var active bool` immediately equal `0` and `false`—safe to print or compute with right away.",
+                "id": "u1_l2_c2",
+                "key_takeaway": "Every uninitialized Go variable starts with a deterministic zero value (0, false, or \"\").",
+                "mnemonic": "Go's Zero-Value Promise: numbers start at 0, booleans stay skeptical (false), and strings stay silent (\"\").",
+                "title": "No Uninitialized Junk: Safe Zero Values"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Even though `int` and `float64` are both numbers, Go refuses to silently convert between them. You must convert explicitly using `float64(x)` or `int(y)`. This prevents subtle precision bugs common in loosely typed languages.",
+                    "id": "blk_820a7400",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Go never performs implicit numeric type conversions; convert explicitly with `Type(value)`.",
+                    "id": "blk_4bbdebdb",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "In Go, types don't mingle without an explicit introduction: `float64(myInt)`.",
+                    "id": "blk_e00207aa",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "If `a := 5` (int) and `b := 2.5` (float64), `a + b` fails to compile; `float64(a) + b` evaluates to `7.5`.",
+                    "filename": null,
+                    "id": "blk_b78f3f94",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Even though `int` and `float64` are both numbers, Go refuses to silently convert between them. You must convert explicitly using `float64(x)` or `int(y)`. This prevents subtle precision bugs common in loosely typed languages.",
+                "example": "If `a := 5` (int) and `b := 2.5` (float64), `a + b` fails to compile; `float64(a) + b` evaluates to `7.5`.",
+                "id": "u1_l2_c3",
+                "key_takeaway": "Go never performs implicit numeric type conversions; convert explicitly with `Type(value)`.",
+                "mnemonic": "In Go, types don't mingle without an explicit introduction: `float64(myInt)`.",
+                "title": "No Implicit Type Mixing"
+              }
+            ],
+            "exercises": [
+              {
+                "explanation": "Go guarantees safe zero values for every type: numeric types default to 0, booleans default to false, and strings default to the empty string \"\".",
+                "hint": "Think: numbers = zero, truth = false, text = empty.",
+                "id": "u1_l2_e1",
+                "media": null,
+                "misconception_note": "Unlike JavaScript (`undefined`) or C (uninitialized stack garbage), Go strings and primitives never default to `nil` or `undefined`.",
+                "pairs": [
+                  {
+                    "left": "var retries int",
+                    "right": "0"
+                  },
+                  {
+                    "left": "var isReady bool",
+                    "right": "false"
+                  },
+                  {
+                    "left": "var username string",
+                    "right": "\"\""
+                  },
+                  {
+                    "left": "var price float64",
+                    "right": "0.0"
+                  }
+                ],
+                "prompt": "Match each uninitialized `var` declaration to its guaranteed Go zero value:",
+                "type": "match_pairs"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "At package level (outside any `func`), every statement must begin with a keyword such as `var`, `const`, `func`, or `type`. Thus `var version = 2` is required there, while `:=` only works inside functions.",
+                "hint": "Notice where `version := 2` is placed relative to `func main()`.",
+                "id": "u1_l2_e2",
+                "media": null,
+                "misconception_note": "Because `:=` works smoothly inside `main()`, learners often forget it is forbidden at package scope.",
+                "options": [
+                  "version must be declared with a float64 type",
+                  "The short declaration operator := cannot be used outside a function",
+                  "fmt.Println cannot print integer variables",
+                  "Package-level variables must start with a capital letter"
+                ],
+                "prompt": "Look at this code:\n```go\npackage main\n\nversion := 2\n\nfunc main() {\n    fmt.Println(version)\n}\n```\nWhy does it fail to compile?",
+                "type": "multiple_choice"
+              },
+              {
+                "correction": "locks `count` to type `int` permanently, so assigning `\"ten\"` causes a compile error",
+                "explanation": "`:=` infers the variable's type once (`int`), and because Go is statically typed, `count` can only hold `int` values thereafter.",
+                "flawed_segment": "lets you later reassign `count = \"ten\"`",
+                "hint": "Does `:=` make a variable dynamically typed like Python?",
+                "id": "u1_l2_e3",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Type inference (`:=`) is NOT dynamic typing! The type is still fixed at compile time even though you didn't write `int`.",
+                "prompt": "Evaluate this statement about Go's type system:",
+                "statement": "In Go, declaring `count := 10` lets you later reassign `count = \"ten\"` as long as you stay inside the same function.",
+                "type": "true_false_spot"
+              },
+              {
+                "correct_answers": [
+                  "float64",
+                  "tax"
+                ],
+                "explanation": "Go forbids adding `int` and `float64` directly. Wrapping `apples` in `float64(apples)` converts it to `4.0` so it can be added to `tax` (`1.5`).",
+                "hint": "Convert the integer to match the decimal precision of `tax`.",
+                "id": "u1_l2_e4",
+                "media": null,
+                "misconception_note": "Converting `tax` with `int(tax)` instead would truncate `1.5` down to `1`, silently losing the `.5` fractional value.",
+                "prompt": "Fix the arithmetic expression so an `int` and a `float64` add together cleanly:",
+                "sentence_parts": [
+                  "apples := 4\ntax := 1.5\ntotal := ",
+                  "(apples) + ",
+                  ""
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "float64",
+                  "tax",
+                  "int",
+                  "string",
+                  "apples"
+                ]
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 4,
+                "expected_output": "Prints `items=0 discount=0.0 label=\"\" inStock=false`, followed by `20.9` after adding the `finalPrice` calculation.",
+                "explanation": "Observing `%q` (quoted string) print `\"\"` and seeing the mismatched-types error firsthand cements Go's static type safety.",
+                "hint": "Use `fmt.Println(finalPrice)` so every declared variable is used.",
+                "id": "u1_l2_e5",
+                "instruction": "Run a small Go program that prints uninitialized zero values and practices explicit numeric type conversion.",
+                "language": "go",
+                "media": null,
+                "misconception_note": "If you declare a variable like `price := 19` and don't print or use it, Go will report `price declared and not used`.",
+                "prompt": "Inspect Zero Values & Explicit Conversions in Code",
+                "starter_code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar items int\n\tvar discount float64\n\tvar label string\n\tvar inStock bool\n\n\tfmt.Printf(\"items=%d discount=%.1f label=%q inStock=%t\\n\", items, discount, label, inStock)\n}",
+                "steps": [
+                  "Copy the starter code into `vars.go` (or the Go Playground).",
+                  "Run it and verify the zero values printed for `items`, `discount`, `label`, and `inStock`.",
+                  "Add `price := 19` and `rate := 0.1`, then compute `finalPrice := float64(price) * (1 + rate)` and print it.",
+                  "Try removing `float64(...)` briefly to see the exact `mismatched types int and float64` compiler error, then restore it."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/f6bc3782-25bb-40d4-9c43-ce8f4f74a1cb.jpg",
+          "level_type": "lesson",
+          "order_index": 2,
+          "subtitle": "Static safety with zero surprises",
+          "title": "Variables, Types & Zero Values",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Go eliminates `while` and `do-while` keywords completely. Instead, `for` wears three hats: a classic three-part loop (`for i := 0; i < 5; i++`), a while-style condition loop (`for n < 100`), and an infinite loop (`for { ... }`). Also note: Go never wraps `if` or `for` conditions in parentheses, and the opening `{` MUST sit on the same line.",
+                    "id": "blk_4de37c6e",
+                    "type": "text"
+                  },
+                  {
+                    "content": "One keyword (`for`) handles counting loops, while loops, and infinite loops—always without parentheses.",
+                    "id": "blk_93c59cf4",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Go's minimalism motto: Why learn three loop words when `for` works FOR everything?",
+                    "id": "blk_b5505ed8",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "`for sum < 10 { sum += 2 }` acts just like a `while` loop in other languages.",
+                    "filename": null,
+                    "id": "blk_5980b9c3",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Go eliminates `while` and `do-while` keywords completely. Instead, `for` wears three hats: a classic three-part loop (`for i := 0; i < 5; i++`), a while-style condition loop (`for n < 100`), and an infinite loop (`for { ... }`). Also note: Go never wraps `if` or `for` conditions in parentheses, and the opening `{` MUST sit on the same line.",
+                "example": "`for sum < 10 { sum += 2 }` acts just like a `while` loop in other languages.",
+                "id": "u1_l3_c1",
+                "key_takeaway": "One keyword (`for`) handles counting loops, while loops, and infinite loops—always without parentheses.",
+                "mnemonic": "Go's minimalism motto: Why learn three loop words when `for` works FOR everything?",
+                "title": "for Is Go's Only Loop"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Notice how Go puts parameter types AFTER the variable name (`func add(a int, b int) int`). Even better, a Go function can return multiple values at once, wrapped in parentheses—like `func divide(a, b float64) (float64, bool)`. Callers unpack them cleanly: `res, ok := divide(10, 2)`.",
+                    "id": "blk_4178733c",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Types follow parameter names, and functions routinely return multiple values like `(result, ok)`.",
+                    "id": "blk_259704a7",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Read Go signatures left-to-right like English: `a int` = 'a is an int', `(float64, bool)` = 'returns a float64 and a bool'.",
+                    "id": "blk_8bd1b69d",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Using `_` (the blank identifier) discards an unwanted return value: `res, _ := divide(10, 2)`.",
+                    "filename": null,
+                    "id": "blk_07d6ba2c",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Notice how Go puts parameter types AFTER the variable name (`func add(a int, b int) int`). Even better, a Go function can return multiple values at once, wrapped in parentheses—like `func divide(a, b float64) (float64, bool)`. Callers unpack them cleanly: `res, ok := divide(10, 2)`.",
+                "example": "Using `_` (the blank identifier) discards an unwanted return value: `res, _ := divide(10, 2)`.",
+                "id": "u1_l3_c2",
+                "key_takeaway": "Types follow parameter names, and functions routinely return multiple values like `(result, ok)`.",
+                "mnemonic": "Read Go signatures left-to-right like English: `a int` = 'a is an int', `(float64, bool)` = 'returns a float64 and a bool'.",
+                "title": "Functions with Multiple Return Values"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "In Go, an `if` statement can start with a short initialization statement separated by a semicolon: `if rem := x % 2; rem == 0 { ... }`. The variable `rem` lives only inside that `if`/`else` block, keeping the rest of your function uncluttered.",
+                    "id": "blk_b6964f9d",
+                    "type": "text"
+                  },
+                  {
+                    "content": "`if init; condition` keeps temporary variables tightly scoped to the branch that needs them.",
+                    "id": "blk_6ecf211b",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Semicolon inside `if` = 'setup first; check second'.",
+                    "id": "blk_edbc0154",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "`if val, ok := check(n); ok { fmt.Println(val) }` keeps `val` and `ok` out of outer scope.",
+                    "filename": null,
+                    "id": "blk_8c181758",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "In Go, an `if` statement can start with a short initialization statement separated by a semicolon: `if rem := x % 2; rem == 0 { ... }`. The variable `rem` lives only inside that `if`/`else` block, keeping the rest of your function uncluttered.",
+                "example": "`if val, ok := check(n); ok { fmt.Println(val) }` keeps `val` and `ok` out of outer scope.",
+                "id": "u1_l3_c3",
+                "key_takeaway": "`if init; condition` keeps temporary variables tightly scoped to the branch that needs them.",
+                "mnemonic": "Semicolon inside `if` = 'setup first; check second'.",
+                "title": "Scoped if-Statements"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 2,
+                "explanation": "Go uses `for` without parentheses around the condition, and the opening curly brace `{` stays on the same line.",
+                "hint": "Remember: no `while` keyword, no parentheses.",
+                "id": "u1_l3_e1",
+                "media": null,
+                "misconception_note": "Writing `while` or wrapping the condition in `(...)` are the two most frequent habits carried over from C/Java/JS.",
+                "options": [
+                  "while energy > 0 { energy-- }",
+                  "for (energy > 0) { energy-- }",
+                  "for energy > 0 { energy-- }",
+                  "loop energy > 0\n{ energy-- }"
+                ],
+                "prompt": "Which of the following is valid Go syntax for looping until `energy` drops to `0`?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "(int, int)",
+                  "_"
+                ],
+                "explanation": "Multiple return types must be enclosed in parentheses `(int, int)`. Because only `q` is printed in `main()`, assigning the second return value to `_` discards it without triggering an unused-variable compile error.",
+                "hint": "Use the blank identifier so the unused remainder doesn't cause a compile error.",
+                "id": "u1_l3_e2",
+                "media": null,
+                "misconception_note": "If you named the second variable `r` and didn't print or use `r`, Go would refuse to compile due to an unused local variable.",
+                "prompt": "Complete this function that returns both the quotient and remainder of two integers:",
+                "sentence_parts": [
+                  "func divMod(a, b int) ",
+                  " {\n    return a / b, a % b\n}\nfunc main() {\n    q, ",
+                  " := divMod(17, 5)\n    fmt.Println(q)\n}"
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "(int, int)",
+                  "_",
+                  "int, int",
+                  "r",
+                  "void"
+                ]
+              },
+              {
+                "explanation": "Go's single `for` keyword cleanly expresses counted loops, condition loops, infinite loops, and flow control with `break` and `continue`.",
+                "hint": "Look at what appears between `for` and `{`.",
+                "id": "u1_l3_e3",
+                "media": null,
+                "misconception_note": "Note that `i++` in Go is a statement, not an expression, and Go has no `++i` prefix form.",
+                "pairs": [
+                  {
+                    "left": "for i := 0; i < 3; i++",
+                    "right": "Classic counted loop (0, 1, 2)"
+                  },
+                  {
+                    "left": "for attempts < 5",
+                    "right": "Condition-only loop (while-style)"
+                  },
+                  {
+                    "left": "for { ... }",
+                    "right": "Infinite loop until break or return"
+                  },
+                  {
+                    "left": "for i := 0; i < 5; i++ { if i == 2 { continue } }",
+                    "right": "Skips iteration 2 and keeps looping"
+                  }
+                ],
+                "prompt": "Match each Go `for` pattern to its behavior:",
+                "type": "match_pairs"
+              },
+              {
+                "correction": "a syntax error because Go's lexer automatically inserts a semicolon at the end of the `if` condition line",
+                "explanation": "Go automatically inserts semicolons after lines ending with identifiers, literals, or `)`—so placing `{` on a new line turns `if x > 0` into `if x > 0;` and breaks compilation.",
+                "flawed_segment": "purely a style preference that compiles identically",
+                "hint": "Think about Go's automatic semicolon insertion.",
+                "id": "u1_l3_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "In C, C++, or C#, Allman-style braces on a new line are optional; in Go, same-line opening braces are enforced by the grammar.",
+                "prompt": "Check this code claim for a subtle Go syntax rule:",
+                "statement": "In Go, putting the opening brace `{` of an `if` statement on the next line below the condition is purely a style preference that compiles identically.",
+                "type": "true_false_spot"
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 5,
+                "expected_output": "Prints labeled lines for 3 (Fizz), 5 (Buzz), 6 (Fizz), 9 (Fizz), 10 (Buzz), 12 (Fizz), and 15 (FizzBuzz).",
+                "explanation": "Combining `for`, multi-return functions, and scoped `if` initialization lets you practice all three Unit 1 control-flow primitives together.",
+                "hint": "Order the checks from most specific (`n%15 == 0`) to least specific.",
+                "id": "u1_l3_e5",
+                "instruction": "Write and test a function `classify(n int) (string, bool)` that labels multiples of 3 as \"Fizz\", multiples of 5 as \"Buzz\", multiples of both as \"FizzBuzz\", and returns a `bool` indicating whether a special label matched.",
+                "language": "go",
+                "media": null,
+                "misconception_note": "If you test `n%3 == 0` before `n%15 == 0`, then `15` matches Fizz and never reaches the FizzBuzz branch!",
+                "prompt": "Build a FizzBuzz-Style Classifier Function",
+                "starter_code": "package main\n\nimport \"fmt\"\n\nfunc classify(n int) (string, bool) {\n\t// TODO: return \"FizzBuzz\", \"Fizz\", or \"Buzz\" with true; otherwise \"\", false\n\treturn \"\", false\n}\n\nfunc main() {\n\tfor i := 1; i <= 15; i++ {\n\t\tif label, special := classify(i); special {\n\t\t\tfmt.Println(i, \"->\", label)\n\t\t}\n\t}\n}",
+                "steps": [
+                  "Start from the template below and complete `classify(n int) (string, bool)`.",
+                  "Inside `classify`, check `n%15 == 0` BEFORE checking `%3` or `%5` individually.",
+                  "In `main()`, use a `for i := 1; i <= 15; i++` loop and an `if label, special := classify(i); special { ... }` block.",
+                  "Run the program and verify that only special numbers print with their label (or print `i` in an `else` branch)."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "practice",
+          "order_index": 3,
+          "subtitle": "One loop to rule them all",
+          "title": "Control Flow & Functions Lab",
+          "xp_reward": 25
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Every rule you learned in Unit 1 serves one goal: clarity at scale. `package main` and `func main()` standardize entry points; unused import/variable errors keep code clean; zero values eliminate uninitialized memory bugs; and single-keyword `for` loops plus explicit conversions make behavior obvious at a glance.",
+                    "id": "blk_a0e08354",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Go trades hidden magic for explicit, readable, compiler-verified code.",
+                    "id": "blk_1be123c3",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Four Pillars of Unit 1: Main Entry, Static & Zero-Safe, One `for` Loop, Multi-Return Clarity.",
+                    "id": "blk_2823b98b",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Reading any Go file top-to-bottom tells you its package, exact dependencies, types, and control flow with zero hidden conversions.",
+                    "filename": null,
+                    "id": "blk_0f6f7905",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Every rule you learned in Unit 1 serves one goal: clarity at scale. `package main` and `func main()` standardize entry points; unused import/variable errors keep code clean; zero values eliminate uninitialized memory bugs; and single-keyword `for` loops plus explicit conversions make behavior obvious at a glance.",
+                "example": "Reading any Go file top-to-bottom tells you its package, exact dependencies, types, and control flow with zero hidden conversions.",
+                "id": "u1_l4_c1",
+                "key_takeaway": "Go trades hidden magic for explicit, readable, compiler-verified code.",
+                "mnemonic": "Four Pillars of Unit 1: Main Entry, Static & Zero-Safe, One `for` Loop, Multi-Return Clarity.",
+                "title": "Unit 1 Synthesis: Go's Design Philosophy"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Go's compiler errors are concise and tell you the exact line and rule broken: `imported and not used`, `declared and not used`, `syntax error: non-declaration statement outside function body` (from using `:=` at package level), or `invalid operation: mismatched types`. Knowing these four messages lets you debug 90% of beginner Go issues in seconds.",
+                    "id": "blk_683ea1b8",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Treat Go compiler messages as a pair-programming checklist rather than obstacles.",
+                    "id": "blk_e9394dae",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Read line number -> Spot the rule (Unused? Scope? Type mismatch? Brace?) -> Fix in one edit.",
+                    "id": "blk_322056a2",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Seeing `non-declaration statement outside function body` immediately tells you: change `:=` to `var`!",
+                    "filename": null,
+                    "id": "blk_0fb4065e",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Go's compiler errors are concise and tell you the exact line and rule broken: `imported and not used`, `declared and not used`, `syntax error: non-declaration statement outside function body` (from using `:=` at package level), or `invalid operation: mismatched types`. Knowing these four messages lets you debug 90% of beginner Go issues in seconds.",
+                "example": "Seeing `non-declaration statement outside function body` immediately tells you: change `:=` to `var`!",
+                "id": "u1_l4_c2",
+                "key_takeaway": "Treat Go compiler messages as a pair-programming checklist rather than obstacles.",
+                "mnemonic": "Read line number -> Spot the rule (Unused? Scope? Type mismatch? Brace?) -> Fix in one edit.",
+                "title": "Reading Compiler Errors Like a Pro"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "At package level, `var bonus int` starts at its zero value `0`. Inside `calc`, `bonus := 5` creates a NEW local variable that shadows the package-level `bonus` without modifying it! So `total` is `15`, and `main()` prints package-level `bonus`, which is still `0`.",
+                "hint": "Notice `:=` vs `=` inside `calc`.",
+                "id": "u1_l4_e1",
+                "media": null,
+                "misconception_note": "Variable shadowing with `:=` in an inner scope is a classic trap: `bonus := 5` declares a local variable instead of updating the outer `bonus = 5`.",
+                "options": [
+                  "15 5",
+                  "15 0",
+                  "10 0",
+                  "Compile error: bonus redeclared"
+                ],
+                "prompt": "What does this complete Go program output?\n```go\npackage main\nimport \"fmt\"\n\nvar bonus int\n\nfunc calc(base int) (int, int) {\n    bonus := 5\n    return base + bonus, bonus\n}\n\nfunc main() {\n    total, _ := calc(10)\n    fmt.Println(total, bonus)\n}\n```",
+                "type": "multiple_choice"
+              },
+              {
+                "explanation": "Package-level variables receive their zero values before `main()` begins, then `main()` drives the `for` loop until `limit < 2` becomes false.",
+                "hint": "Start with memory initialization before `main()` runs.",
+                "id": "u1_l4_e2",
+                "items": [
+                  "Package variable `var limit int` is initialized to 0",
+                  "Runtime enters `func main()` inside `package main`",
+                  "`for` loop condition `limit < 2` is evaluated as true",
+                  "`limit++` increments `limit` across iterations until `limit` reaches 2",
+                  "`fmt.Println(limit)` outputs 2 and the program exits"
+                ],
+                "media": null,
+                "misconception_note": "Package-level initializations always occur before `func main()` executes.",
+                "prompt": "Trace the execution order of this program from startup to final print:",
+                "type": "order_sequence"
+              },
+              {
+                "correct_answers": [
+                  "(float64, bool)",
+                  "float64"
+                ],
+                "explanation": "Returning a decimal temperature and a freezing boolean requires `(float64, bool)`, and multiplying `c` by `1.8` requires explicitly converting `c` via `float64(c)`.",
+                "hint": "Match the return signature to `return f, f <= 32`.",
+                "id": "u1_l4_e3",
+                "media": null,
+                "misconception_note": "Leaving `c * 1.8` unconverted causes a type-mismatch compile error because `c` is an `int` and `1.8` is floating-point.",
+                "prompt": "Repair this function that converts Celsius (`int`) to Fahrenheit (`float64`) and flags freezing temperatures:",
+                "sentence_parts": [
+                  "func toFahrenheit(c int) ",
+                  " {\n    f := ",
+                  "(c)*1.8 + 32\n    return f, f <= 32\n}"
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "(float64, bool)",
+                  "float64",
+                  "(int, bool)",
+                  "int",
+                  "bool"
+                ]
+              },
+              {
+                "correction": "other packages cannot access `computeSum` because its lowercase initial letter makes it unexported (package-private)",
+                "explanation": "In Go, visibility across packages is controlled solely by capitalization: `ComputeSum` is exported, whereas `computeSum` is visible only inside `mathutil`.",
+                "flawed_segment": "other packages that import `mathutil` can call `mathutil.computeSum(2, 3)` directly",
+                "hint": "Check the first letter of `computeSum`.",
+                "id": "u1_l4_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Go has no `public` or `private` keywords—case sensitivity of the first letter IS the access modifier.",
+                "prompt": "Audit this statement about exported functions and multiple returns:",
+                "statement": "If a helper function in package `mathutil` is named `computeSum(a, b int) int`, other packages that import `mathutil` can call `mathutil.computeSum(2, 3)` directly.",
+                "type": "true_false_spot"
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 6,
+                "expected_output": "After fixing all bugs, prints `Warm average: 32` (wait: `96.0 / 3 = 32.0`, so change `above := average >= threshold` or adjust `total := 99.0` to observe `Warm average: 33`!).",
+                "explanation": "Diagnosing package-scope `:=`, numeric type mismatches, casing (`Println`), and unused variables verifies full command of Unit 1.",
+                "hint": "Look at lines 5, 10, 12, and 14.",
+                "id": "u1_l4_e5",
+                "instruction": "Fix the 3 intentional Unit 1 bugs in the starter code (a package-scope `:=`, a type mismatch, and a missing exported call/unused variable), then run the program cleanly.",
+                "language": "go",
+                "media": null,
+                "misconception_note": "Notice `32.0 > 32.0` is `false`! Pay attention to boundary conditions (`>` vs `>=`) when testing your fix.",
+                "prompt": "Boss Challenge: Debug & Complete a Mini Temperature Report",
+                "starter_code": "package main\n\nimport \"fmt\"\n\nthreshold := 32.0\n\nfunc main() {\n\ttotal := 96.0\n\tcount := 3\n\tunusedTag := \"daily\"\n\n\taverage := total / count\n\tif above := average > threshold; above {\n\t\tfmt.println(\"Warm average:\", average)\n\t}\n}",
+                "steps": [
+                  "Paste the buggy starter code into `boss1.go` or the Go Playground.",
+                  "Fix Bug 1: `threshold := 32.0` at package level must use `var`.",
+                  "Fix Bug 2: `average := total / count` mixes `float64` and `int`—convert `count` with `float64(count)`.",
+                  "Fix Bug 3: Use `fmt.Println` (capital P) and handle the unused variable `unusedTag` cleanly.",
+                  "Run `go run boss1.go` and confirm it prints the average temperature and freezing status."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 4,
+          "subtitle": "Prove your foundational fluency",
+          "title": "Unit 1 Boss: Gopher Basics",
+          "xp_reward": 40
+        }
+      ],
+      "order_index": 1,
+      "title": "Go Foundations & Mental Models"
+    },
+    {
+      "building_type": "greenhouse",
+      "color_theme": "green",
+      "description": "Unlock slices, maps, structs, pointers, and Go's signature error-as-value philosophy.",
+      "learning_objectives": [
+        "Distinguish fixed arrays from dynamic slices backed by underlying arrays",
+        "Model real-world entities using structs and value vs. pointer receiver methods",
+        "Handle failures cleanly using Go's explicit (value, error) return pattern"
+      ],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "In Go, an array like [3]int has its length baked directly into its type—you can never resize it, and assigning it copies every element. A slice like []int is a lightweight 3-word header (pointer, length, capacity) acting as a flexible window over a hidden underlying array.",
+                    "id": "blk_9cd83fa8",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Use slices ([]T) almost everywhere in Go; arrays ([N]T) are rigid building blocks underneath.",
+                    "id": "blk_e60a0fc7",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "An array is a concrete brick of fixed size; a slice is a sliding camera frame looking at a row of bricks.",
+                    "id": "blk_97ea243d",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "var fixed [3]string = [3]string{\"a\", \"b\", \"c\"} cannot grow, whereas dynamic := []string{\"a\", \"b\"} can grow with append(dynamic, \"c\").",
+                    "filename": null,
+                    "id": "blk_12b0d0f9",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "In Go, an array like [3]int has its length baked directly into its type—you can never resize it, and assigning it copies every element. A slice like []int is a lightweight 3-word header (pointer, length, capacity) acting as a flexible window over a hidden underlying array.",
+                "example": "var fixed [3]string = [3]string{\"a\", \"b\", \"c\"} cannot grow, whereas dynamic := []string{\"a\", \"b\"} can grow with append(dynamic, \"c\").",
+                "id": "u2_l1_c1",
+                "key_takeaway": "Use slices ([]T) almost everywhere in Go; arrays ([N]T) are rigid building blocks underneath.",
+                "mnemonic": "An array is a concrete brick of fixed size; a slice is a sliding camera frame looking at a row of bricks.",
+                "title": "Arrays Are Fixed; Slices Are Windows"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "len(s) reports how many elements are currently visible in your slice, while cap(s) tells you how many total slots exist in the underlying array before Go must allocate a bigger one. Always assign the result of append back to your slice variable (s = append(s, x)) because if capacity runs out, Go allocates a fresh, larger array.",
+                    "id": "blk_9da9202e",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Always capture the return value of append because exceeding capacity moves your slice to a new backing array.",
+                    "id": "blk_245622a9",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Length is how many guests are seated; capacity is how many chairs exist before you have to rent a bigger dining room.",
+                    "id": "blk_d3e44dd9",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "nums := make([]int, 0, 4) starts with len=0 and cap=4, letting you append 4 items with zero reallocations.",
+                    "filename": null,
+                    "id": "blk_34ae2593",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "len(s) reports how many elements are currently visible in your slice, while cap(s) tells you how many total slots exist in the underlying array before Go must allocate a bigger one. Always assign the result of append back to your slice variable (s = append(s, x)) because if capacity runs out, Go allocates a fresh, larger array.",
+                "example": "nums := make([]int, 0, 4) starts with len=0 and cap=4, letting you append 4 items with zero reallocations.",
+                "id": "u2_l1_c2",
+                "key_takeaway": "Always capture the return value of append because exceeding capacity moves your slice to a new backing array.",
+                "mnemonic": "Length is how many guests are seated; capacity is how many chairs exist before you have to rent a bigger dining room.",
+                "title": "Length, Capacity & append"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Go's map[K]V stores unordered key-value pairs for fast O(1) average lookups. Before writing to a map, initialize it with make(map[K]V) or a map literal—writing to a nil map panics. Reading a missing key safely returns the value's zero value, so use the two-value comma-ok check to tell a missing key apart from an actual zero value.",
+                    "id": "blk_c701297d",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Initialize maps before writing, and use val, ok := m[key] to verify whether a key actually exists.",
+                    "id": "blk_645ccea2",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "A nil map is a locked notebook (lookups return blank zero values, writing tears the page); make() opens it for writing.",
+                    "id": "blk_c4cd30cc",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "scores := map[string]int{\"Ada\": 0}\npoints, ok := scores[\"Ada\"] // points == 0, ok == true",
+                    "filename": null,
+                    "id": "blk_804c7357",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Go's map[K]V stores unordered key-value pairs for fast O(1) average lookups. Before writing to a map, initialize it with make(map[K]V) or a map literal—writing to a nil map panics. Reading a missing key safely returns the value's zero value, so use the two-value comma-ok check to tell a missing key apart from an actual zero value.",
+                "example": "scores := map[string]int{\"Ada\": 0}\npoints, ok := scores[\"Ada\"] // points == 0, ok == true",
+                "id": "u2_l1_c3",
+                "key_takeaway": "Initialize maps before writing, and use val, ok := m[key] to verify whether a key actually exists.",
+                "mnemonic": "A nil map is a locked notebook (lookups return blank zero values, writing tears the page); make() opens it for writing.",
+                "title": "Maps & The Comma-Ok Idiom"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "In Go, [3]int and [4]int are distinct array types because size is part of an array's compile-time type. A slice ([]int) is a small descriptor (pointer, len, cap) that can reference backing arrays of any size.",
+                "hint": "Look closely at what lives inside the square brackets.",
+                "id": "u2_l1_e1",
+                "media": null,
+                "misconception_note": "Developers coming from Python or JavaScript often assume [3]int is just a slice with 3 initial items; in Go, omitting the number inside [] creates a slice, while putting a number creates a fixed-size array.",
+                "options": [
+                  "[3]int is stored on the heap while []int is stored in CPU registers",
+                  "An array's fixed size is part of its type, whereas a slice is a dynamic header referencing an underlying array",
+                  "[3]int is mutable and []int is read-only",
+                  "Arrays only hold primitive numbers while slices only hold structs"
+                ],
+                "prompt": "Why does Go treat [3]int and [4]int as completely different, incompatible types while []int accepts any number of ints?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "ok",
+                  "append"
+                ],
+                "explanation": "Go's comma-ok idiom (`val, ok := m[key]`) returns a boolean indicating key presence, and the built-in `append(slice, elem)` function adds elements to a slice.",
+                "hint": "Think of Go's built-in slice-growing function and boolean lookup variable.",
+                "id": "u2_l1_e2",
+                "media": null,
+                "misconception_note": "Go does not have `.push()` methods on slices because slices are built-in language primitives, not classes with methods.",
+                "prompt": "Complete the Go idioms for safe map lookup and growing a slice",
+                "sentence_parts": [
+                  "To safely check if key \"Go\" exists in a map, write: val, ",
+                  " := scores[\"Go\"], and use ",
+                  " to grow a slice dynamically."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "ok",
+                  "append",
+                  "err",
+                  "push",
+                  "exists"
+                ]
+              },
+              {
+                "explanation": "Arrays carry fixed sizes, slices wrap backing arrays dynamically, maps store unordered key-value lookups, and cap() measures total backing capacity.",
+                "hint": "Distinguish fixed brackets, empty brackets, key-value brackets, and capacity.",
+                "id": "u2_l1_e3",
+                "media": null,
+                "misconception_note": "Don't confuse len(s) (active elements) with cap(s) (total allocated slots available without reallocation).",
+                "pairs": [
+                  {
+                    "left": "[3]string",
+                    "right": "Fixed-size array copied by value"
+                  },
+                  {
+                    "left": "[]string",
+                    "right": "Dynamic slice header over a backing array"
+                  },
+                  {
+                    "left": "map[string]int",
+                    "right": "Unordered hash table of key-value pairs"
+                  },
+                  {
+                    "left": "cap(s)",
+                    "right": "Maximum elements before backing array reallocates"
+                  }
+                ],
+                "prompt": "Match each Go collection construct to its exact behavior",
+                "type": "match_pairs"
+              },
+              {
+                "correction": "safely returns the value type's zero value (while writing to a nil map panics)",
+                "explanation": "A nil map behaves like an empty map when you read from it—returning the zero value and `false` for `ok`. However, attempting to assign `m[\"k\"] = 1` on a nil map triggers a runtime panic.",
+                "flawed_segment": "causes a runtime panic",
+                "hint": "Compare reading vs. writing on an uninitialized `var m map[string]int`.",
+                "id": "u2_l1_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Many learners assume both reading and writing a nil map panic, or that neither does. Remember: read is safe (zero value), write panics until initialized with `make` or `{}`.",
+                "prompt": "Evaluate this statement about nil maps in Go",
+                "statement": "Reading a missing key from a nil map causes a runtime panic in Go.",
+                "type": "true_false_spot"
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 4,
+                "expected_output": "len=1 cap=2, len=2 cap=2, len=3 cap=4; water: 0 true | coffee: 0 false",
+                "explanation": "Seeing `cap` jump from 2 to 4 proves Go allocates a new backing array when capacity fills, and seeing `0 true` vs `0 false` proves why comma-ok is essential.",
+                "hint": "Use `go run collections.go` in your terminal.",
+                "id": "u2_l1_e5",
+                "instruction": "Run a small Go program locally (or in the Go Playground) to observe slice capacity doubling when appending and verify how a map handles an explicit zero value versus a missing key.",
+                "language": "go",
+                "media": null,
+                "misconception_note": "Forgetting to assign `s = append(s, ...)` leaves `s` pointing to the old slice header without the newly added item.",
+                "prompt": "Lab: Watch Slice Capacity Grow & Test Comma-Ok Maps",
+                "starter_code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ts := make([]int, 0, 2)\n\tfor i := 1; i <= 3; i++ {\n\t\ts = append(s, i*10)\n\t\tfmt.Printf(\"len=%d cap=%d items=%v\\n\", len(s), cap(s), s)\n\t}\n\n\tprices := map[string]int{\"water\": 0}\n\tw, okW := prices[\"water\"]\n\tc, okC := prices[\"coffee\"]\n\tfmt.Println(\"water:\", w, okW, \"| coffee:\", c, okC)\n}",
+                "steps": [
+                  "Create a file named collections.go with package main and func main().",
+                  "Initialize a slice with make([]int, 0, 2), append 3 numbers inside a for loop, and print len and cap after each append.",
+                  "Create a map prices := map[string]int{\"water\": 0}, check prices[\"water\"] and prices[\"coffee\"] using value, ok := ..., and print both results.",
+                  "Run go run collections.go and verify capacity increases from 2 to 4 on the 3rd append."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/b37890e1-bf3d-4302-9785-47beed49df0b.jpg",
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "Length, capacity, and hash lookups",
+          "title": "Slices, Arrays & Maps",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Go has no classes or inheritance; instead, it uses structs to group related fields under one custom type. Just like variables, any uninitialized struct field automatically receives its safe zero value, and capitalized field names are exported outside the package.",
+                    "id": "blk_8269a564",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Structs compose clean, strongly typed records without class hierarchies.",
+                    "id": "blk_d1c4d1d6",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "A struct is a labeled tackle box: every compartment has a fixed name, type, and safe default when empty.",
+                    "id": "blk_d68ec929",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "type Account struct {\n    Owner   string\n    Balance int\n}\na := Account{Owner: \"Maya\"} // Balance is 0",
+                    "filename": null,
+                    "id": "blk_4ab76be6",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Go has no classes or inheritance; instead, it uses structs to group related fields under one custom type. Just like variables, any uninitialized struct field automatically receives its safe zero value, and capitalized field names are exported outside the package.",
+                "example": "type Account struct {\n    Owner   string\n    Balance int\n}\na := Account{Owner: \"Maya\"} // Balance is 0",
+                "id": "u2_l2_c1",
+                "key_takeaway": "Structs compose clean, strongly typed records without class hierarchies.",
+                "mnemonic": "A struct is a labeled tackle box: every compartment has a fixed name, type, and safe default when empty.",
+                "title": "Structs: Custom Data Blueprints"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Go passes arguments by value (making a copy). To let a function modify the original data, pass a pointer instead: `&x` creates a pointer to `x`'s memory address, and `*p` dereferences the pointer to read or write the underlying value. Unlike C, Go forbids pointer arithmetic so you cannot accidentally walk off into random memory.",
+                    "id": "blk_402f546f",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Use `&` to take an address and `*` to access the value at that address, safely free of pointer arithmetic.",
+                    "id": "blk_4a9de3f8",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "`&` asks 'Where is the Address?'; `*` follows the arrow to the Star value inside.",
+                    "id": "blk_43840358",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "score := 10\nptr := &score\n*ptr = 25 // score is now 25",
+                    "filename": null,
+                    "id": "blk_1254562d",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Go passes arguments by value (making a copy). To let a function modify the original data, pass a pointer instead: `&x` creates a pointer to `x`'s memory address, and `*p` dereferences the pointer to read or write the underlying value. Unlike C, Go forbids pointer arithmetic so you cannot accidentally walk off into random memory.",
+                "example": "score := 10\nptr := &score\n*ptr = 25 // score is now 25",
+                "id": "u2_l2_c2",
+                "key_takeaway": "Use `&` to take an address and `*` to access the value at that address, safely free of pointer arithmetic.",
+                "mnemonic": "`&` asks 'Where is the Address?'; `*` follows the arrow to the Star value inside.",
+                "title": "Pointers Without the Danger"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "You attach behavior to a struct by writing a method with a receiver before the function name. A value receiver `(a Account)` works on a copy of the struct—ideal for read-only helpers—while a pointer receiver `(a *Account)` operates on the original struct so changes persist and large structs aren't copied.",
+                    "id": "blk_5965c2fe",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Choose pointer receivers (`*T`) when a method mutates the struct or the struct is large; otherwise use value receivers (`T`).",
+                    "id": "blk_a24ad790",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Value receiver = photocopy (scribbles stay on the copy); Pointer receiver = original contract (ink changes stick).",
+                    "id": "blk_6439af26",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "func (a *Account) Deposit(amt int) { a.Balance += amt }",
+                    "filename": null,
+                    "id": "blk_40ea0ff9",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "You attach behavior to a struct by writing a method with a receiver before the function name. A value receiver `(a Account)` works on a copy of the struct—ideal for read-only helpers—while a pointer receiver `(a *Account)` operates on the original struct so changes persist and large structs aren't copied.",
+                "example": "func (a *Account) Deposit(amt int) { a.Balance += amt }",
+                "id": "u2_l2_c3",
+                "key_takeaway": "Choose pointer receivers (`*T`) when a method mutates the struct or the struct is large; otherwise use value receivers (`T`).",
+                "mnemonic": "Value receiver = photocopy (scribbles stay on the copy); Pointer receiver = original contract (ink changes stick).",
+                "title": "Value vs. Pointer Receivers"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Because `(u User)` is a value receiver, Go copies the `User` struct when `Rename` is called. Changing `u.Name` only updates the temporary copy. Switching to a pointer receiver `(u *User)` mutates the caller's struct.",
+                "hint": "Check whether `u` in `(u User)` is a copy or a reference.",
+                "id": "u2_l2_e1",
+                "media": null,
+                "misconception_note": "Go automatically takes the address when calling a pointer-receiver method on an addressable variable (`user.Rename(\"Kai\")`), so the fix belongs in the method signature `(u *User)`, not the call site.",
+                "options": [
+                  "Struct fields in Go are immutable once created",
+                  "Rename uses a value receiver, so it modified a temporary copy of user instead of the original",
+                  "Methods cannot accept string parameters",
+                  "You forgot to dereference user with *user.Rename(\"Kai\")"
+                ],
+                "prompt": "You write `func (u User) Rename(name string) { u.Name = name }`, call `user.Rename(\"Kai\")`, and print `user.Name`—but it still prints the old name. Why?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "&",
+                  "*"
+                ],
+                "explanation": "`&v` yields a pointer (`*T`) holding `v`'s memory address, and `*p` dereferences pointer `p` to access the underlying `T` value.",
+                "hint": "One symbol looks like an ampersand (address), the other is an asterisk.",
+                "id": "u2_l2_e2",
+                "media": null,
+                "misconception_note": "Be careful not to confuse `*` in a type (`*User` means 'pointer to User') with `*` in an expression (`*ptr` means 'value stored at ptr'). Also, Go has no `->` operator; `.` works on both structs and struct pointers.",
+                "prompt": "Fill in Go's two core pointer operators",
+                "sentence_parts": [
+                  "Use the ",
+                  " operator to get a variable's memory address, and use ",
+                  " to read or modify the value at that address."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "&",
+                  "*",
+                  "->",
+                  "ref",
+                  "@"
+                ]
+              },
+              {
+                "explanation": "First the type and pointer-receiver method are declared, then an instance is allocated, calling the method mutates the original instance via its address, and the caller sees the updated field.",
+                "hint": "Start with type definition, then instantiation, mutation, and observation.",
+                "id": "u2_l2_e3",
+                "items": [
+                  "Define a struct type and a method with a pointer receiver (*Player)",
+                  "Instantiate a variable p := Player{Health: 100}",
+                  "Call p.TakeDamage(30) so Go passes &p to the method",
+                  "Observe p.Health is now 70 in the caller"
+                ],
+                "media": null,
+                "misconception_note": "Note that Go lets you call `p.TakeDamage(30)` directly on a value `p` even though the receiver is `*Player`—Go inserts `(&p)` automatically for addressable variables.",
+                "prompt": "Put these lifecycle steps in order to mutate a struct through a pointer",
+                "type": "order_sequence"
+              },
+              {
+                "correction": "forbid pointer arithmetic for memory safety",
+                "explanation": "By design, Go excludes pointer arithmetic (`ptr++` or `ptr + 1` won't compile). You get the performance and mutation benefits of pointers without buffer-overflow footguns.",
+                "flawed_segment": "allow pointer arithmetic like ptr++",
+                "hint": "Think about why Go sits between C and garbage-collected languages.",
+                "id": "u2_l2_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "C and C++ programmers expect pointers to double as array iterators via `ptr++`. In Go, use slices and indices for stepping through sequences.",
+                "prompt": "Spot whether this statement about Go pointers is accurate",
+                "statement": "Go pointers allow pointer arithmetic like ptr++ to step sequentially through struct fields in memory.",
+                "type": "true_false_spot"
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 4,
+                "expected_output": "After BrokenInc: 0\nAfter RealInc: 1",
+                "explanation": "Running both side by side cements the difference between mutating a copy versus mutating via a pointer receiver.",
+                "hint": "Use `Counter{}` to rely on Go's safe zero value for `Value`.",
+                "id": "u2_l2_e5",
+                "instruction": "Build a Counter struct with two methods—one value receiver and one pointer receiver—to observe firsthand why mutation requires a pointer receiver.",
+                "language": "go",
+                "media": null,
+                "misconception_note": "Avoid mixing value and pointer receivers on the same type unless you have a strong reason; Go style recommends keeping receivers consistent—if any method needs a pointer receiver, usually all methods on that struct should use one.",
+                "prompt": "Lab: Value vs. Pointer Receiver Showdown",
+                "starter_code": "package main\n\nimport \"fmt\"\n\ntype Counter struct {\n\tValue int\n}\n\nfunc (c Counter) BrokenInc() {\n\tc.Value++\n}\n\nfunc (c *Counter) RealInc() {\n\tc.Value++\n}\n\nfunc main() {\n\tc := Counter{}\n\tc.BrokenInc()\n\tfmt.Println(\"After BrokenInc:\", c.Value)\n\tc.RealInc()\n\tfmt.Println(\"After RealInc:\", c.Value)\n}",
+                "steps": [
+                  "Create methods.go with a Counter struct holding Value int.",
+                  "Add func (c Counter) BrokenInc() { c.Value++ } and func (c *Counter) RealInc() { c.Value++ }.",
+                  "In func main(), create c := Counter{Value: 0}, call c.BrokenInc(), print c.Value, then call c.RealInc() and print c.Value.",
+                  "Run go run methods.go and confirm the output shows 0 then 1."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/a1397ee9-d48a-4e95-a2a0-61748c75ef74.jpg",
+          "level_type": "lesson",
+          "order_index": 2,
+          "subtitle": "Bundling data and mutating safely",
+          "title": "Structs, Methods & Pointers",
+          "xp_reward": 25
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Go has no `try/catch` blocks. Instead, functions that can fail leverage Go's multiple return values by returning `(result, error)`—with `error` always placed last. When everything succeeds, `error` is `nil`; when something fails, the function returns the result's safe zero value alongside a descriptive error.",
+                    "id": "blk_8b087dde",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Errors flow through normal return values, forcing you to handle failure right where it happens.",
+                    "id": "blk_1e6eef28",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "No secret trapdoors (`try/catch`): every risky door hands you both a package and an inspection slip (`result, err`).",
+                    "id": "blk_34910d06",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "func Divide(a, b float64) (float64, error) {\n    if b == 0 {\n        return 0, errors.New(\"cannot divide by zero\")\n    }\n    return a / b, nil\n}",
+                    "filename": null,
+                    "id": "blk_bdb9301b",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Go has no `try/catch` blocks. Instead, functions that can fail leverage Go's multiple return values by returning `(result, error)`—with `error` always placed last. When everything succeeds, `error` is `nil`; when something fails, the function returns the result's safe zero value alongside a descriptive error.",
+                "example": "func Divide(a, b float64) (float64, error) {\n    if b == 0 {\n        return 0, errors.New(\"cannot divide by zero\")\n    }\n    return a / b, nil\n}",
+                "id": "u2_l3_c1",
+                "key_takeaway": "Errors flow through normal return values, forcing you to handle failure right where it happens.",
+                "mnemonic": "No secret trapdoors (`try/catch`): every risky door hands you both a package and an inspection slip (`result, err`).",
+                "title": "Errors Are Values, Not Exceptions"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Standard Go style checks `if err != nil` immediately after calling a fallible function, returning early so the 'happy path' stays flat and readable on the left margin. When passing an error upward, wrap it with `fmt.Errorf(\"context: %w\", err)` so callers see both where it failed and can still inspect the original error with `errors.Is`.",
+                    "id": "blk_4d845fc2",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Handle or wrap errors immediately with `if err != nil`, keeping normal execution unindented.",
+                    "id": "blk_2b89f7d8",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Check `err != nil` at the gate—fail fast, keep the happy path straight.",
+                    "id": "blk_1c662485",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "data, err := readConfig(path)\nif err != nil {\n    return nil, fmt.Errorf(\"startup failed: %w\", err)\n}",
+                    "filename": null,
+                    "id": "blk_297729ff",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Standard Go style checks `if err != nil` immediately after calling a fallible function, returning early so the 'happy path' stays flat and readable on the left margin. When passing an error upward, wrap it with `fmt.Errorf(\"context: %w\", err)` so callers see both where it failed and can still inspect the original error with `errors.Is`.",
+                "example": "data, err := readConfig(path)\nif err != nil {\n    return nil, fmt.Errorf(\"startup failed: %w\", err)\n}",
+                "id": "u2_l3_c2",
+                "key_takeaway": "Handle or wrap errors immediately with `if err != nil`, keeping normal execution unindented.",
+                "mnemonic": "Check `err != nil` at the gate—fail fast, keep the happy path straight.",
+                "title": "The `if err != nil` Guardrail & Wrapping"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 2,
+                "explanation": "Idiomatic Go returns the type's deterministic zero value (`0` for `int`, `\"\"` for `string`, `nil` for pointers/slices) alongside a non-nil `error`. Callers inspect `err != nil` before trusting the result.",
+                "hint": "Remember what uninitialized `int` variables default to in Go.",
+                "id": "u2_l3_e1",
+                "media": null,
+                "misconception_note": "Returning magic sentinel numbers like `-1` with a `nil` error hides failures and violates Go's `(value, error)` contract. Also, `int` cannot be `nil` in Go.",
+                "options": [
+                  "Return (-1, nil) and let the caller guess",
+                  "Throw an InvalidPortException",
+                  "Return (0, errors.New(\"invalid port\")) using the int zero value and a non-nil error",
+                  "Return (nil, \"invalid port\")"
+                ],
+                "prompt": "Recalling Go's multiple return values and safe zero values, what should a function `ParsePort(s string) (int, error)` return when `s` is invalid?",
+                "type": "multiple_choice"
+              },
+              {
+                "explanation": "Go's 'line of sight' style checks and returns errors immediately inside an `if err != nil` block, guaranteeing that any code below it works with a valid `user`.",
+                "hint": "Capture, guard, exit early if broken, then proceed.",
+                "id": "u2_l3_e2",
+                "items": [
+                  "Capture both return values: user, err := LoadUser(id)",
+                  "Guard immediately: if err != nil {",
+                  "Return early with context: return fmt.Errorf(\"load failed: %w\", err) }",
+                  "Use user safely on the unindented happy path"
+                ],
+                "media": null,
+                "misconception_note": "Avoid wrapping the happy path inside an `else` block after `if err != nil { return ... }`—it adds needless indentation.",
+                "prompt": "Order the idiomatic Go steps for calling a fallible function and continuing safely",
+                "type": "order_sequence"
+              },
+              {
+                "correct_answers": [
+                  "errors.New",
+                  "%w"
+                ],
+                "explanation": "`errors.New(\"message\")` builds a simple static error, while `%w` inside `fmt.Errorf` wraps an existing error so `errors.Is` and `errors.As` can still inspect the root cause.",
+                "hint": "Look at the capitalized exported function in package `errors` and the verb for 'wrap'.",
+                "id": "u2_l3_e3",
+                "media": null,
+                "misconception_note": "Using `%v` instead of `%w` converts the error into plain text, losing the underlying error identity for `errors.Is` checks.",
+                "prompt": "Complete the Go error creation and wrapping tools",
+                "sentence_parts": [
+                  "When an operation fails, create a basic error with ",
+                  " or add failure context using fmt.Errorf with the ",
+                  " formatting verb."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "errors.New",
+                  "%w",
+                  "throw",
+                  "%v",
+                  "panic"
+                ]
+              },
+              {
+                "explanation": "`nil` signals success, `errors.New` originates an error, `%w` wraps it with context, and `errors.Is` unwraps the chain to match target errors safely.",
+                "hint": "Notice which functions build errors versus inspect them.",
+                "id": "u2_l3_e4",
+                "media": null,
+                "misconception_note": "Comparing wrapped errors with `err == ErrNotFound` fails once wrapped; always use `errors.Is(err, ErrNotFound)`.",
+                "pairs": [
+                  {
+                    "left": "err == nil",
+                    "right": "Operation succeeded with no error"
+                  },
+                  {
+                    "left": "errors.New(\"bad input\")",
+                    "right": "Create a brand-new static error value"
+                  },
+                  {
+                    "left": "fmt.Errorf(\"step 2: %w\", err)",
+                    "right": "Wrap an error while preserving its root identity"
+                  },
+                  {
+                    "left": "errors.Is(err, ErrNotFound)",
+                    "right": "Test if a specific sentinel error is inside an error chain"
+                  }
+                ],
+                "prompt": "Match each Go error handling expression to its purpose",
+                "type": "match_pairs"
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 5,
+                "expected_output": "10.0 / 2.0 = 5.0\nError: division by zero\n7.5 / 2.5 = 3.0",
+                "explanation": "Practicing `for range` over a struct slice with an immediate `if err != nil` guard builds muscle memory for everyday idiomatic Go.",
+                "hint": "Notice how `:=` inside the loop re-declares `res, err` cleanly on every iteration.",
+                "id": "u2_l3_e5",
+                "instruction": "Combine Unit 1's `for` loop and multiple returns with Unit 2's structs, slices, and explicit errors by running a batch of division tests.",
+                "language": "go",
+                "media": null,
+                "misconception_note": "Notice `continue` inside `if err != nil` skips the success print cleanly without needing an `else` branch.",
+                "prompt": "Practice Drill: Build & Loop Over a Safe Divider",
+                "starter_code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\ntype TestCase struct {\n\tA, B float64\n}\n\nfunc SafeDivide(a, b float64) (float64, error) {\n\tif b == 0 {\n\t\treturn 0, errors.New(\"division by zero\")\n\t}\n\treturn a / b, nil\n}\n\nfunc main() {\n\tcases := []TestCase{{10, 2}, {9, 0}, {7.5, 2.5}}\n\tfor _, tc := range cases {\n\t\tres, err := SafeDivide(tc.A, tc.B)\n\t\tif err != nil {\n\t\t\tfmt.Println(\"Error:\", err)\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Printf(\"%.1f / %.1f = %.1f\\n\", tc.A, tc.B, res)\n\t}\n}",
+                "steps": [
+                  "Create divide_drill.go defining a TestCase struct with A, B float64.",
+                  "Implement SafeDivide(a, b float64) (float64, error) returning an error if b == 0.",
+                  "Create a slice of 3 TestCases (including one with B: 0) and iterate over it using a for range loop.",
+                  "Inside the loop, check if err != nil to print either the error or the quotient, then run go run divide_drill.go."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "practice",
+          "order_index": 3,
+          "subtitle": "No hidden exceptions allowed",
+          "title": "Error-First Coding Drills",
+          "xp_reward": 30
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Resilient Go programs combine clear data structures with honest control flow: use slices for dynamic lists, initialize maps before writing, model domain entities with structs (capitalizing fields you need to export), attach pointer receivers when mutating state, and surface every failure explicitly via `(value, error)` returns.",
+                    "id": "blk_80b44ac9",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Explicit initialization, deliberate pointer receivers, and checked error returns prevent entire classes of silent bugs.",
+                    "id": "blk_fd6b74be",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Make maps, Point to mutate, Check err before you celebrate.",
+                    "id": "blk_a46f0bee",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "func (s *Store) Sell(item string) error {\n    qty, ok := s.Stock[item]\n    if !ok || qty == 0 { return errors.New(\"out of stock\") }\n    s.Stock[item] = qty - 1\n    return nil\n}",
+                    "filename": null,
+                    "id": "blk_a681cae5",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Resilient Go programs combine clear data structures with honest control flow: use slices for dynamic lists, initialize maps before writing, model domain entities with structs (capitalizing fields you need to export), attach pointer receivers when mutating state, and surface every failure explicitly via `(value, error)` returns.",
+                "example": "func (s *Store) Sell(item string) error {\n    qty, ok := s.Stock[item]\n    if !ok || qty == 0 { return errors.New(\"out of stock\") }\n    s.Stock[item] = qty - 1\n    return nil\n}",
+                "id": "u2_l4_c1",
+                "key_takeaway": "Explicit initialization, deliberate pointer receivers, and checked error returns prevent entire classes of silent bugs.",
+                "mnemonic": "Make maps, Point to mutate, Check err before you celebrate.",
+                "title": "The Gopher Architecture Checklist"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 2,
+                "explanation": "Combining Unit 1's zero-value rule with Unit 2's map rule: `c := Cache{}` sets `c.items` to `nil` (the zero value of a map). Reading `c.items[\"lang\"]` is safe, but writing to a `nil` map panics until initialized with `make(map[string]string)`.",
+                "hint": "Recall what zero value an uninitialized map field starts with inside a struct.",
+                "id": "u2_l4_e1",
+                "media": null,
+                "misconception_note": "Struct zero values are ready to use for primitives (`0`, `false`, `\"\"`) and even appending to a `nil` slice works, which tricks learners into thinking `nil` maps also auto-allocate on write. They don't!",
+                "options": [
+                  "It succeeds because Go structs automatically call make() on map fields",
+                  "It fails to compile because items is lowercase",
+                  "It panics at runtime because the zero value of a map field is nil, and writing to a nil map panics",
+                  "It silently drops the key without error"
+                ],
+                "prompt": "A developer defines `type Cache struct { items map[string]string }`, instantiates `c := Cache{}`, and runs `c.items[\"lang\"] = \"Go\"`. What happens and why?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "pointer",
+                  "error"
+                ],
+                "explanation": "A pointer receiver `(s *Struct)` lets the method persist mutations to the caller's struct, and returning `error` last obeys Go's explicit error-handling convention.",
+                "hint": "Think about mutating state and reporting failure.",
+                "id": "u2_l4_e2",
+                "media": null,
+                "misconception_note": "Putting `error` first or returning a boolean instead of an `error` forces callers to guess what actually went wrong.",
+                "prompt": "Complete the rule for designing a fallible mutating method in Go",
+                "sentence_parts": [
+                  "In a Go method that modifies a struct field and can fail, use a ",
+                  " receiver and return an ",
+                  " as the final return value."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "pointer",
+                  "error",
+                  "value",
+                  "exception",
+                  "bool"
+                ]
+              },
+              {
+                "correction": "mutates the shared underlying array seen by the caller",
+                "explanation": "Passing a slice copies only the tiny 3-word slice header (pointer, len, cap). Both the caller's header and the function's copy still point to the exact same underlying array, so `s[0] = 99` changes what the caller sees!",
+                "flawed_segment": "never affects the caller's slice",
+                "hint": "Remember what a slice actually holds in its 3-word header.",
+                "id": "u2_l4_e3",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Arrays (`[3]int`) copy all elements when passed by value; slices (`[]int`) copy only the header, so element writes are shared—though `append` inside the function won't update the caller's `len` unless returned or passed via `*[]int`.",
+                "prompt": "Evaluate this statement about passing slices to functions",
+                "statement": "Passing a slice into a Go function copies all its elements, so modifying s[0] inside the function never affects the caller's slice.",
+                "type": "true_false_spot"
+              },
+              {
+                "explanation": "Connecting runtime symptoms to Go's core rules—nil maps, value-vs-pointer receivers, checked errors, and exported capitalization—makes debugging fast and systematic.",
+                "hint": "Link each failure mode to the Go rule from Unit 1 or Unit 2.",
+                "id": "u2_l4_e4",
+                "media": null,
+                "misconception_note": "Notice how Unit 1's capitalization rule (`Balance` vs `balance`) also affects struct fields—especially when external packages or JSON encoders inspect your structs.",
+                "pairs": [
+                  {
+                    "left": "panic: assignment to entry in nil map",
+                    "right": "Wrote to a map declared with var without make() or {}"
+                  },
+                  {
+                    "left": "Struct field changes disappear after method returns",
+                    "right": "Method used a value receiver instead of a pointer receiver"
+                  },
+                  {
+                    "left": "Program silently processes 0 instead of failing",
+                    "right": "Caller ignored or skipped checking if err != nil"
+                  },
+                  {
+                    "left": "Other packages cannot access struct field 'balance'",
+                    "right": "Field starts with a lowercase letter so it is unexported"
+                  }
+                ],
+                "prompt": "Diagnose each Go bug by matching the symptom to its root cause",
+                "type": "match_pairs"
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 6,
+                "expected_output": "Sold 2 gopher_mug(s). Remaining: 1\nOrder failed: only 1 gopher_mug left, cannot sell 2",
+                "explanation": "You just wrote idiomatic production-style Go: constructor initialization prevents nil map panics, pointer receivers persist updates, comma-ok distinguishes missing items, and explicit errors protect invariants.",
+                "hint": "Run `go run inventory.go` and trace how `inv.Stock[\"gopher_mug\"]` stays at 1 after the failed second order.",
+                "id": "u2_l4_e5",
+                "instruction": "Bring everything together by running a mini Inventory system that uses an exported struct, an initialized map, a pointer-receiver `Sell` method, comma-ok lookup, explicit type conversion or checks, and error handling.",
+                "language": "go",
+                "media": null,
+                "misconception_note": "Notice `NewInventory()` returns `*Inventory` so callers immediately get a ready-to-use pointer with an initialized map—a classic Go constructor pattern.",
+                "prompt": "Boss Challenge: Resilient Inventory Manager",
+                "starter_code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\ntype Inventory struct {\n\tStock map[string]int\n}\n\nfunc NewInventory() *Inventory {\n\treturn &Inventory{Stock: make(map[string]int)}\n}\n\nfunc (inv *Inventory) Sell(item string, qty int) error {\n\tif qty <= 0 {\n\t\treturn errors.New(\"quantity must be positive\")\n\t}\n\tavail, ok := inv.Stock[item]\n\tif !ok {\n\t\treturn fmt.Errorf(\"unknown item: %s\", item)\n\t}\n\tif avail < qty {\n\t\treturn fmt.Errorf(\"only %d %s left, cannot sell %d\", avail, item, qty)\n\t}\n\tinv.Stock[item] -= qty\n\treturn nil\n}\n\nfunc main() {\n\tinv := NewInventory()\n\tinv.Stock[\"gopher_mug\"] = 3\n\n\torders := []int{2, 2}\n\tfor _, qty := range orders {\n\t\tif err := inv.Sell(\"gopher_mug\", qty); err != nil {\n\t\t\tfmt.Println(\"Order failed:\", err)\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Printf(\"Sold %d gopher_mug(s). Remaining: %d\\n\", qty, inv.Stock[\"gopher_mug\"])\n\t}\n}",
+                "steps": [
+                  "Create inventory.go with package main and an Inventory struct containing Stock map[string]int.",
+                  "Write func NewInventory() *Inventory that initializes Stock with make(map[string]int) and returns &Inventory{Stock: ...}.",
+                  "Add func (inv *Inventory) Sell(item string, qty int) error that returns explicit errors if qty <= 0, the item isn't in Stock (comma-ok), or stock is too low, and otherwise decrements inv.Stock[item].",
+                  "In func main(), stock 3 \"gopher_mugs\", try selling 2 (succeeds) and then 2 more (fails gracefully), printing the error and final stock count."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 4,
+          "subtitle": "Build resilient Go structures",
+          "title": "Unit 2 Boss: Data & Reliability",
+          "xp_reward": 50
+        }
+      ],
+      "order_index": 2,
+      "title": "Data Structures & Explicit Errors"
+    },
+    {
+      "building_type": "pagoda",
+      "color_theme": "purple",
+      "description": "Design decoupled software with implicit interfaces and coordinate concurrent tasks using goroutines and channels.",
+      "learning_objectives": [
+        "Design small, implicit interfaces that decouple behavior from concrete structs",
+        "Launch lightweight goroutines and synchronize work safely with channels",
+        "Organize reusable code with Go modules and write table-driven tests"
+      ],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "In Go, an interface defines a set of method signatures without naming any concrete struct. A struct satisfies an interface automatically simply by implementing all of its methods—no `implements` keyword is required.",
+                    "id": "blk_9187f6fd",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Interfaces are satisfied implicitly: if a type has the required methods, it fits the interface.",
+                    "id": "blk_245dac67",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "If it walks like a duck and quacks like a duck, Go's compiler treats it as a Duck.",
+                    "id": "blk_08dc73e0",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Defining `type Speaker interface { Speak() string }` means both `Dog` and `Robot` structs automatically count as `Speaker`s as long as each defines `func (d Dog) Speak() string` and `func (r Robot) Speak() string`.",
+                    "filename": null,
+                    "id": "blk_ccd267e6",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "In Go, an interface defines a set of method signatures without naming any concrete struct. A struct satisfies an interface automatically simply by implementing all of its methods—no `implements` keyword is required.",
+                "example": "Defining `type Speaker interface { Speak() string }` means both `Dog` and `Robot` structs automatically count as `Speaker`s as long as each defines `func (d Dog) Speak() string` and `func (r Robot) Speak() string`.",
+                "id": "u3_l1_c1",
+                "key_takeaway": "Interfaces are satisfied implicitly: if a type has the required methods, it fits the interface.",
+                "mnemonic": "If it walks like a duck and quacks like a duck, Go's compiler treats it as a Duck.",
+                "title": "Duck Typing with Compile-Time Safety"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Go favors tiny interfaces—often just one or two methods—defined by the consumer package rather than the producer. Accepting an interface parameter lets a function work with real databases in production and lightweight fake structs in tests.",
+                    "id": "blk_d4e719f1",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Keep interfaces small so any concrete type can easily satisfy them without coupling.",
+                    "id": "blk_dca793bd",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Accept interfaces, return structs.",
+                    "id": "blk_f42ba008",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "The standard library's `io.Reader` has only one method: `Read(p []byte) (n int, err error)`. Because it is so small, files, network sockets, and in-memory buffers all work with the exact same `io.ReadAll` function.",
+                    "filename": null,
+                    "id": "blk_cefabe80",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Go favors tiny interfaces—often just one or two methods—defined by the consumer package rather than the producer. Accepting an interface parameter lets a function work with real databases in production and lightweight fake structs in tests.",
+                "example": "The standard library's `io.Reader` has only one method: `Read(p []byte) (n int, err error)`. Because it is so small, files, network sockets, and in-memory buffers all work with the exact same `io.ReadAll` function.",
+                "id": "u3_l1_c2",
+                "key_takeaway": "Keep interfaces small so any concrete type can easily satisfy them without coupling.",
+                "mnemonic": "Accept interfaces, return structs.",
+                "title": "Small Interfaces & Decoupled Design"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Remember pointer vs. value receivers: if a method uses a pointer receiver `*T`, only `*T` (a pointer) satisfies the interface, whereas a value `T` does not. When you hold an interface value and need the concrete type back, use the comma-ok type assertion `v, ok := x.(ConcreteType)`.",
+                    "id": "blk_46f7ae22",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Pointer-receiver methods require passing a pointer `&val` to satisfy an interface, and comma-ok assertions safely inspect the underlying type.",
+                    "id": "blk_3b2fef44",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Pointer receiver needs `&` at the door; comma-ok checks what's inside safely.",
+                    "id": "blk_76827c77",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "If `func (c *Counter) Inc()` uses a pointer receiver, passing `&Counter{}` satisfies an `Incrementer` interface, while passing `Counter{}` by value fails at compile time.",
+                    "filename": null,
+                    "id": "blk_67591c85",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Remember pointer vs. value receivers: if a method uses a pointer receiver `*T`, only `*T` (a pointer) satisfies the interface, whereas a value `T` does not. When you hold an interface value and need the concrete type back, use the comma-ok type assertion `v, ok := x.(ConcreteType)`.",
+                "example": "If `func (c *Counter) Inc()` uses a pointer receiver, passing `&Counter{}` satisfies an `Incrementer` interface, while passing `Counter{}` by value fails at compile time.",
+                "id": "u3_l1_c3",
+                "key_takeaway": "Pointer-receiver methods require passing a pointer `&val` to satisfy an interface, and comma-ok assertions safely inspect the underlying type.",
+                "mnemonic": "Pointer receiver needs `&` at the door; comma-ok checks what's inside safely.",
+                "title": "Method Sets & Type Assertions"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Go interfaces are satisfied implicitly. As soon as `FileLogger` has every method defined in `Logger` with matching parameter and return types, the compiler recognizes it as a `Logger`.",
+                "hint": "Go avoids explicit inheritance ceremonies between types and interfaces.",
+                "id": "u3_l1_e1",
+                "media": null,
+                "misconception_note": "Developers coming from Java or C# often look for an `implements` keyword, which does not exist in Go.",
+                "options": [
+                  "Write `type FileLogger struct implements Logger`",
+                  "Simply implement all method signatures listed in `Logger`",
+                  "Embed `Logger` directly inside `FileLogger`",
+                  "Register `FileLogger` with `reflect.Implement(Logger)`"
+                ],
+                "prompt": "How does a struct `FileLogger` declare that it satisfies an interface `Logger` in Go?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "accept",
+                  "structs",
+                  "ok"
+                ],
+                "explanation": "Accepting interfaces keeps callers decoupled from specific implementations, returning concrete structs avoids premature abstraction, and the comma-ok type assertion prevents a runtime panic if the concrete type doesn't match.",
+                "hint": "Recall the classic Go proverb and the comma-ok idiom from maps.",
+                "id": "u3_l1_e2",
+                "media": null,
+                "misconception_note": "Using `val := iface.(MyType)` without `, ok` compiles, but panics at runtime if the dynamic type differs.",
+                "prompt": "Complete the idiom for designing flexible Go APIs and safely checking an interface's concrete type.",
+                "sentence_parts": [
+                  "In Go, good functions ",
+                  " interfaces and return ",
+                  ", and you can safely extract a concrete type using `val, ",
+                  " := iface.(MyType)`."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "accept",
+                  "structs",
+                  "ok",
+                  "inherit",
+                  "pointers",
+                  "err"
+                ]
+              },
+              {
+                "correction": "will fail to compile unless you pass a pointer `&Buffer{}`",
+                "explanation": "A value `Buffer{}` is not addressable inside an interface copy, so its method set does not include pointer-receiver methods. You must pass `&Buffer{}` so the pointer satisfies `io.Writer`.",
+                "flawed_segment": "will compile cleanly",
+                "hint": "Think about whether a value copy has pointer-receiver methods in its method set.",
+                "id": "u3_l1_e3",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Go automatically takes `&x` when you call `b.Write(...)` directly on an addressable variable, which tricks learners into thinking `Buffer{}` satisfies the interface too.",
+                "prompt": "Evaluate this claim about pointer receivers and interfaces.",
+                "statement": "If `func (b *Buffer) Write(p []byte) (int, error)` has a pointer receiver, passing a non-pointer value `Buffer{}` to a function expecting `io.Writer` will compile cleanly.",
+                "type": "true_false_spot"
+              },
+              {
+                "explanation": "Defining the tiny interface near the consumer (`SendReceipt`), updating the parameter, implementing the method on concrete structs, and injecting the right implementation at call sites is the idiomatic Go workflow.",
+                "hint": "Start by defining the behavior the consumer needs.",
+                "id": "u3_l1_e4",
+                "items": [
+                  "Define a small `Notifier` interface with `Notify(msg string) error` in the billing package",
+                  "Change `SendReceipt` to accept `n Notifier` as a parameter",
+                  "Implement `Notify(msg string) error` on both `EmailClient` and `FakeNotifier` structs",
+                  "Pass `&EmailClient{}` in `main()` and `&FakeNotifier{}` in tests"
+                ],
+                "media": null,
+                "misconception_note": "Many beginners define giant interfaces upfront in the concrete struct's package instead of small consumer-driven interfaces.",
+                "prompt": "Order the steps to decouple a `SendReceipt` function from a real email server using a Go interface.",
+                "type": "order_sequence"
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 5,
+                "expected_output": "Area: 12.00\nArea: 28.27",
+                "explanation": "Writing `Rectangle` and `Circle` without any `implements` keyword makes Go's implicit interface satisfaction click immediately.",
+                "hint": "For `Circle`, `Area()` returns `math.Pi * c.Radius * c.Radius`.",
+                "id": "u3_l1_e5",
+                "instruction": "Create a small Go program with an `AreaCalculator` interface (method `Area() float64`) and two concrete structs (`Rectangle` and `Circle`) that satisfy it implicitly. Write a helper function `PrintArea(a AreaCalculator)` and call it with both shapes.",
+                "language": "go",
+                "media": null,
+                "misconception_note": "Make sure the method name, parameter list, and return type (`float64`) match the interface signature identically—even a mismatched return type breaks satisfaction.",
+                "prompt": "Build a Polymorphic `Shape` Interface",
+                "starter_code": "package main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n)\n\n// 1. Define AreaCalculator interface\n\n// 2. Define Rectangle and Circle structs + Area() methods\n\nfunc main() {\n\t// 3. Pass both to PrintArea\n\t_ = fmt.Println\n\t_ = math.Pi\n}\n",
+                "steps": [
+                  "Define `type AreaCalculator interface { Area() float64 }`.",
+                  "Create `Rectangle{Width, Height float64}` and `Circle{Radius float64}` with value-receiver `Area() float64` methods.",
+                  "Write `func PrintArea(s AreaCalculator)` using `fmt.Printf(\"Area: %.2f\\n\", s.Area())`.",
+                  "Run `go run main.go` and verify both shapes print their areas through the same function."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "Behavior over inheritance",
+          "title": "Implicit Interfaces",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Prefixing any function call with the `go` keyword launches it as a goroutine—a lightweight execution thread managed by the Go runtime. Because a goroutine starts with only a couple kilobytes of stack, a single Go program can easily run tens of thousands concurrently.",
+                    "id": "blk_090d2d8b",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Use `go myFunc()` to run a function concurrently without blocking the caller.",
+                    "id": "blk_c94928d9",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "`go` means 'Go run this in the background while I keep moving.'",
+                    "id": "blk_fc6c9553",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Calling `go fetchPrice(\"BTC\")` and `go fetchPrice(\"ETH\")` starts both network requests concurrently instead of waiting for the first to finish before starting the second.",
+                    "filename": null,
+                    "id": "blk_4e2cbb6d",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Prefixing any function call with the `go` keyword launches it as a goroutine—a lightweight execution thread managed by the Go runtime. Because a goroutine starts with only a couple kilobytes of stack, a single Go program can easily run tens of thousands concurrently.",
+                "example": "Calling `go fetchPrice(\"BTC\")` and `go fetchPrice(\"ETH\")` starts both network requests concurrently instead of waiting for the first to finish before starting the second.",
+                "id": "u3_l2_c1",
+                "key_takeaway": "Use `go myFunc()` to run a function concurrently without blocking the caller.",
+                "mnemonic": "`go` means 'Go run this in the background while I keep moving.'",
+                "title": "Goroutines: Lightweight Concurrent Execution"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "A channel (`chan T`) is a typed conduit created with `make(chan T)` that lets goroutines send (`ch <- val`) and receive (`val := <-ch`) values safely without manual locks. By default, channels are unbuffered: a send blocks until another goroutine receives, synchronizing both sides.",
+                    "id": "blk_36efa79e",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Channels synchronize goroutines and transfer ownership of data safely.",
+                    "id": "blk_b50976dd",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "The arrow `<-` always points in the direction data flows: `ch <- v` pushes into `ch`; `v := <-ch` pulls out of `ch`.",
+                    "id": "blk_c1cf650c",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A worker goroutine computes `sum` and sends `results <- sum`, while `main()` waits at `total := <-results` until the answer arrives—so `main` never exits too early.",
+                    "filename": null,
+                    "id": "blk_0128e063",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "A channel (`chan T`) is a typed conduit created with `make(chan T)` that lets goroutines send (`ch <- val`) and receive (`val := <-ch`) values safely without manual locks. By default, channels are unbuffered: a send blocks until another goroutine receives, synchronizing both sides.",
+                "example": "A worker goroutine computes `sum` and sends `results <- sum`, while `main()` waits at `total := <-results` until the answer arrives—so `main` never exits too early.",
+                "id": "u3_l2_c2",
+                "key_takeaway": "Channels synchronize goroutines and transfer ownership of data safely.",
+                "mnemonic": "The arrow `<-` always points in the direction data flows: `ch <- v` pushes into `ch`; `v := <-ch` pulls out of `ch`.",
+                "title": "Channels: Safe Pipes Between Goroutines"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Buffered channels `make(chan T, capacity)` accept sends without blocking until the buffer fills up. When the sender is done producing values, it calls `close(ch)` so receivers using `for val := range ch` exit cleanly; meanwhile, `select` lets a goroutine wait on whichever channel is ready first.",
+                    "id": "blk_4c785f20",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Only the sender should `close` a channel, and `select` multiplexes multiple channel operations cleanly.",
+                    "id": "blk_4d991134",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Sender closes the shop; `range` sweeps until empty; `select` picks whichever door opens first.",
+                    "id": "blk_989193a2",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Using `select` with a data channel and `time.After(2 * time.Second)` lets you abort a slow request cleanly with a timeout.",
+                    "filename": null,
+                    "id": "blk_2bc17bd3",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Buffered channels `make(chan T, capacity)` accept sends without blocking until the buffer fills up. When the sender is done producing values, it calls `close(ch)` so receivers using `for val := range ch` exit cleanly; meanwhile, `select` lets a goroutine wait on whichever channel is ready first.",
+                "example": "Using `select` with a data channel and `time.After(2 * time.Second)` lets you abort a slow request cleanly with a timeout.",
+                "id": "u3_l2_c3",
+                "key_takeaway": "Only the sender should `close` a channel, and `select` multiplexes multiple channel operations cleanly.",
+                "mnemonic": "Sender closes the shop; `range` sweeps until empty; `select` picks whichever door opens first.",
+                "title": "Buffered Channels, Closing & `select`"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "When `main()` returns, the entire Go process terminates immediately, killing any still-running goroutines. You must synchronize completion with a channel or `sync.WaitGroup`.",
+                "hint": "Think about who owns the lifetime of the process.",
+                "id": "u3_l2_e1",
+                "media": null,
+                "misconception_note": "Learners often expect the runtime to wait for background goroutines automatically, leading to programs that mysteriously print nothing.",
+                "options": [
+                  "Go automatically waits for all goroutines before exiting",
+                  "The program exits immediately, terminating the goroutine before it may finish",
+                  "The compiler refuses to build `main()` without a `join()` call",
+                  "The goroutine blocks `main()` until `printMessage()` returns"
+                ],
+                "prompt": "What happens if `main()` launches `go printMessage()` and immediately reaches the end of `main()` without waiting on a channel or `sync.WaitGroup`?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "make",
+                  "<-",
+                  "<-"
+                ],
+                "explanation": "Channels must be initialized with `make(chan T)` (a zero-value `nil` channel blocks forever). The `<-` operator always points left: `ch <- val` sends into `ch`, and `<-ch` receives from `ch`.",
+                "hint": "Remember which built-in function initializes slices, maps, and channels.",
+                "id": "u3_l2_e2",
+                "media": null,
+                "misconception_note": "Using `var ch chan string` without `make` creates a `nil` channel that deadlocks on send or receive.",
+                "prompt": "Complete the code to create an unbuffered string channel, send a message, and receive it.",
+                "sentence_parts": [
+                  "`ch := ",
+                  "(chan string)` launches a pipe; inside a goroutine run `ch ",
+                  " \"ping\"`, and in `main` receive it with `msg := ",
+                  "ch`."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "make",
+                  "new",
+                  "<-",
+                  "->",
+                  "<-",
+                  ":="
+                ]
+              },
+              {
+                "explanation": "Understanding unbuffered synchronization, buffered capacity, sender-side closing, and `select` multiplexing covers 90% of day-to-day Go concurrency.",
+                "hint": "Distinguish hand-to-hand handoff from queue capacity.",
+                "id": "u3_l2_e3",
+                "media": null,
+                "misconception_note": "Never call `close(ch)` from the receiver side—sending on a closed channel triggers a runtime panic.",
+                "pairs": [
+                  {
+                    "left": "`make(chan int)`",
+                    "right": "Unbuffered channel where send and receive synchronize hand-to-hand"
+                  },
+                  {
+                    "left": "`make(chan int, 5)`",
+                    "right": "Buffered channel holding up to 5 items before a send blocks"
+                  },
+                  {
+                    "left": "`close(ch)`",
+                    "right": "Signals to `range ch` receivers that no more values will be sent"
+                  },
+                  {
+                    "left": "`select { case ... }`",
+                    "right": "Waits on multiple channel operations and runs the first ready case"
+                  }
+                ],
+                "prompt": "Match each Go concurrency primitive to its behavior.",
+                "type": "match_pairs"
+              },
+              {
+                "explanation": "An unbuffered channel guarantees the receiver (`main`) waits until the sender (`worker`) delivers the signal, ensuring the work finishes before `main` proceeds.",
+                "hint": "Initialize the channel before launching the goroutine.",
+                "id": "u3_l2_e4",
+                "items": [
+                  "`main` creates `done := make(chan bool)`",
+                  "`main` launches `go worker(done)`",
+                  "`main` blocks at `<-done` waiting for a signal",
+                  "`worker` finishes its task and executes `done <- true`",
+                  "Both goroutines synchronize and `main` resumes"
+                ],
+                "media": null,
+                "misconception_note": "Sending `done <- true` on an unbuffered channel inside `main` without another goroutine receiving causes an immediate deadlock panic.",
+                "prompt": "Order what happens during a deadlock-free unbuffered channel handoff.",
+                "type": "order_sequence"
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 5,
+                "expected_output": "Task A finished\nTask B finished",
+                "explanation": "Watching two 50ms tasks finish concurrently in ~50ms total while cleanly synchronizing via `results` makes goroutine scheduling and channel handoffs tangible.",
+                "hint": "Call `go task(\"Task A\", results)` and `go task(\"Task B\", results)`, then print `<-results` twice.",
+                "id": "u3_l2_e5",
+                "instruction": "Launch two goroutines that each square a slice of numbers or compute a greeting after a short `time.Sleep`, send their string results into a shared channel, and receive both results in `main()` before printing.",
+                "language": "go",
+                "media": null,
+                "misconception_note": "Receiving only once from `results` would drop the second goroutine's result before it completes.",
+                "prompt": "Run Concurrent Tasks & Collect Results via a Channel",
+                "starter_code": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc task(name string, out chan<- string) {\n\ttime.Sleep(50 * time.Millisecond)\n\tout <- fmt.Sprintf(\"%s finished\", name)\n}\n\nfunc main() {\n\t// 1. Create channel\n\t// 2. Launch 2 goroutines\n\t// 3. Receive and print both results\n}\n",
+                "steps": [
+                  "Create `results := make(chan string)` in `main()`.",
+                  "Launch two goroutines with `go` that sleep briefly (`50 * time.Millisecond`) and send a formatted message into `results`.",
+                  "Receive twice in `main()` using `fmt.Println(<-results)`.",
+                  "Run `go run main.go` and confirm both messages print in ~50ms total rather than ~100ms."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/d1587bff-f7e6-4cc9-aa60-4e79217c0b9d.jpg",
+          "level_type": "lesson",
+          "order_index": 2,
+          "subtitle": "Share memory by communicating",
+          "title": "Goroutines & Channels",
+          "xp_reward": 25
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Instead of spawning a million goroutines at once, a worker pool spawns a fixed number of worker goroutines that all read from a shared `jobs` channel and write to a `results` channel. A `sync.WaitGroup` tracks how many workers are active so a coordinator can safely close `results` once every worker finishes.",
+                    "id": "blk_72baf13b",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Worker pools bound concurrency with a fixed pool of goroutines reading from one `jobs` channel.",
+                    "id": "blk_4f53547e",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Add before `go`, `Done` with `defer`, `Wait` before closing `results`.",
+                    "id": "blk_eeb1adf3",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Three image-resizer goroutines pull 50 filenames off a `jobs` channel; each calls `defer wg.Done()`, and when `wg.Wait()` unblocks, `close(results)` ends the collector loop.",
+                    "filename": null,
+                    "id": "blk_7546653b",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Instead of spawning a million goroutines at once, a worker pool spawns a fixed number of worker goroutines that all read from a shared `jobs` channel and write to a `results` channel. A `sync.WaitGroup` tracks how many workers are active so a coordinator can safely close `results` once every worker finishes.",
+                "example": "Three image-resizer goroutines pull 50 filenames off a `jobs` channel; each calls `defer wg.Done()`, and when `wg.Wait()` unblocks, `close(results)` ends the collector loop.",
+                "id": "u3_l3_c1",
+                "key_takeaway": "Worker pools bound concurrency with a fixed pool of goroutines reading from one `jobs` channel.",
+                "mnemonic": "Add before `go`, `Done` with `defer`, `Wait` before closing `results`.",
+                "title": "The Worker Pool Pattern"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Modern Go organizes projects using modules defined by a `go.mod` file created with `go mod init <module-path>`. Inside a module, packages group cohesive files by directory, and remembering Go's visibility rule—Capitalized names are exported, lowercase names stay private—keeps package boundaries clean.",
+                    "id": "blk_ec02a3cd",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Initialize every project with `go mod init` and expose only capitalized APIs across packages.",
+                    "id": "blk_03ec7eb8",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Module at the root (`go.mod`), folders for packages, Capitals for public.",
+                    "id": "blk_4208cabb",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Running `go mod init example.com/workerpool` lets `main.go` import your internal `pool` package as `\"example.com/workerpool/pool\"` and call `pool.Run(...)`.",
+                    "filename": null,
+                    "id": "blk_5802716b",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Modern Go organizes projects using modules defined by a `go.mod` file created with `go mod init <module-path>`. Inside a module, packages group cohesive files by directory, and remembering Go's visibility rule—Capitalized names are exported, lowercase names stay private—keeps package boundaries clean.",
+                "example": "Running `go mod init example.com/workerpool` lets `main.go` import your internal `pool` package as `\"example.com/workerpool/pool\"` and call `pool.Run(...)`.",
+                "id": "u3_l3_c2",
+                "key_takeaway": "Initialize every project with `go mod init` and expose only capitalized APIs across packages.",
+                "mnemonic": "Module at the root (`go.mod`), folders for packages, Capitals for public.",
+                "title": "Go Modules & Clean Package Layout"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Go's built-in `testing` package lives in `*_test.go` files and runs with `go test ./...`. Instead of copy-pasting test functions, Go developers store a slice of test-case structs and loop over them using `t.Run(tc.name, func(t *testing.T) { ... })`—reusing slices, structs, and `if err != nil` checks you mastered earlier.",
+                    "id": "blk_8b5f27a3",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Table-driven tests combine a slice of struct cases with `t.Run` for crisp, extensible test suites.",
+                    "id": "blk_5bf423ef",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "One slice of cases, one `for` loop, many clear subtests.",
+                    "id": "blk_b31b5bb4",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A `tests := []struct{ name string; input int; want int }{...}` slice lets `TestDouble` check zero, positive, and negative inputs in 10 readable lines.",
+                    "filename": null,
+                    "id": "blk_6e6a158a",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Go's built-in `testing` package lives in `*_test.go` files and runs with `go test ./...`. Instead of copy-pasting test functions, Go developers store a slice of test-case structs and loop over them using `t.Run(tc.name, func(t *testing.T) { ... })`—reusing slices, structs, and `if err != nil` checks you mastered earlier.",
+                "example": "A `tests := []struct{ name string; input int; want int }{...}` slice lets `TestDouble` check zero, positive, and negative inputs in 10 readable lines.",
+                "id": "u3_l3_c3",
+                "key_takeaway": "Table-driven tests combine a slice of struct cases with `t.Run` for crisp, extensible test suites.",
+                "mnemonic": "One slice of cases, one `for` loop, many clear subtests.",
+                "title": "Table-Driven Tests with `testing.T`"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "If a single worker closes `results` early, the remaining workers will panic when sending to the closed channel. Waiting on `wg.Wait()` guarantees all sends are complete before closing.",
+                "hint": "Only close a channel once nobody will ever send to it again.",
+                "id": "u3_l3_e1",
+                "media": null,
+                "misconception_note": "Calling `close(results)` inside every worker triggers `panic: send on closed channel` or `close of closed channel`.",
+                "options": [
+                  "Each worker calls `close(results)` as soon as it finishes one job",
+                  "A coordinator goroutine calls `wg.Wait()` and then `close(results)` once all 3 workers exit",
+                  "The `main` function closes `results` before starting the workers",
+                  "You never close `results`; `range results` stops automatically"
+                ],
+                "prompt": "In a worker pool where 3 worker goroutines send output to a shared `results` channel, who should call `close(results)` and when?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "_test.go",
+                  "Run",
+                  "err"
+                ],
+                "explanation": "The Go toolchain only compiles `*_test.go` files during `go test`, `t.Run` creates named subtests for each table row, and checking `if err != nil` catches unexpected errors right away.",
+                "hint": "Subtests are launched with a 3-letter method on `t`, and errors are checked with Unit 2's classic guardrail.",
+                "id": "u3_l3_e2",
+                "media": null,
+                "misconception_note": "If you name a file `pool_tests.go` (plural) instead of `pool_test.go`, `go test` ignores it completely.",
+                "prompt": "Complete this table-driven test snippet and recall Go's error-checking guardrail from Unit 2.",
+                "sentence_parts": [
+                  "Test files end in `",
+                  "`, run via `go test ./...`, iterate over a slice of structs calling `t.",
+                  "(tc.name, ...)`, and fail immediately when `",
+                  " != nil` unexpectedly."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "_test.go",
+                  "Run",
+                  "err",
+                  "_spec.go",
+                  "Exec",
+                  "ok"
+                ]
+              },
+              {
+                "explanation": "Modules anchor imports cleanly, capitalization enforces encapsulation without `public`/`private` keywords, and `-race` catches concurrent memory bugs during testing.",
+                "hint": "Connect capitalization to Unit 1's visibility rule.",
+                "id": "u3_l3_e3",
+                "media": null,
+                "misconception_note": "Remembering Unit 1's exported-name rule prevents compile errors when splitting code out of `package main` into reusable packages.",
+                "pairs": [
+                  {
+                    "left": "`go mod init example.com/app`",
+                    "right": "Creates `go.mod` to track the module path and dependencies"
+                  },
+                  {
+                    "left": "Capitalized `ProcessJobs`",
+                    "right": "Exported identifier accessible from other packages"
+                  },
+                  {
+                    "left": "Lowercase `workerLoop`",
+                    "right": "Package-private helper hidden from external importers"
+                  },
+                  {
+                    "left": "`go test -race ./...`",
+                    "right": "Runs all tests with Go's data race detector enabled"
+                  }
+                ],
+                "prompt": "Match each Go module, package visibility, or testing element to its role.",
+                "type": "match_pairs"
+              },
+              {
+                "correction": "right before the `go` statement rather than inside the newly launched goroutine",
+                "explanation": "If `wg.Add(1)` runs inside the goroutine, `wg.Wait()` in the parent may execute before the goroutine even starts, seeing a counter of 0 and returning prematurely.",
+                "flawed_segment": "inside the newly launched goroutine rather than right before the `go` statement",
+                "hint": "What happens if `wg.Wait()` runs before the new goroutine gets scheduled?",
+                "id": "u3_l3_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Goroutine scheduling order is non-deterministic; never assume a spawned goroutine runs before the next line of the parent function.",
+                "prompt": "Inspect this statement about `sync.WaitGroup` and goroutines.",
+                "statement": "To avoid race conditions, you should call `wg.Add(1)` inside the newly launched goroutine rather than right before the `go` statement.",
+                "type": "true_false_spot"
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 8,
+                "expected_output": "=== RUN   TestProcessAll\n=== RUN   TestProcessAll/empty_input\n=== RUN   TestProcessAll/three_workers\n--- PASS: TestProcessAll (0.00s)\nPASS",
+                "explanation": "Combining `go.mod`, exported package functions, a bounded worker pool, and `go test -race` brings every Unit 3 objective together in real runnable code.",
+                "hint": "Remember to `close(jobs)` after pushing all `nums` so workers finish their `for n := range jobs` loops.",
+                "id": "u3_l3_e5",
+                "instruction": "Initialize a Go module, implement a `ProcessAll(nums []int, workers int) []int` function in package `pool` that squares integers using a worker pool (`jobs` channel, `results` channel, `sync.WaitGroup`), and verify it with a table-driven test in `pool/pool_test.go` using `go test -race ./...`.",
+                "language": "go",
+                "media": null,
+                "misconception_note": "Because concurrent workers finish out of order, compare summed results or sort the output slice in your test instead of assuming input order is preserved.",
+                "prompt": "Build & Table-Test a Mini Worker Pool Module",
+                "starter_code": "package pool\n\nimport \"sync\"\n\nfunc ProcessAll(nums []int, workers int) []int {\n\tjobs := make(chan int, len(nums))\n\tresults := make(chan int, len(nums))\n\tvar wg sync.WaitGroup\n\n\t// 1. Launch `workers` goroutines reading from jobs and writing n*n to results\n\t// 2. Send all nums into jobs and close(jobs)\n\t// 3. wg.Wait() and close(results)\n\t// 4. Collect results into a slice and return\n\t_ = wg\n\treturn nil\n}\n",
+                "steps": [
+                  "Run `go mod init example.com/minipool` and create a `pool/` directory.",
+                  "In `pool/pool.go`, write `ProcessAll(nums []int, workers int) []int` using `jobs := make(chan int, len(nums))`, `results := make(chan int, len(nums))`, and `var wg sync.WaitGroup`.",
+                  "In `pool/pool_test.go`, write `TestProcessAll(t *testing.T)` with a table of cases (empty slice, 1 worker, 3 workers) and verify the sorted or summed outputs.",
+                  "Run `go test -race ./...` and confirm all subtests pass with zero race warnings."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/f9bf27a8-7b5e-4416-b840-86c829479829.jpg",
+          "level_type": "practice",
+          "order_index": 3,
+          "subtitle": "Build and test a mini worker pool",
+          "title": "Concurrent Pipeline Lab",
+          "xp_reward": 30
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Great Go systems weave simple building blocks together: clean structs and slices/maps inside modular packages, small implicit interfaces that make dependencies swappable, explicit `(val, err)` error handling, goroutines + channels for safe concurrency, and table-driven tests with `-race` to prove it all works.",
+                    "id": "blk_ae51ff34",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Simplicity, implicit interfaces, explicit errors, channel coordination, and table-driven tests define idiomatic Go.",
+                    "id": "blk_a0fe09d0",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Small interfaces, safe channels, explicit errors, race-free tests.",
+                    "id": "blk_eef05381",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A production Go service defines a `Fetcher` interface, runs concurrent workers over a `jobs` channel returning `(Result, error)`, and verifies edge cases in `fetcher_test.go` with `go test -race ./...`.",
+                    "filename": null,
+                    "id": "blk_5c8e7281",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Great Go systems weave simple building blocks together: clean structs and slices/maps inside modular packages, small implicit interfaces that make dependencies swappable, explicit `(val, err)` error handling, goroutines + channels for safe concurrency, and table-driven tests with `-race` to prove it all works.",
+                "example": "A production Go service defines a `Fetcher` interface, runs concurrent workers over a `jobs` channel returning `(Result, error)`, and verifies edge cases in `fetcher_test.go` with `go test -race ./...`.",
+                "id": "u3_l4_c1",
+                "key_takeaway": "Simplicity, implicit interfaces, explicit errors, channel coordination, and table-driven tests define idiomatic Go.",
+                "mnemonic": "Small interfaces, safe channels, explicit errors, race-free tests.",
+                "title": "The Complete Gopher Mental Model"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 0,
+                "explanation": "Combining Unit 2 and Unit 3: maps must be initialized with `make` before writing (otherwise writing to a `nil` map panics), and pointer-receiver methods require passing `&InMemoryStore{}` to satisfy an interface.",
+                "hint": "Check both the Unit 2 map initialization rule and Unit 3's pointer-receiver interface rule.",
+                "id": "u3_l4_e1",
+                "media": null,
+                "misconception_note": "Passing an uninitialized struct value causes both a compile error (missing pointer receiver on value) and—if the map isn't made—a runtime nil-map panic.",
+                "options": [
+                  "You must initialize the map with `make` and pass `&InMemoryStore{}` to satisfy `Store`",
+                  "Passing `InMemoryStore{}` by value satisfies `Store` and auto-initializes the map",
+                  "`InMemoryStore` must explicitly write `implements Store` to mutate the map",
+                  "A value receiver `(InMemoryStore)` could safely replace the pointer receiver even if fields are reassigned"
+                ],
+                "prompt": "You have a `Store` interface (`Save(item string) error`) and an `InMemoryStore` struct whose `Save` method mutates an internal `map[string]bool` using a pointer receiver `(*InMemoryStore)`. Which statement is true?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "After",
+                  "errors",
+                  "err"
+                ],
+                "explanation": "`time.After` returns a channel that fires after the specified duration inside `select`, `errors.New` builds a clean error value, and `if err != nil` follows Go's error-handling guardrail.",
+                "hint": "Which `time` function returns `<-chan Time`?",
+                "id": "u3_l4_e2",
+                "media": null,
+                "misconception_note": "Calling `time.Sleep` inside a `select` case header doesn't return a channel—it blocks synchronously instead of participating in `select`.",
+                "prompt": "Fill in the missing pieces for an idiomatic concurrent function that handles timeouts and errors.",
+                "sentence_parts": [
+                  "Inside a `select` block, `case res := <-out:` handles the result, while `case <-time.",
+                  "(time.Second):` prevents hanging forever and returns `",
+                  ".New(\"timed out\")` so callers can guard with `if ",
+                  " != nil`."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "After",
+                  "errors",
+                  "err",
+                  "Sleep",
+                  "fmt",
+                  "ok"
+                ]
+              },
+              {
+                "explanation": "Recognizing these four classic Go diagnostics lets you pinpoint concurrency and interface issues in seconds.",
+                "hint": "Think about what triggers panics vs. compile errors vs. runtime race warnings.",
+                "id": "u3_l4_e3",
+                "media": null,
+                "misconception_note": "A data race might pass regular `go test` 99 times out of 100 and fail only in production—always run `go test -race` on concurrent code.",
+                "pairs": [
+                  {
+                    "left": "`panic: send on closed channel`",
+                    "right": "A producer tried to write after another goroutine closed the channel"
+                  },
+                  {
+                    "left": "`fatal error: all goroutines are asleep - deadlock!`",
+                    "right": "Blocked on an unbuffered or nil channel with no ready peer"
+                  },
+                  {
+                    "left": "`cannot use s (type S) as type Runner`",
+                    "right": "`S` implements `Run()` with a `*S` pointer receiver, so `&s` is needed"
+                  },
+                  {
+                    "left": "`WARNING: DATA RACE` in `go test -race`",
+                    "right": "Two goroutines accessed shared memory concurrently without channel/mutex sync"
+                  }
+                ],
+                "prompt": "Match each Go architectural bug to its root cause.",
+                "type": "match_pairs"
+              },
+              {
+                "explanation": "This end-to-end sequence reflects how senior Go engineers build reliable, decoupled, concurrent packages.",
+                "hint": "Start with module/interface boundaries and end with race-checked tests.",
+                "id": "u3_l4_e4",
+                "items": [
+                  "Initialize the module with `go mod init` and define a small consumer interface",
+                  "Implement the production struct and a lightweight fake struct for tests",
+                  "Process work concurrently via a bounded worker pool with `sync.WaitGroup` and channels",
+                  "Return explicit `(Result, error)` values so callers handle failures with `if err != nil`",
+                  "Verify edge cases and concurrency safety with table-driven tests and `go test -race ./...`"
+                ],
+                "media": null,
+                "misconception_note": "Skipping the interface or `go test -race` until the end often forces painful rewrites once concurrency bugs appear.",
+                "prompt": "Sequence the architecture of a testable, concurrent Go package from design to verification.",
+                "type": "order_sequence"
+              },
+              {
+                "correction": "always requires capturing the returned slice from `append`, and tests must live in `*_test.go`",
+                "explanation": "Calling back to Unit 2 and Unit 3: slices are dynamic descriptors whose backing array can move on `append` (so you must capture the returned slice), and `go test` only discovers files ending in `_test.go`.",
+                "flawed_segment": "never requires returning the updated slice, and table-driven tests must live in `main_spec.go`",
+                "hint": "Check both the Unit 2 `append` rule and the Unit 3 test-file naming convention.",
+                "id": "u3_l4_e5",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Forgetting to assign `s = append(s, x)` or misnaming test files are two of the most frequent beginner bugs in Go.",
+                "prompt": "Spot the subtle flaw in this statement about Go slices, interfaces, and testing.",
+                "statement": "Because slices are fixed-size value arrays, appending inside a helper function never requires returning the updated slice, and table-driven tests must live in `main_spec.go` to run with `go test`.",
+                "type": "true_false_spot"
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 4,
+          "subtitle": "Final architecture & concurrency trial",
+          "title": "Unit 3 Boss: Master Gopher",
+          "xp_reward": 50
+        }
+      ],
+      "order_index": 3,
+      "title": "Interfaces & Concurrency"
+    }
+  ]
+}

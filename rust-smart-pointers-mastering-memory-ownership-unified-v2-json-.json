@@ -1,0 +1,1627 @@
+{
+  "accent_color": "#CE82FF",
+  "activity_mode": "auto",
+  "biome": "alpine",
+  "description": "Unlock the power of Rust's heap allocation, custom dereferencing, shared ownership, and interior mutability through intuitive mental models and hands-on coding quests.",
+  "difficulty": "beginner",
+  "icon_emoji": "📦",
+  "learning_goal": "Deep understanding and long-term recall",
+  "schema_version": 2,
+  "tags": [
+    "memory management",
+    "rust",
+    "smart pointers",
+    "systems programming"
+  ],
+  "title": "Rust Smart Pointers: Mastering Memory & Ownership",
+  "units": [
+    {
+      "building_type": "lodge",
+      "color_theme": "green",
+      "description": "Store data on the heap with Box<T>, build recursive types, and control how pointers behave on access and cleanup.",
+      "learning_objectives": [
+        "Explain when and why to allocate data on the heap using Box<T>",
+        "Construct recursive data types like linked lists without infinite compile-time size",
+        "Customize pointer ergonomics with the Deref trait and understand deref coercion",
+        "Automate deterministic resource cleanup using the Drop trait and std::mem::drop"
+      ],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "By default, Rust places values on the stack, which is fast but requires every type to have a fixed, known size at compile time. Box<T> allocates the value T on the heap and keeps only a small, fixed-size pointer on the stack.",
+                    "id": "blk_b216442b",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Box<T> gives you sole ownership of heap-allocated data with zero runtime overhead beyond the allocation itself.",
+                    "id": "blk_27f1f879",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Think of Box<T> as a valet ticket: you hold a tiny, fixed-size paper stub on the stack while your bulky car sits in the spacious heap lot.",
+                    "id": "blk_0e74da0f",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "let b = Box::new(5); places the i32 value 5 on the heap and stores the pointer 'b' on the stack.",
+                    "filename": null,
+                    "id": "blk_20dbc930",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "By default, Rust places values on the stack, which is fast but requires every type to have a fixed, known size at compile time. Box<T> allocates the value T on the heap and keeps only a small, fixed-size pointer on the stack.",
+                "example": "let b = Box::new(5); places the i32 value 5 on the heap and stores the pointer 'b' on the stack.",
+                "id": "u1_l1_c1",
+                "key_takeaway": "Box<T> gives you sole ownership of heap-allocated data with zero runtime overhead beyond the allocation itself.",
+                "mnemonic": "Think of Box<T> as a valet ticket: you hold a tiny, fixed-size paper stub on the stack while your bulky car sits in the spacious heap lot.",
+                "title": "Box<T>: Your Ticket to the Heap"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "If an enum holds a variant containing itself directly—like enum List { Cons(i32, List), Nil }—Rust cannot calculate its size because it nests infinitely. Wrapping the inner List in Box<List> breaks the cycle because a Box pointer always has the exact size of a memory address (usize).",
+                    "id": "blk_e373e807",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Box<T> gives recursive types a known size at compile time through indirection.",
+                    "id": "blk_1b57f602",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Instead of stuffing a Russian doll inside an identical doll forever, put a tiny paper note inside saying where the next doll lives.",
+                    "id": "blk_243876e2",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "enum List { Cons(i32, Box<List>), Nil } compiles cleanly because Box<List> has a fixed pointer size.",
+                    "filename": null,
+                    "id": "blk_7e5328a3",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "If an enum holds a variant containing itself directly—like enum List { Cons(i32, List), Nil }—Rust cannot calculate its size because it nests infinitely. Wrapping the inner List in Box<List> breaks the cycle because a Box pointer always has the exact size of a memory address (usize).",
+                "example": "enum List { Cons(i32, Box<List>), Nil } compiles cleanly because Box<List> has a fixed pointer size.",
+                "id": "u1_l1_c2",
+                "key_takeaway": "Box<T> gives recursive types a known size at compile time through indirection.",
+                "mnemonic": "Instead of stuffing a Russian doll inside an identical doll forever, put a tiny paper note inside saying where the next doll lives.",
+                "title": "Breaking Infinite Recursion"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Use Box<T> in three classic scenarios: when a type's size is unknown at compile time (like recursive types), when transferring ownership of a large chunk of data without copying its bytes on the stack, or when you only care that a value implements a trait (trait objects like Box<dyn Draw>).",
+                    "id": "blk_11d25903",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Box<T> provides single ownership, heap storage, and fixed-size indirection.",
+                    "id": "blk_7462cc54",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "S-L-T: Size unknown, Large data move, Trait objects.",
+                    "id": "blk_e8977660",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Moving a Box<[u8; 1_000_000]> only copies a single pointer on the stack, not a million bytes.",
+                    "filename": null,
+                    "id": "blk_19727bd0",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Use Box<T> in three classic scenarios: when a type's size is unknown at compile time (like recursive types), when transferring ownership of a large chunk of data without copying its bytes on the stack, or when you only care that a value implements a trait (trait objects like Box<dyn Draw>).",
+                "example": "Moving a Box<[u8; 1_000_000]> only copies a single pointer on the stack, not a million bytes.",
+                "id": "u1_l1_c3",
+                "key_takeaway": "Box<T> provides single ownership, heap storage, and fixed-size indirection.",
+                "mnemonic": "S-L-T: Size unknown, Large data move, Trait objects.",
+                "title": "When Should You Reach for Box<T>?"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "Rust computes the size of an enum by finding its largest variant. Because Cons contains another List directly, the size calculation recurses infinitely.",
+                "hint": "Think about how the compiler decides how many bytes to reserve on the stack for a variable of type List.",
+                "id": "u1_l1_e1",
+                "media": null,
+                "misconception_note": "Learners often think Rust bans recursive types altogether; Rust only bans direct infinite sizing without pointer indirection like Box<T>.",
+                "options": [
+                  "Enums in Rust are not allowed to hold primitive types like i32.",
+                  "The compiler cannot determine a fixed stack size because List contains itself directly.",
+                  "Heap allocations are forbidden inside enum definitions.",
+                  "Rust requires every enum to implement the Copy trait."
+                ],
+                "prompt": "Why does Rust reject `enum List { Cons(i32, List), Nil }` at compile time?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "heap",
+                  "stack"
+                ],
+                "explanation": "Box<T> allocates space for the inner value on the heap and stores the pointer (its memory address) on the stack.",
+                "hint": "Dynamic, pointer-referenced data goes in one region; the small local pointer handle goes in the fast function-frame region.",
+                "id": "u1_l1_e2",
+                "media": null,
+                "misconception_note": "Don't confuse the location of the pointer variable with the location of the pointed-to data—the Box handle itself is still a local variable on the stack.",
+                "prompt": "Complete the statement about how Box<T> stores data.",
+                "sentence_parts": [
+                  "When you call Box::new(42), the integer 42 is stored on the ",
+                  ", while the fixed-size pointer lives on the ",
+                  "."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "heap",
+                  "stack",
+                  "register",
+                  "static pool"
+                ]
+              },
+              {
+                "correction": "copies only the fixed-size pointer on the stack while the 100,000 bytes stay put on the heap",
+                "explanation": "Because the array lives on the heap, transferring ownership of the Box only moves the pointer address, making ownership transfer O(1) regardless of data size.",
+                "flawed_segment": "copies all 100,000 bytes across the stack",
+                "hint": "Remember what actually sits on the stack when you use Box<T>.",
+                "id": "u1_l1_e3",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "A plain [u8; 100000] on the stack *would* copy all 100,000 bytes on move; wrapping it in Box avoids that stack copy.",
+                "prompt": "Evaluate this claim about moving a Box<T> value.",
+                "statement": "Moving a Box<[u8; 100000]> into a function copies all 100,000 bytes across the stack.",
+                "type": "true_false_spot"
+              },
+              {
+                "explanation": "All three use cases rely on the same core superpower of Box<T>: fixed-size pointer indirection to heap data.",
+                "hint": "Connect each scenario to how fixed pointer indirection helps.",
+                "id": "u1_l1_e4",
+                "media": null,
+                "misconception_note": "Learners sometimes think Box<T> enables multiple owners; Box<T> always enforces single ownership.",
+                "pairs": [
+                  {
+                    "left": "Recursive enum (Cons list)",
+                    "right": "Replaces infinite nesting with fixed pointer size"
+                  },
+                  {
+                    "left": "Huge 10MB struct transfer",
+                    "right": "Moves only a pointer instead of copying megabytes"
+                  },
+                  {
+                    "left": "Box<dyn Shape>",
+                    "right": "Holds any type implementing a trait behind one pointer size"
+                  }
+                ],
+                "prompt": "Match each Box<T> use case to the reason Box<T> solves it.",
+                "type": "match_pairs"
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 4,
+                "expected_output": "Cons(1, Cons(2, Nil))",
+                "explanation": "Wrapping the recursive variant in Box<List> satisfies Rust's requirement for known compile-time sizes while printing cleanly via Debug.",
+                "hint": "Every second argument inside Cons(...) must be wrapped in Box::new(...).",
+                "id": "u1_l1_e5",
+                "instruction": "Open your local Rust project or the Rust Playground (play.rust-lang.org). Fix the starter code by wrapping the recursive List field in Box<List> and construct the list 1 -> 2 -> Nil.",
+                "language": "rust",
+                "media": null,
+                "misconception_note": "Forgetting to wrap `Nil` in `Box::new(Nil)` is a common typo—every recursive slot needs a Box, including the base case link.",
+                "prompt": "Code a Recursive Cons List with Box<T>",
+                "starter_code": "#[derive(Debug)]\nenum List {\n    Cons(i32, List),\n    Nil,\n}\n\nuse List::{Cons, Nil};\n\nfn main() {\n    // Fix the enum and construct 1 -> 2 -> Nil\n    let list = Cons(1, Cons(2, Nil));\n    println!(\"{:?}\", list);\n}",
+                "steps": [
+                  "Paste the starter code into main.rs or play.rust-lang.org.",
+                  "Update the Cons variant to hold `Box<List>` instead of `List`.",
+                  "Construct `let list = Cons(1, Box::new(Cons(2, Box::new(Nil))));` in main.",
+                  "Run `cargo run` (or click Run) and confirm the list prints without compiler errors."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "Fixed-size pointers to dynamic heap data",
+          "title": "Boxing the Heap & Recursive Types",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Implementing the Deref trait lets you use the `*` operator on a custom smart pointer just like a regular reference. Under the hood, when you write `*y`, Rust actually runs `*(y.deref())` so the trait returns a reference `&T` without moving ownership out of the smart pointer.",
+                    "id": "blk_1235d4ba",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Deref returns a reference &T, allowing Rust to follow the pointer safely using `*`.",
+                    "id": "blk_45ea5654",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Deref is a translator: `*y` secretly whispers `*(y.deref())` so you peek inside without stealing the box.",
+                    "id": "blk_5c0137f8",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "impl<T> Deref for MyBox<T> { type Target = T; fn deref(&self) -> &Self::Target { &self.0 } }",
+                    "filename": null,
+                    "id": "blk_c4ab7b74",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Implementing the Deref trait lets you use the `*` operator on a custom smart pointer just like a regular reference. Under the hood, when you write `*y`, Rust actually runs `*(y.deref())` so the trait returns a reference `&T` without moving ownership out of the smart pointer.",
+                "example": "impl<T> Deref for MyBox<T> { type Target = T; fn deref(&self) -> &Self::Target { &self.0 } }",
+                "id": "u1_l2_c1",
+                "key_takeaway": "Deref returns a reference &T, allowing Rust to follow the pointer safely using `*`.",
+                "mnemonic": "Deref is a translator: `*y` secretly whispers `*(y.deref())` so you peek inside without stealing the box.",
+                "title": "Deref: Treating Smart Pointers Like References"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Deref coercion automatically converts a reference of one type into a reference of another when a type implements Deref. Passing `&Box<String>` to a function expecting `&str` works seamlessly because Rust chains `Box<String> -> String -> str` at compile time with zero runtime cost.",
+                    "id": "blk_d31380d0",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Deref coercion lets functions accept `&str` or `&[T]` while callers pass smart pointers like `&Box<String>` or `&Vec<T>`.",
+                    "id": "blk_95013093",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Think of deref coercion as nested adapters that click together automatically at compile time.",
+                    "id": "blk_d0f585f9",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "fn hello(name: &str) {} can be called with hello(&MyBox::new(String::from(\"Rust\"))) thanks to deref coercion.",
+                    "filename": null,
+                    "id": "blk_6201a502",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Deref coercion automatically converts a reference of one type into a reference of another when a type implements Deref. Passing `&Box<String>` to a function expecting `&str` works seamlessly because Rust chains `Box<String> -> String -> str` at compile time with zero runtime cost.",
+                "example": "fn hello(name: &str) {} can be called with hello(&MyBox::new(String::from(\"Rust\"))) thanks to deref coercion.",
+                "id": "u1_l2_c2",
+                "key_takeaway": "Deref coercion lets functions accept `&str` or `&[T]` while callers pass smart pointers like `&Box<String>` or `&Vec<T>`.",
+                "mnemonic": "Think of deref coercion as nested adapters that click together automatically at compile time.",
+                "title": "Deref Coercion: Effortless Function Calls"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "The Drop trait defines `fn drop(&mut self)`, which Rust invokes automatically in reverse declaration order (LIFO) when a value goes out of scope. You cannot call `x.drop()` manually because that would risk a double-free; instead, call `std::mem::drop(x)` to release a resource early.",
+                    "id": "blk_19ac2f34",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Drop guarantees deterministic cleanup when scope ends, and `std::mem::drop` safely triggers early cleanup by taking ownership.",
+                    "id": "blk_34daf9e3",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Last In, First Dropped—like stacking plates; and use `drop(x)` (not `x.drop()`) to wash a plate early.",
+                    "id": "blk_5b17fa1b",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "let c = CustomPtr { data: 1 }; drop(c); // drops immediately before the closing brace.",
+                    "filename": null,
+                    "id": "blk_2dfe9af8",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "The Drop trait defines `fn drop(&mut self)`, which Rust invokes automatically in reverse declaration order (LIFO) when a value goes out of scope. You cannot call `x.drop()` manually because that would risk a double-free; instead, call `std::mem::drop(x)` to release a resource early.",
+                "example": "let c = CustomPtr { data: 1 }; drop(c); // drops immediately before the closing brace.",
+                "id": "u1_l2_c3",
+                "key_takeaway": "Drop guarantees deterministic cleanup when scope ends, and `std::mem::drop` safely triggers early cleanup by taking ownership.",
+                "mnemonic": "Last In, First Dropped—like stacking plates; and use `drop(x)` (not `x.drop()`) to wash a plate early.",
+                "title": "Drop: Deterministic Automatic Cleanup"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "`deref(&self)` returns a reference `&T`, so Rust applies the built-in dereference `*` to that returned reference: `*(y.deref())`.",
+                "hint": "Remember that `deref` returns `&Self::Target`, not `Self::Target`.",
+                "id": "u1_l2_e1",
+                "media": null,
+                "misconception_note": "If `deref` returned `T` directly instead of `&T`, dereferencing a smart pointer would move ownership out of it!",
+                "options": [
+                  "y.deref()",
+                  "*(y.deref())",
+                  "&(y.deref())",
+                  "y.clone().deref()"
+                ],
+                "prompt": "When `y` implements the `Deref` trait, what does Rust actually substitute for the expression `*y`?",
+                "type": "multiple_choice"
+              },
+              {
+                "explanation": "Rust resolves as many `Deref::deref` calls as needed at compile time until the reference type matches the parameter `&str`.",
+                "hint": "Follow the chain from the outermost wrapper down to the slice.",
+                "id": "u1_l2_e2",
+                "items": [
+                  "Start with reference &MyBox<String>",
+                  "Call MyBox::deref to obtain &String",
+                  "Call String::deref to obtain &str",
+                  "Pass &str into greet with zero runtime penalty"
+                ],
+                "media": null,
+                "misconception_note": "Deref coercion happens entirely at compile time—it does not add loops or dynamic dispatch at runtime.",
+                "prompt": "Order the steps Rust performs when passing `&MyBox<String>` into `fn greet(s: &str)`.",
+                "type": "order_sequence"
+              },
+              {
+                "correction": "pass ownership to `std::mem::drop(my_ptr)`",
+                "explanation": "Rust forbids explicit `my_ptr.drop()` calls because the compiler would still run `drop` at the end of scope, causing a double free. `std::mem::drop` consumes the value safely.",
+                "flawed_segment": "call its trait method directly as `my_ptr.drop()`",
+                "hint": "Calling `.drop()` directly triggers a compiler error about explicit destructor calls.",
+                "id": "u1_l2_e3",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Surprisingly, `std::mem::drop` has an empty body! It works purely by taking ownership of the value and letting it go out of scope immediately.",
+                "prompt": "Check this statement about forcing early cleanup in Rust.",
+                "statement": "To free a smart pointer before the end of a scope, you call its trait method directly as `my_ptr.drop()`.",
+                "type": "true_false_spot"
+              },
+              {
+                "correct_answers": [
+                  "reverse",
+                  "double free"
+                ],
+                "explanation": "Variables are dropped in reverse order of creation (LIFO), and ownership guarantees Drop runs at most once per value, eliminating double-free bugs.",
+                "hint": "First created, last destroyed.",
+                "id": "u1_l2_e4",
+                "media": null,
+                "misconception_note": "Even if two variables live in the same block, the one declared last is always dropped first—crucial when later variables hold references to earlier ones.",
+                "prompt": "Complete the rule for automatic Drop ordering.",
+                "sentence_parts": [
+                  "When multiple variables leave scope at a closing brace, Rust runs their Drop implementations in ",
+                  " order of their creation, preventing ",
+                  " errors."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "reverse",
+                  "alphabetical",
+                  "double free",
+                  "stack overflow"
+                ]
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 4,
+                "expected_output": "Dropping: first\nBefore scope end\nDropping: second",
+                "explanation": "Seeing the exact print order proves both deterministic scope cleanup and how `std::mem::drop` moves ownership to trigger Drop immediately.",
+                "hint": "Remember `Drop` is in the prelude, so you only write `impl Drop for Guard { fn drop(&mut self) { ... } }`.",
+                "id": "u1_l2_e5",
+                "instruction": "Build a tiny `Guard` struct that prints its name when dropped. Create two guards `first` and `second`, drop `first` early with `drop(first)`, and verify the console output order.",
+                "language": "rust",
+                "media": null,
+                "misconception_note": "Try changing `drop(first)` to `first.drop()` to see Rust's helpful compiler error forbidding manual destructor calls.",
+                "prompt": "Observe Drop Order & Early Cleanup",
+                "starter_code": "struct Guard {\n    name: &'static str,\n}\n\n// TODO: impl Drop for Guard\n\nfn main() {\n    let first = Guard { name: \"first\" };\n    let second = Guard { name: \"second\" };\n    // TODO: drop `first` early\n    println!(\"Before scope end\");\n}",
+                "steps": [
+                  "Copy the starter code into your editor or Rust Playground.",
+                  "Implement the `Drop` trait for `Guard` so it prints `Dropping: <name>`.",
+                  "In `main`, call `drop(first);` before the `println!(\"Before scope end\")` line.",
+                  "Run the program and verify that `first` drops before `Before scope end`, and `second` drops after."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/5ce4ac00-6ff5-40f5-a668-87ef2e0a2594.jpg",
+          "level_type": "lesson",
+          "order_index": 2,
+          "subtitle": "Ergonomic access and automatic cleanup",
+          "title": "The Deref & Drop Lifecycle",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "A minimal smart pointer like `struct MyBox<T>(T);` is just a tuple struct wrapping a value. By implementing `Deref`, `DerefMut` (if mutable access is desired), and `Drop`, your wrapper gains pointer ergonomics and custom teardown hooks.",
+                    "id": "blk_6853a212",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Smart pointers are ordinary structs given superpowers by the Deref and Drop traits.",
+                    "id": "blk_fc6915f4",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Struct + Deref + Drop = Smart Pointer.",
+                    "id": "blk_331c44fe",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Vec<T> and String are both smart pointers: they own heap buffers, implement Deref (to &[T] and &str), and free memory in Drop.",
+                    "filename": null,
+                    "id": "blk_ecd5c432",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "A minimal smart pointer like `struct MyBox<T>(T);` is just a tuple struct wrapping a value. By implementing `Deref`, `DerefMut` (if mutable access is desired), and `Drop`, your wrapper gains pointer ergonomics and custom teardown hooks.",
+                "example": "Vec<T> and String are both smart pointers: they own heap buffers, implement Deref (to &[T] and &str), and free memory in Drop.",
+                "id": "u1_l3_c1",
+                "key_takeaway": "Smart pointers are ordinary structs given superpowers by the Deref and Drop traits.",
+                "mnemonic": "Struct + Deref + Drop = Smart Pointer.",
+                "title": "Anatomy of a Custom Smart Pointer"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Rust applies deref coercion in three cases: `&T` to `&U` when `T: Deref<Target=U>`, `&mut T` to `&mut U` when `T: DerefMut<Target=U>`, and `&mut T` to `&U` when `T: Deref<Target=U>`. Rust will never coerce an immutable `&T` into a mutable `&mut U`, preserving borrowing guarantees.",
+                    "id": "blk_81ec9080",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Deref coercion can downgrade mutability (`&mut` to `&`), but never upgrade `&` to `&mut`.",
+                    "id": "blk_bbb96a39",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "One-way street: mutable can become shared, shared can never become mutable.",
+                    "id": "blk_95914edd",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Passing `&mut String` to a function taking `&str` works automatically; passing `&String` to `&mut str` fails to compile.",
+                    "filename": null,
+                    "id": "blk_5787f6df",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Rust applies deref coercion in three cases: `&T` to `&U` when `T: Deref<Target=U>`, `&mut T` to `&mut U` when `T: DerefMut<Target=U>`, and `&mut T` to `&U` when `T: Deref<Target=U>`. Rust will never coerce an immutable `&T` into a mutable `&mut U`, preserving borrowing guarantees.",
+                "example": "Passing `&mut String` to a function taking `&str` works automatically; passing `&String` to `&mut str` fails to compile.",
+                "id": "u1_l3_c2",
+                "key_takeaway": "Deref coercion can downgrade mutability (`&mut` to `&`), but never upgrade `&` to `&mut`.",
+                "mnemonic": "One-way street: mutable can become shared, shared can never become mutable.",
+                "title": "Mutability & Deref Coercion Rules"
+              }
+            ],
+            "exercises": [
+              {
+                "category": "programming",
+                "estimated_minutes": 6,
+                "expected_output": "Hello, Boxy!",
+                "explanation": "Implementing Deref unlocks both `*x` dereferencing and multi-step deref coercion from `&MyBox<String>` to `&String` to `&str`.",
+                "hint": "Inside `fn deref(&self) -> &Self::Target`, return `&self.0`.",
+                "id": "u1_l3_e1",
+                "instruction": "Implement `MyBox<T>::new` and the `Deref` trait so that `*y` returns `5` and deref coercion lets `hello(&m)` compile without calling `.deref()` manually.",
+                "language": "rust",
+                "media": null,
+                "misconception_note": "Notice `MyBox<T>` here stores `T` inline rather than on the heap—`Deref` works on any wrapper struct regardless of where data lives.",
+                "prompt": "Build Your Own MyBox<T> with Deref",
+                "starter_code": "use std::ops::Deref;\n\nstruct MyBox<T>(T);\n\nimpl<T> MyBox<T> {\n    fn new(x: T) -> MyBox<T> {\n        MyBox(x)\n    }\n}\n\n// TODO: impl<T> Deref for MyBox<T>\n\nfn hello(name: &str) {\n    println!(\"Hello, {}!\", name);\n}\n\nfn main() {\n    let x = MyBox::new(5);\n    assert_eq!(5, *x);\n    let m = MyBox::new(String::from(\"Boxy\"));\n    hello(&m);\n}",
+                "steps": [
+                  "Import `std::ops::Deref`.",
+                  "Implement `Deref` for `MyBox<T>` with `type Target = T;` and return `&self.0`.",
+                  "In `main`, test `assert_eq!(5, *x);` where `x = MyBox::new(5)`.",
+                  "Call `hello(&MyBox::new(String::from(\"Boxy\")));` and verify it prints `Hello, Boxy!`."
+                ],
+                "type": "guided_activity"
+              },
+              {
+                "correct_index": 2,
+                "explanation": "Rust never upgrades an immutable reference `&T` into a mutable reference `&mut U`, because doing so would violate Rust's aliasing rules.",
+                "hint": "Look for the option trying to turn a shared `&` reference into an exclusive `&mut` reference.",
+                "id": "u1_l3_e2",
+                "media": null,
+                "misconception_note": "Downgrading `&mut` to `&` is completely safe and allowed, which sometimes makes learners expect the reverse to work too.",
+                "options": [
+                  "Converting `&mut Box<String>` to `&mut String` (assuming DerefMut)",
+                  "Converting `&mut Box<String>` to `&str`",
+                  "Converting `&Box<String>` to `&mut str`",
+                  "Converting `&Box<String>` to `&String`"
+                ],
+                "prompt": "Which deref coercion conversion will the Rust compiler REJECT?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "Target"
+                ],
+                "explanation": "The `Deref` trait uses an associated type named `Target` to specify what type dereferencing produces.",
+                "hint": "Look at how `&Self::Target` in the `deref` return type refers back to this associated type.",
+                "id": "u1_l3_e3",
+                "media": null,
+                "misconception_note": "",
+                "prompt": "Complete the signature inside a `Deref` trait implementation.",
+                "sentence_parts": [
+                  "impl<T> Deref for MyBox<T> { type ",
+                  " = T; fn deref(&self) -> &Self::Target { &self.0 } }"
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "Target",
+                  "Output",
+                  "Item",
+                  "Inner"
+                ]
+              },
+              {
+                "explanation": "Together, allocation (`Box::new`), access (`*` / `Deref`), and teardown (`Drop` / `mem::drop`) form the full lifecycle of a single-owner smart pointer.",
+                "hint": "Match each syntax construct to its exact Rust mechanism.",
+                "id": "u1_l3_e4",
+                "media": null,
+                "misconception_note": "Remember `std::mem::drop` is just a regular function taking `T` by value—there is no magic keyword involved.",
+                "pairs": [
+                  {
+                    "left": "Box::new(val)",
+                    "right": "Allocates val on the heap and returns a stack pointer"
+                  },
+                  {
+                    "left": "*my_box",
+                    "right": "Runs *(my_box.deref())"
+                  },
+                  {
+                    "left": "std::mem::drop(my_box)",
+                    "right": "Takes ownership so Drop runs immediately"
+                  },
+                  {
+                    "left": "Closing brace `}`",
+                    "right": "Triggers Drop in reverse declaration order"
+                  }
+                ],
+                "prompt": "Match each expression to what happens under the hood.",
+                "type": "match_pairs"
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "practice",
+          "order_index": 3,
+          "subtitle": "Hands-on Rust coding drills",
+          "title": "Pointer Forge: Box, Deref & Drop Lab",
+          "xp_reward": 30
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Box<T> gives a type fixed pointer size on the stack while holding arbitrarily large or recursive data on the heap. Ownership remains strictly exclusive: one Box owns one heap allocation, and moving the Box transfers ownership by copying only the pointer.",
+                    "id": "blk_24b6393c",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Box<T> = single ownership + heap allocation + known stack size.",
+                    "id": "blk_e18a5cdd",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "One Owner, Heap Home, Fixed Stub.",
+                    "id": "blk_b0c91475",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A binary tree `enum Tree { Node(i32, Box<Tree>, Box<Tree>), Empty }` stays compact on the stack and cleans up every node automatically when dropped.",
+                    "filename": null,
+                    "id": "blk_1aad828e",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Box<T> gives a type fixed pointer size on the stack while holding arbitrarily large or recursive data on the heap. Ownership remains strictly exclusive: one Box owns one heap allocation, and moving the Box transfers ownership by copying only the pointer.",
+                "example": "A binary tree `enum Tree { Node(i32, Box<Tree>, Box<Tree>), Empty }` stays compact on the stack and cleans up every node automatically when dropped.",
+                "id": "u1_l4_c1",
+                "key_takeaway": "Box<T> = single ownership + heap allocation + known stack size.",
+                "mnemonic": "One Owner, Heap Home, Fixed Stub.",
+                "title": "Box<T> Synthesis: Size, Ownership, Speed"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Pairing ownership with `Drop` implements RAII: acquiring a resource (memory, file handle, network socket) ties it to an object's lifetime, and `Drop` guarantees cleanup even if a function returns early or panics. Combined with `Deref`, your resource wrapper feels transparent to callers.",
+                    "id": "blk_2e71db5f",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Deref provides zero-cost ergonomics while Drop guarantees leak-free deterministic cleanup.",
+                    "id": "blk_392ad9be",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Acquire in `new`, access via `Deref`, release in `Drop`.",
+                    "id": "blk_b4d5e533",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "std::fs::File closes its OS file descriptor automatically inside its `Drop` implementation.",
+                    "filename": null,
+                    "id": "blk_ebdfb3f2",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Pairing ownership with `Drop` implements RAII: acquiring a resource (memory, file handle, network socket) ties it to an object's lifetime, and `Drop` guarantees cleanup even if a function returns early or panics. Combined with `Deref`, your resource wrapper feels transparent to callers.",
+                "example": "std::fs::File closes its OS file descriptor automatically inside its `Drop` implementation.",
+                "id": "u1_l4_c2",
+                "key_takeaway": "Deref provides zero-cost ergonomics while Drop guarantees leak-free deterministic cleanup.",
+                "mnemonic": "Acquire in `new`, access via `Deref`, release in `Drop`.",
+                "title": "RAII: Resource Acquisition Is Initialization"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "`Option<Box<Node>>` gives `left` and `right` a fixed size (thanks to null-pointer optimization, it's even the exact size of a single pointer!) and owns each child node on the heap.",
+                "hint": "You want owned children with fixed compile-time size.",
+                "id": "u1_l4_e1",
+                "media": null,
+                "misconception_note": "Using `&Node` introduces lifetime parameters and cannot own newly constructed heap children; `Box<Node>` owns its subtree cleanly.",
+                "options": [
+                  "Node",
+                  "Box<Node>",
+                  "&Node",
+                  "Deref<Node>"
+                ],
+                "prompt": "You are designing a binary search tree in Rust: `struct Node { val: i32, left: Option<___>, right: Option<___> }`. What should fill the blanks for single-owner heap nodes?",
+                "type": "multiple_choice"
+              },
+              {
+                "explanation": "Variables are initialized top-to-bottom, accessed via Deref, and dropped at the closing brace in reverse order (`b` then `a`).",
+                "hint": "Creation goes A then B; destruction unwinds B then A.",
+                "id": "u1_l4_e2",
+                "items": [
+                  "Allocate Log(\"A\") on the heap and bind pointer `a`",
+                  "Allocate Log(\"B\") on the heap and bind pointer `b`",
+                  "Auto-dereference `a` to print \"A\"",
+                  "Run Drop for `b` and free Log(\"B\")",
+                  "Run Drop for `a` and free Log(\"A\")"
+                ],
+                "media": null,
+                "misconception_note": "Dropping `b` does not just pop the stack pointer; Box's `Drop` frees the heap allocation too.",
+                "prompt": "Trace the exact order of events in: `{ let a = Box::new(Log(\"A\")); let b = Box::new(Log(\"B\")); println!(\"{}\", a.0); }`.",
+                "type": "order_sequence"
+              },
+              {
+                "correction": "Rust unwinds the stack and still runs `Drop` on initialized local `Box<T>` variables",
+                "explanation": "During stack unwinding on panic, Rust runs `Drop` on every live local variable in reverse order, ensuring `Box<T>` frees its heap memory safely.",
+                "flawed_segment": "local `Box<T>` variables leak their heap memory because the closing brace was never reached normally",
+                "hint": "Think about what stack unwinding does to live local variables.",
+                "id": "u1_l4_e3",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Only `panic = \"abort\"` (which terminates the entire OS process immediately) or `std::mem::forget` skips unwinding; in normal unwinding, Drop still runs.",
+                "prompt": "Spot the subtle flaw in this statement about `Box<T>` and `Drop`.",
+                "statement": "If a function panics partway through execution, local `Box<T>` variables leak their heap memory because the closing brace was never reached normally.",
+                "type": "true_false_spot"
+              },
+              {
+                "correct_answers": [
+                  "Deref",
+                  "Drop"
+                ],
+                "explanation": "`Deref` governs dereferencing and deref coercion, while `Drop` governs destructor cleanup at scope exit.",
+                "hint": "One starts with 'De-' for dereferencing, the other with 'Dr-' for destruction.",
+                "id": "u1_l4_e4",
+                "media": null,
+                "misconception_note": "`Box` is a concrete smart pointer type, whereas `Deref` and `Drop` are traits implemented by smart pointers.",
+                "prompt": "Complete the summary of smart pointer traits.",
+                "sentence_parts": [
+                  "To make a custom wrapper support `*ptr` and automatic reference conversion, implement ",
+                  "; to run custom cleanup when it leaves scope, implement ",
+                  "."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "Deref",
+                  "Drop",
+                  "Box",
+                  "Clone"
+                ]
+              },
+              {
+                "correct_index": 1,
+                "explanation": "`String` is a smart pointer owning a heap buffer of UTF-8 bytes and implements `Deref<Target = str>`, so `&String` coerces smoothly to `&str`.",
+                "hint": "Think about how `Deref` connects owned smart pointers to borrowed slice types.",
+                "id": "u1_l4_e5",
+                "media": null,
+                "misconception_note": "No heap allocation or string copying happens during deref coercion—it just borrows a slice view of the existing bytes.",
+                "options": [
+                  "String and str are aliases for the exact same type.",
+                  "String implements `Deref<Target = str>`, enabling compile-time deref coercion from `&String` to `&str`.",
+                  "The compiler allocates a temporary `&str` copy on the heap during the call.",
+                  "Box<String> automatically converts every String into a static literal."
+                ],
+                "prompt": "Which statement best explains why `String` can be passed as `&str` to functions?",
+                "type": "multiple_choice"
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 4,
+          "subtitle": "Prove your mastery of Box, Deref & Drop",
+          "title": "Unit 1 Boss: The Heap Guardian",
+          "xp_reward": 40
+        }
+      ],
+      "order_index": 1,
+      "title": "Heap Mastery: Box<T>, Deref & Drop"
+    },
+    {
+      "building_type": "forge",
+      "color_theme": "blue",
+      "description": "Share single-threaded ownership across multiple readers, bend borrowing rules safely at runtime, and pick the ideal smart pointer for any design.",
+      "learning_objectives": [
+        "Share immutable ownership across multiple parts of a program using Rc<T>",
+        "Apply the interior mutability pattern with RefCell<T> and runtime borrow checking",
+        "Combine Rc<RefCell<T>> to enable multiple owners of mutable data",
+        "Compare Box<T>, Rc<T>, and RefCell<T> to choose the right pointer for your architecture"
+      ],
+      "levels": [
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Box<T> gives you a single owner, which breaks down when multiple parts of a program need to read the same heap data without knowing which part will finish last. Rc<T> (Reference Counted) solves this by keeping a count of how many owners point to a value on the heap, dropping the data only when the count hits zero.",
+                    "id": "blk_4fc7a347",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Rc<T> lets multiple owners share immutable heap data in a single thread by tracking active references at runtime.",
+                    "id": "blk_daefb5d2",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Rc = Roommate Checkout: the last roommate to leave turns off the lights (frees the memory).",
+                    "id": "blk_e1b64080",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Two linked lists sharing a common tail node (`b -> a` and `c -> a`) both own `a` via `Rc<List>`, so `a` stays alive until both `b` and `c` are gone.",
+                    "filename": null,
+                    "id": "blk_691b7d9c",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Box<T> gives you a single owner, which breaks down when multiple parts of a program need to read the same heap data without knowing which part will finish last. Rc<T> (Reference Counted) solves this by keeping a count of how many owners point to a value on the heap, dropping the data only when the count hits zero.",
+                "example": "Two linked lists sharing a common tail node (`b -> a` and `c -> a`) both own `a` via `Rc<List>`, so `a` stays alive until both `b` and `c` are gone.",
+                "id": "u2_l1_c1",
+                "key_takeaway": "Rc<T> lets multiple owners share immutable heap data in a single thread by tracking active references at runtime.",
+                "mnemonic": "Rc = Roommate Checkout: the last roommate to leave turns off the lights (frees the memory).",
+                "title": "Why One Owner Isn't Always Enough"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Calling `Rc::clone(&ptr)` does not copy the underlying data on the heap—it only creates a new pointer to the same allocation and increments the strong reference count by 1. You can inspect this count anytime with `Rc::strong_count(&ptr)` to watch ownership grow and shrink as handles enter and leave scope.",
+                    "id": "blk_72c40903",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Rc::clone is a cheap, constant-time operation that bumps the reference counter rather than duplicating heap memory.",
+                    "id": "blk_4821e5d7",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Think of `Rc::clone` as printing another spare key to the same house, not building a second house.",
+                    "id": "blk_c72812d6",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "If `let shared = Rc::new(String::from(\"config\"));` and you create `let reader = Rc::clone(&shared);`, `Rc::strong_count(&shared)` becomes 2.",
+                    "filename": null,
+                    "id": "blk_281f883c",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Calling `Rc::clone(&ptr)` does not copy the underlying data on the heap—it only creates a new pointer to the same allocation and increments the strong reference count by 1. You can inspect this count anytime with `Rc::strong_count(&ptr)` to watch ownership grow and shrink as handles enter and leave scope.",
+                "example": "If `let shared = Rc::new(String::from(\"config\"));` and you create `let reader = Rc::clone(&shared);`, `Rc::strong_count(&shared)` becomes 2.",
+                "id": "u2_l1_c2",
+                "key_takeaway": "Rc::clone is a cheap, constant-time operation that bumps the reference counter rather than duplicating heap memory.",
+                "mnemonic": "Think of `Rc::clone` as printing another spare key to the same house, not building a second house.",
+                "title": "Cloning Pointers, Not Data"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Rc<T> avoids the cost of thread-safe atomic counters, which means it is strictly for single-threaded scenarios (Rust will refuse to send it across threads). Moreover, Rc<T> only provides shared immutable access (`&T`) because allowing multiple owners to freely mutate the same data simultaneously would cause data races and dangling references.",
+                    "id": "blk_656b6017",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Rc<T> gives you multiple owners on one thread, with read-only access to keep aliasing safe.",
+                    "id": "blk_5078ff37",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Many Readers, One Thread, Zero Direct Writes.",
+                    "id": "blk_d4107fc8",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Multiple UI widgets reading a shared `Rc<ThemeConfig>` can all inspect colors safely, without any widget accidentally corrupting the theme.",
+                    "filename": null,
+                    "id": "blk_0ead45c2",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Rc<T> avoids the cost of thread-safe atomic counters, which means it is strictly for single-threaded scenarios (Rust will refuse to send it across threads). Moreover, Rc<T> only provides shared immutable access (`&T`) because allowing multiple owners to freely mutate the same data simultaneously would cause data races and dangling references.",
+                "example": "Multiple UI widgets reading a shared `Rc<ThemeConfig>` can all inspect colors safely, without any widget accidentally corrupting the theme.",
+                "id": "u2_l1_c3",
+                "key_takeaway": "Rc<T> gives you multiple owners on one thread, with read-only access to keep aliasing safe.",
+                "mnemonic": "Many Readers, One Thread, Zero Direct Writes.",
+                "title": "Single-Threaded & Immutable by Design"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 1,
+                "explanation": "`Rc::clone(&data)` only copies the pointer and increments the strong reference count by 1, leaving the underlying heap value untouched.",
+                "hint": "Think about the spare-key analogy: does it duplicate the house?",
+                "id": "u2_l1_e1",
+                "media": null,
+                "misconception_note": "Beginners see `.clone()` and assume an expensive deep copy; Rust programmers intentionally write `Rc::clone(&x)` instead of `x.clone()` to signal that only the reference count is being incremented.",
+                "options": [
+                  "Rust performs a deep copy of the heap data and creates a second independent allocation",
+                  "Rust creates a new Rc pointer to the existing heap data and increments the strong reference count",
+                  "Rust moves ownership away from `data`, making `data` unusable afterward",
+                  "Rust spawns a background thread to manage garbage collection for `data`"
+                ],
+                "prompt": "What actually happens in memory when you call `Rc::clone(&data)`?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "strong count",
+                  "zero",
+                  "single-threaded"
+                ],
+                "explanation": "Each `Rc::clone` increments the strong count and each `Drop` decrements it; when it hits zero on the single thread where it lives, the heap value is dropped.",
+                "hint": "When the last roommate leaves, how many people remain in the room?",
+                "id": "u2_l1_e2",
+                "media": null,
+                "misconception_note": "Some learners think memory is freed when the count drops to 1, but a count of 1 still means one active owner needs the data.",
+                "prompt": "Complete the rule for how Rc<T> cleans up memory.",
+                "sentence_parts": [
+                  "Rc<T> frees its heap allocation only when the ",
+                  " drops to ",
+                  ", and it is restricted to ",
+                  " code."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "strong count",
+                  "zero",
+                  "single-threaded",
+                  "multi-threaded",
+                  "one",
+                  "stack frame"
+                ]
+              },
+              {
+                "correction": "only access the inner value immutably through shared references",
+                "explanation": "Allowing multiple owners to mutate the same data directly would violate Rust's aliasing XOR mutability rule. `Rc<T>` only implements `Deref` (giving `&T`), not `DerefMut`.",
+                "flawed_segment": "directly mutate the inner value through any Rc handle",
+                "hint": "Does `Rc<T>` allow two owners to hold `&mut T` at the same time?",
+                "id": "u2_l1_e3",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Learners often confuse shared ownership with shared mutability; `Rc<T>` solves ownership sharing first, and requires `RefCell<T>` if you also need safe mutation.",
+                "prompt": "Evaluate this claim about Rc<T> capabilities.",
+                "statement": "Rc<T> lets multiple owners share heap data and directly mutate the inner value through any Rc handle.",
+                "type": "true_false_spot"
+              },
+              {
+                "explanation": "Ownership starts at 1, grows with each clone, shrinks as each handle leaves scope, and deallocates the heap data only when the final owner drops.",
+                "hint": "Track `strong_count` from 1 -> 2 -> 1 -> 0.",
+                "id": "u2_l1_e4",
+                "items": [
+                  "Call `Rc::new(String::from(\"hello\"))`, setting strong_count to 1",
+                  "Call `Rc::clone(&a)` to create `b`, raising strong_count to 2",
+                  "Variable `b` goes out of scope, dropping strong_count back to 1",
+                  "Variable `a` goes out of scope, dropping strong_count to 0 and freeing the String"
+                ],
+                "media": null,
+                "misconception_note": "Watch out for thinking the `String` is freed as soon as `a` (the original variable) leaves scope—if `b` is still alive, the data survives!",
+                "prompt": "Order these events chronologically during the lifetime of an `Rc<String>`.",
+                "type": "order_sequence"
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 4,
+                "expected_output": "After creating a: 1, inside inner scope: 2 (then 3 after adding c), after inner scope ends: 1.",
+                "explanation": "Seeing `Rc::strong_count` change automatically as scopes open and close cements how `Rc` piggybacks on Rust's deterministic `Drop` rules.",
+                "hint": "Use `let c = Rc::clone(&a);` right after `let b = Rc::clone(&a);`.",
+                "id": "u2_l1_e5",
+                "instruction": "Run the starter code in the Rust Playground (play.rust-lang.org) or your local `cargo run` project to watch `Rc::strong_count` rise and fall across nested scopes.",
+                "language": "rust",
+                "media": null,
+                "misconception_note": "Remember to pass `&a` (a reference) to `Rc::clone(&a)` and `Rc::strong_count(&a)`—both are associated functions, not methods, to avoid colliding with methods on `T`.",
+                "prompt": "Observe Rc::strong_count in Action",
+                "starter_code": "use std::rc::Rc;\n\nfn main() {\n    let a = Rc::new(String::from(\"Shared Graph Node\"));\n    println!(\"After creating a: {}\", Rc::strong_count(&a));\n\n    {\n        let b = Rc::clone(&a);\n        println!(\"Inside inner scope with b: {}\", Rc::strong_count(&a));\n        println!(\"b reads: {}\", b);\n    }\n\n    println!(\"After inner scope ends: {}\", Rc::strong_count(&a));\n}",
+                "steps": [
+                  "Paste the starter code into `main.rs` and run it before making changes.",
+                  "Add a third handle `c` inside the inner `{ ... }` block using `Rc::clone(&a)` and print the strong count.",
+                  "Verify that after the inner block ends, `strong_count(&a)` returns to 1 and the shared String is still readable."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/e68aa60e-7dc5-400b-af7a-1e536f78792f.jpg",
+          "level_type": "lesson",
+          "order_index": 1,
+          "subtitle": "Reference counting for multiple readers",
+          "title": "Sharing Ownership with Rc<T>",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Normally, Rust enforces borrowing rules at compile time: you cannot mutate a value through an immutable `&T` reference. Interior mutability flips the check from compile time to runtime using `RefCell<T>`, letting an outwardly immutable struct safely mutate data tucked inside it.",
+                    "id": "blk_644d8337",
+                    "type": "text"
+                  },
+                  {
+                    "content": "RefCell<T> moves Rust's borrow checking from compile time to runtime, enabling safe mutation through an immutable reference.",
+                    "id": "blk_aa9c95cf",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "RefCell = Runtime Security Guard: the outer door looks locked (`&self`), but the guard inside checks badges one visitor at a time.",
+                    "id": "blk_ab97f747",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A mock logger implementing a trait method `fn log(&self, msg: &str)` can still push messages into an internal `RefCell<Vec<String>>`.",
+                    "filename": null,
+                    "id": "blk_8992492d",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Normally, Rust enforces borrowing rules at compile time: you cannot mutate a value through an immutable `&T` reference. Interior mutability flips the check from compile time to runtime using `RefCell<T>`, letting an outwardly immutable struct safely mutate data tucked inside it.",
+                "example": "A mock logger implementing a trait method `fn log(&self, msg: &str)` can still push messages into an internal `RefCell<Vec<String>>`.",
+                "id": "u2_l2_c1",
+                "key_takeaway": "RefCell<T> moves Rust's borrow checking from compile time to runtime, enabling safe mutation through an immutable reference.",
+                "mnemonic": "RefCell = Runtime Security Guard: the outer door looks locked (`&self`), but the guard inside checks badges one visitor at a time.",
+                "title": "The Interior Mutability Pattern"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Instead of `&` and `&mut`, you ask a `RefCell<T>` for access via `.borrow()` (returning a `Ref<T>` smart pointer) or `.borrow_mut()` (returning a `RefMut<T>` smart pointer). RefCell tracks active borrows at runtime and enforces the exact same rule: many readers OR one writer, never both at once.",
+                    "id": "blk_a21e7de9",
+                    "type": "text"
+                  },
+                  {
+                    "content": "borrow() grants shared read access and borrow_mut() grants exclusive write access, tracked by smart pointer guards.",
+                    "id": "blk_42331cbf",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Many `borrow()`s can share the stage, but `borrow_mut()` demands a solo performance.",
+                    "id": "blk_758f4568",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Calling `cell.borrow_mut().push(42);` acquires a temporary `RefMut`, pushes `42`, and immediately releases the write lock at the semicolon.",
+                    "filename": null,
+                    "id": "blk_f247262c",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Instead of `&` and `&mut`, you ask a `RefCell<T>` for access via `.borrow()` (returning a `Ref<T>` smart pointer) or `.borrow_mut()` (returning a `RefMut<T>` smart pointer). RefCell tracks active borrows at runtime and enforces the exact same rule: many readers OR one writer, never both at once.",
+                "example": "Calling `cell.borrow_mut().push(42);` acquires a temporary `RefMut`, pushes `42`, and immediately releases the write lock at the semicolon.",
+                "id": "u2_l2_c2",
+                "key_takeaway": "borrow() grants shared read access and borrow_mut() grants exclusive write access, tracked by smart pointer guards.",
+                "mnemonic": "Many `borrow()`s can share the stage, but `borrow_mut()` demands a solo performance.",
+                "title": "borrow() and borrow_mut() at Runtime"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "If you ask `Box<T>` or standard references for two simultaneous `&mut` borrows, the compiler stops you before your program ever runs. If you create two overlapping `.borrow_mut()` guards on the same `RefCell<T>`, the code compiles cleanly—but panics at runtime the instant the second borrow is requested.",
+                    "id": "blk_b387ef7c",
+                    "type": "text"
+                  },
+                  {
+                    "content": "RefCell<T> preserves memory safety by panicking at runtime if borrowing rules are violated, rather than allowing data corruption.",
+                    "id": "blk_0c5b7611",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Compile-time error for `&mut`; runtime panic for `RefCell::borrow_mut`.",
+                    "id": "blk_53fe84ac",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Holding `let mut a = cell.borrow_mut();` and then calling `let mut b = cell.borrow_mut();` on the next line triggers `already borrowed: BorrowMutError`.",
+                    "filename": null,
+                    "id": "blk_6556dde8",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "If you ask `Box<T>` or standard references for two simultaneous `&mut` borrows, the compiler stops you before your program ever runs. If you create two overlapping `.borrow_mut()` guards on the same `RefCell<T>`, the code compiles cleanly—but panics at runtime the instant the second borrow is requested.",
+                "example": "Holding `let mut a = cell.borrow_mut();` and then calling `let mut b = cell.borrow_mut();` on the next line triggers `already borrowed: BorrowMutError`.",
+                "id": "u2_l2_c3",
+                "key_takeaway": "RefCell<T> preserves memory safety by panicking at runtime if borrowing rules are violated, rather than allowing data corruption.",
+                "mnemonic": "Compile-time error for `&mut`; runtime panic for `RefCell::borrow_mut`.",
+                "title": "The Cost of Breaking the Rules: Panic!"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 2,
+                "explanation": "`RefCell<T>` enforces Rust's borrowing rule (many immutable OR one mutable) at runtime; violating it causes a panic (`BorrowMutError`) rather than undefined behavior or blocking.",
+                "hint": "In a single thread, waiting forever would deadlock—what does RefCell do instead?",
+                "id": "u2_l2_e1",
+                "media": null,
+                "misconception_note": "Learners sometimes confuse `RefCell` with `Mutex` (which blocks threads). `RefCell` is single-threaded and panics immediately instead of waiting.",
+                "options": [
+                  "Rust silently overwrites the immutable borrow with the mutable borrow",
+                  "The thread blocks and waits until the `.borrow()` goes out of scope",
+                  "The program panics at runtime because an immutable and mutable borrow cannot coexist",
+                  "The compiler rejects the code with a lifetime error before execution"
+                ],
+                "prompt": "What happens if your code compiles with `RefCell<T>`, and at runtime you hold an active `.borrow()` while calling `.borrow_mut()` on the same `RefCell`?",
+                "type": "multiple_choice"
+              },
+              {
+                "explanation": "`borrow()` and `borrow_mut()` hand out RAII guard smart pointers (`Ref` and `RefMut`) whose `Drop` implementations automatically update the runtime borrow counter.",
+                "hint": "Think about what `Drop` does for the guard types returned by `RefCell`.",
+                "id": "u2_l2_e2",
+                "media": null,
+                "misconception_note": "Don't forget that `Ref<T>` and `RefMut<T>` hold the lock until they are dropped at the end of their scope—not just on the line where you mutate.",
+                "pairs": [
+                  {
+                    "left": ".borrow()",
+                    "right": "Returns a Ref<T> guard allowing multiple simultaneous readers"
+                  },
+                  {
+                    "left": ".borrow_mut()",
+                    "right": "Returns a RefMut<T> guard requiring exclusive write access"
+                  },
+                  {
+                    "left": "Ref<T> / RefMut<T>",
+                    "right": "Smart pointers that decrement RefCell's borrow count on Drop"
+                  },
+                  {
+                    "left": "BorrowMutError panic",
+                    "right": "Triggered when a second mutable borrow overlaps an active borrow"
+                  }
+                ],
+                "prompt": "Match each RefCell concept to its role.",
+                "type": "match_pairs"
+              },
+              {
+                "correct_answers": [
+                  "compile time",
+                  "runtime",
+                  "single"
+                ],
+                "explanation": "`RefCell<T>` trades compile-time verification for runtime verification while still assuming a single owner on a single thread.",
+                "hint": "RefCell changes *when* rules are checked, not *how many* owners exist.",
+                "id": "u2_l2_e3",
+                "media": null,
+                "misconception_note": "A frequent myth is that `RefCell<T>` allows multiple owners on its own. For multiple owners, you must wrap it in `Rc<T>`.",
+                "prompt": "Compare compile-time vs. runtime borrow checking.",
+                "sentence_parts": [
+                  "Standard references check borrowing rules at ",
+                  ", whereas RefCell<T> checks them at ",
+                  " and supports only ",
+                  " ownership."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "compile time",
+                  "runtime",
+                  "single",
+                  "shared",
+                  "link time"
+                ]
+              },
+              {
+                "correction": "still strictly enforces Rust's rule against having two active mutable borrows",
+                "explanation": "Interior mutability does not abolish borrowing rules—it enforces the exact same exclusivity rule at runtime instead of compile time.",
+                "flawed_segment": "disables Rust's rule against having two active mutable borrows",
+                "hint": "What happens if you call `.borrow_mut()` twice while holding both guards?",
+                "id": "u2_l2_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Beginners often treat `RefCell` as an 'escape hatch from the borrow checker.' It is really a *runtime* borrow checker!",
+                "prompt": "Spot whether this statement about RefCell<T> is accurate.",
+                "statement": "Because RefCell<T> checks borrows at runtime, it disables Rust's rule against having two active mutable borrows at the same time.",
+                "type": "true_false_spot"
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 4,
+                "expected_output": "First run panics with BorrowMutError; after scoping/dropping `first` and `second` separately, prints `[1, 2]`.",
+                "explanation": "Scoping `RefMut` guards tightly (or using one-line `list.borrow_mut().push(1);`) ensures runtime borrows are released immediately after use.",
+                "hint": "Both `first` and `second` must be dropped before `list.borrow()` runs.",
+                "id": "u2_l2_e5",
+                "instruction": "Run the code below to observe a `RefCell` panic in action, then fix the scope so the borrows never overlap.",
+                "language": "rust",
+                "media": null,
+                "misconception_note": "Notice you also have to drop `second` before calling `list.borrow()` inside `println!`, otherwise reading while `second` is still alive also panics!",
+                "prompt": "Trigger & Fix a RefCell Runtime Panic",
+                "starter_code": "use std::cell::RefCell;\n\nfn main() {\n    let list = RefCell::new(vec![]);\n\n    let mut first = list.borrow_mut();\n    first.push(1);\n\n    let mut second = list.borrow_mut(); // Panics while `first` is still alive!\n    second.push(2);\n\n    println!(\"{:?}\", list.borrow());\n}",
+                "steps": [
+                  "Run the starter code as written and observe the `already borrowed: BorrowMutError` panic.",
+                  "Wrap the first `borrow_mut()` in its own `{ ... }` block (or drop `first` explicitly with `drop(first);`) before requesting `second`.",
+                  "Re-run and verify the program prints `[1, 2]` cleanly without panicking."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "easy",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "lesson",
+          "order_index": 2,
+          "subtitle": "Safe mutation behind immutable handles",
+          "title": "Interior Mutability with RefCell<T>",
+          "xp_reward": 20
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Individually, `Rc<T>` gives you multiple owners with read-only access, and `RefCell<T>` gives you single-owner interior mutability. Wrap `RefCell<T>` inside `Rc<T>` as `Rc<RefCell<T>>`, and suddenly multiple owners can safely share AND mutate the same piece of data in a single thread.",
+                    "id": "blk_09254589",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Rc<RefCell<T>> combines shared ownership (outer Rc) with runtime-checked mutation (inner RefCell).",
+                    "id": "blk_c9d03cdd",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Rc is the shared hallway (many keys); RefCell is the conference room door inside (one speaker at a time).",
+                    "id": "blk_ad68d6b2",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A game's `Rc<RefCell<PlayerStats>>` lets both the HUD renderer and the combat system hold references to the player's health and update it in place.",
+                    "filename": null,
+                    "id": "blk_1e52a792",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Individually, `Rc<T>` gives you multiple owners with read-only access, and `RefCell<T>` gives you single-owner interior mutability. Wrap `RefCell<T>` inside `Rc<T>` as `Rc<RefCell<T>>`, and suddenly multiple owners can safely share AND mutate the same piece of data in a single thread.",
+                "example": "A game's `Rc<RefCell<PlayerStats>>` lets both the HUD renderer and the combat system hold references to the player's health and update it in place.",
+                "id": "u2_l3_c1",
+                "key_takeaway": "Rc<RefCell<T>> combines shared ownership (outer Rc) with runtime-checked mutation (inner RefCell).",
+                "mnemonic": "Rc is the shared hallway (many keys); RefCell is the conference room door inside (one speaker at a time).",
+                "title": "The Power Duo: Rc<RefCell<T>>"
+              },
+              {
+                "blocks": [
+                  {
+                    "content": "Working with `Rc<RefCell<String>>` looks smooth thanks to Deref coercion from Unit 1: calling `shared.borrow_mut()` works automatically because `Rc<T>` implements `Deref` to `T` (`RefCell<String>`). When your `RefMut` guard drops, `Drop` runs deterministically to unlock the `RefCell`, and when the last `Rc` drops, `Drop` cleans up the heap.",
+                    "id": "blk_b3db6a83",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Deref and Drop power both Rc and RefCell behind the scenes, turning nested smart pointers into ergonomic handles.",
+                    "id": "blk_9c9ac141",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Deref opens the outer Rc envelope; Drop locks the RefCell door and sweeps up the heap.",
+                    "id": "blk_319f12c6",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "Calling `node.borrow_mut().push_str(\"!\")` dereferences `Rc -> RefCell`, acquires `RefMut`, then dereferences `RefMut -> String` in one line!",
+                    "filename": null,
+                    "id": "blk_abc3189a",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Working with `Rc<RefCell<String>>` looks smooth thanks to Deref coercion from Unit 1: calling `shared.borrow_mut()` works automatically because `Rc<T>` implements `Deref` to `T` (`RefCell<String>`). When your `RefMut` guard drops, `Drop` runs deterministically to unlock the `RefCell`, and when the last `Rc` drops, `Drop` cleans up the heap.",
+                "example": "Calling `node.borrow_mut().push_str(\"!\")` dereferences `Rc -> RefCell`, acquires `RefMut`, then dereferences `RefMut -> String` in one line!",
+                "id": "u2_l3_c2",
+                "key_takeaway": "Deref and Drop power both Rc and RefCell behind the scenes, turning nested smart pointers into ergonomic handles.",
+                "mnemonic": "Deref opens the outer Rc envelope; Drop locks the RefCell door and sweeps up the heap.",
+                "title": "Interleaved Recall: Deref Coercion + Smart Pointers"
+              }
+            ],
+            "exercises": [
+              {
+                "correct_index": 0,
+                "explanation": "Putting `Rc` on the outside shares ownership of the `RefCell<T>` across multiple handles so every owner can call `.borrow_mut()` on the same `T`. Putting `RefCell` on the outside would only give one owner a mutable slot holding an immutable `Rc<T>`.",
+                "hint": "Read the type from outside in: what do you want multiple handles to share?",
+                "id": "u2_l3_e1",
+                "media": null,
+                "misconception_note": "Ordering matters in nested smart pointers! Always read from outside in: outer layer = ownership model (`Rc`), inner layer = mutability model (`RefCell`).",
+                "options": [
+                  "`RefCell<Rc<T>>` would let owners swap which `Rc` pointer sits in the cell, not share mutable access to `T` across multiple `Rc` handles",
+                  "`RefCell<Rc<T>>` does not compile in Rust because `Rc` does not implement `Copy`",
+                  "`Rc` only accepts `RefCell` as a generic parameter",
+                  "`RefCell<Rc<T>>` automatically makes the data thread-safe"
+                ],
+                "prompt": "Why do we write `Rc<RefCell<T>>` instead of `RefCell<Rc<T>>` when multiple owners need to mutate the same `T`?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "Deref",
+                  "Drop"
+                ],
+                "explanation": "From Unit 1: `Deref` lets `Rc<RefCell<T>>` behave like `&RefCell<T>` for method calls, while `Drop` ensures deterministic cleanup when the `Ref<T>` guard goes out of scope.",
+                "hint": "Recall the two foundational smart pointer traits from Unit 1.",
+                "id": "u2_l3_e2",
+                "media": null,
+                "misconception_note": "Don't overlook `Deref`! Without `Deref`, you would have to manually unwrap the `Rc` before calling `.borrow()`.",
+                "prompt": "Connect Unit 1's traits to Unit 2's `Rc<RefCell<T>>` pattern.",
+                "sentence_parts": [
+                  "Calling `.borrow()` directly on an `Rc<RefCell<T>>` works because `Rc` implements the ",
+                  " trait, and the returned `Ref<T>` releases its borrow automatically via the ",
+                  " trait."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "Deref",
+                  "Drop",
+                  "Clone",
+                  "Copy",
+                  "Send"
+                ]
+              },
+              {
+                "explanation": "First wrap the initial value in `Rc<RefCell<T>>`, then clone the `Rc` handles for each owner, mutate via `borrow_mut()` in a tightly scoped statement, and read the shared update from any owner.",
+                "hint": "Creation -> Cloning handles -> Mutating -> Reading.",
+                "id": "u2_l3_e3",
+                "items": [
+                  "Create the shared state with `let counter = Rc::new(RefCell::new(0));`",
+                  "Share ownership by calling `let worker_a = Rc::clone(&counter);` and `let worker_b = Rc::clone(&counter);`",
+                  "Mutate through one handle in a short scope: `*worker_a.borrow_mut() += 5;`",
+                  "Read the updated value through the other handle: `println!(\"{}\", worker_b.borrow());`"
+                ],
+                "media": null,
+                "misconception_note": "If you kept the `RefMut` from `worker_a.borrow_mut()` in a local variable and didn't drop it before `worker_b.borrow()`, step 4 would panic!",
+                "prompt": "Put the steps to safely share and mutate a counter across two modules using `Rc<RefCell<i32>>` in order.",
+                "type": "order_sequence"
+              },
+              {
+                "correction": "still possible to leak memory if two nodes form a reference cycle pointing to each other",
+                "explanation": "If node A holds an `Rc` to node B and node B holds an `Rc` to node A (made easy by `RefCell` mutating links after creation), their strong counts never reach 0—causing a reference cycle leak.",
+                "flawed_segment": "completely impossible to create a memory leak with it",
+                "hint": "What happens if A owns B and B owns A when both external handles drop?",
+                "id": "u2_l3_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Safe Rust prevents *undefined behavior* (like use-after-free), not *memory leaks*! Reference cycles are the classic trade-off of `Rc<RefCell<T>>` (which `Weak<T>` helps break later).",
+                "prompt": "Check this claim about `Rc<RefCell<T>>` and memory leaks.",
+                "statement": "Because `Rc<RefCell<T>>` uses automatic reference counting, it is completely impossible to create a memory leak with it.",
+                "type": "true_false_spot"
+              },
+              {
+                "category": "programming",
+                "estimated_minutes": 5,
+                "expected_output": "Events: [\"auth: login ok\", \"billing: invoice paid\", \"audit: checked\"]",
+                "explanation": "Writing `Rc<RefCell<Vec<String>>>` hands-on proves how each handle can mutate the shared vector sequentially without fighting the compiler.",
+                "hint": "Use `let audit_log = Rc::clone(&master_log);` followed by `audit_log.borrow_mut().push(String::from(\"audit: checked\"));`.",
+                "id": "u2_l3_e5",
+                "instruction": "Practice combining `Rc` and `RefCell` so two independent components (`auth` and `billing`) append events to the same shared log.",
+                "language": "rust",
+                "media": null,
+                "misconception_note": "Notice each `.borrow_mut().push(...)` ends at the semicolon, dropping the `RefMut` right away so the next handle can borrow cleanly.",
+                "prompt": "Build a Shared Event Log with Rc<RefCell<Vec<String>>>",
+                "starter_code": "use std::cell::RefCell;\nuse std::rc::Rc;\n\nfn main() {\n    let master_log = Rc::new(RefCell::new(Vec::new()));\n\n    let auth_log = Rc::clone(&master_log);\n    let billing_log = Rc::clone(&master_log);\n\n    auth_log.borrow_mut().push(String::from(\"auth: login ok\"));\n    billing_log.borrow_mut().push(String::from(\"billing: invoice paid\"));\n\n    // Add audit_log here!\n\n    println!(\"Events: {:?}\", master_log.borrow());\n}",
+                "steps": [
+                  "Run the starter code to verify how `auth_log` and `billing_log` share the same `Vec<String>`.",
+                  "Add a third `Rc::clone(&master_log)` named `audit_log` and push `\"audit: checked\"` to it.",
+                  "Print the final log via `master_log.borrow()` and confirm all three messages appear in order."
+                ],
+                "type": "guided_activity"
+              }
+            ]
+          },
+          "difficulty": "medium",
+          "exercises": [],
+          "image_url": "https://r2.raenardcruz.com/levels/9d8f5f23-0d77-4f77-af23-26e38d5c36d7.jpg",
+          "level_type": "practice",
+          "order_index": 3,
+          "subtitle": "Combining Rc and RefCell in practice",
+          "title": "Shared State Workshop",
+          "xp_reward": 25
+        },
+        {
+          "concept_cards": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "blocks": [
+                  {
+                    "content": "Choosing the right pointer comes down to two questions: Who owns the data, and when are borrows checked? Use `Box<T>` for single ownership on the heap (and recursive types); `Rc<T>` for multiple read-only owners on one thread; `RefCell<T>` for single-owner interior mutability; and `Rc<RefCell<T>>` when multiple owners on one thread need shared mutability.",
+                    "id": "blk_4d4774bf",
+                    "type": "text"
+                  },
+                  {
+                    "content": "Reach for the simplest pointer first: Box<T> -> Rc<T> or RefCell<T> -> Rc<RefCell<T>> only when needed.",
+                    "id": "blk_397c79d5",
+                    "title": "Key Takeaway",
+                    "type": "callout",
+                    "variant": "takeaway"
+                  },
+                  {
+                    "content": "Box = Solo Heap; Rc = Shared Read; RefCell = Solo Runtime Mutate; Rc<RefCell> = Shared Runtime Mutate.",
+                    "id": "blk_f7875eea",
+                    "title": "Memory Hook",
+                    "type": "callout",
+                    "variant": "mnemonic"
+                  },
+                  {
+                    "caption": "Example",
+                    "code": "A recursive AST owned by one parser uses `Box<Expr>`; a shared read-only config uses `Rc<Config>`; a shared mutable graph node uses `Rc<RefCell<Node>>`.",
+                    "filename": null,
+                    "id": "blk_73f42a32",
+                    "language": "text",
+                    "type": "code"
+                  }
+                ],
+                "body": "Choosing the right pointer comes down to two questions: Who owns the data, and when are borrows checked? Use `Box<T>` for single ownership on the heap (and recursive types); `Rc<T>` for multiple read-only owners on one thread; `RefCell<T>` for single-owner interior mutability; and `Rc<RefCell<T>>` when multiple owners on one thread need shared mutability.",
+                "example": "A recursive AST owned by one parser uses `Box<Expr>`; a shared read-only config uses `Rc<Config>`; a shared mutable graph node uses `Rc<RefCell<Node>>`.",
+                "id": "u2_l4_c1",
+                "key_takeaway": "Reach for the simplest pointer first: Box<T> -> Rc<T> or RefCell<T> -> Rc<RefCell<T>> only when needed.",
+                "mnemonic": "Box = Solo Heap; Rc = Shared Read; RefCell = Solo Runtime Mutate; Rc<RefCell> = Shared Runtime Mutate.",
+                "title": "The Smart Pointer Decision Matrix"
+              }
+            ],
+            "exercises": [
+              {
+                "explanation": "Single-owner recursion needs `Box<T>` (Unit 1 callback!), multi-owner read-only needs `Rc<T>`, single-owner `&self` mutation needs `RefCell<T>`, and multi-owner mutation needs `Rc<RefCell<T>>`.",
+                "hint": "Check both dimensions for each case: single vs. multiple owners, and immutable vs. interior-mutable.",
+                "id": "u2_l4_e1",
+                "media": null,
+                "misconception_note": "Avoid reaching for `Rc<RefCell<T>>` everywhere 'just in case'—every unnecessary `Rc` or `RefCell` adds runtime overhead and trades compile-time guarantees for runtime panics.",
+                "pairs": [
+                  {
+                    "left": "A recursive binary tree node with a single parent owner",
+                    "right": "Box<T>"
+                  },
+                  {
+                    "left": "A large read-only lookup table shared by three UI panels on one thread",
+                    "right": "Rc<T>"
+                  },
+                  {
+                    "left": "A mock object that records calls inside an immutable `&self` method",
+                    "right": "RefCell<T>"
+                  },
+                  {
+                    "left": "A shared task queue read and updated by multiple widgets on the main thread",
+                    "right": "Rc<RefCell<T>>"
+                  }
+                ],
+                "prompt": "Architect Challenge: Match each real-world requirement to the ideal smart pointer.",
+                "type": "match_pairs"
+              },
+              {
+                "correct_index": 1,
+                "explanation": "Like `Box<List>`, `Rc<List>` is a pointer of known fixed size on the stack (solving the infinite-size recursion problem from Unit 1), while adding shared ownership for multiple list heads.",
+                "hint": "Does `Rc<List>` also have a known size at compile time?",
+                "id": "u2_l4_e2",
+                "media": null,
+                "misconception_note": "Learners sometimes think `Box<T>` is the *only* pointer that breaks infinite recursion; any pointer indirection (`Box`, `Rc`, `&`) gives the enum a fixed size.",
+                "options": [
+                  "Box<List> — because recursive types always require Box",
+                  "Rc<List> — because it gives fixed-size indirection AND allows multiple owners to share the tail",
+                  "RefCell<List> — because recursive types need runtime borrow checking",
+                  "Box<RefCell<List>> — because Box handles the heap and RefCell handles cloning"
+                ],
+                "prompt": "Recall Unit 1 + Unit 2: You are designing a single-threaded `List` enum (`Cons(i32, ...)` and `Nil`) where multiple heads must share the same tail nodes, AND you never need to mutate node values after creation. Which type should wrap the tail?",
+                "type": "multiple_choice"
+              },
+              {
+                "correct_answers": [
+                  "Box<T>",
+                  "RefCell<T>",
+                  "panic"
+                ],
+                "explanation": "`Box<T>` relies purely on compile-time ownership and borrow checks (zero runtime tracking), while `RefCell<T>` tracks borrows dynamically and panics on rule violations.",
+                "hint": "First blank: Unit 1's zero-overhead heap pointer. Last blank: what happens at runtime when RefCell rules fail?",
+                "id": "u2_l4_e3",
+                "media": null,
+                "misconception_note": "Remember that `Rc<T>` has a runtime *reference* counter, not a runtime *borrow* counter—only `RefCell<T>` panics on overlapping mutable borrows.",
+                "prompt": "Complete this architecture audit comparing compile-time and runtime trade-offs.",
+                "sentence_parts": [
+                  "Using ",
+                  " incurs zero runtime borrow-checking cost and catches aliasing bugs at compile time, whereas ",
+                  " adds a runtime borrow counter and will ",
+                  " if borrowing rules are broken."
+                ],
+                "type": "fill_blank",
+                "word_bank": [
+                  "Box<T>",
+                  "RefCell<T>",
+                  "panic",
+                  "deadlock",
+                  "Rc<T>"
+                ]
+              },
+              {
+                "correction": "only on a single thread, because neither Rc<T> nor RefCell<T> is thread-safe",
+                "explanation": "Both `Rc<T>` and `RefCell<T>` use non-atomic counters for speed and do not implement `Send` or `Sync`. Rust's compiler will reject sending `Rc<RefCell<T>>` across threads (where `Arc<Mutex<T>>` is used instead).",
+                "flawed_segment": "across multiple background OS threads, wrapping it in Rc<RefCell<T>>",
+                "hint": "Does `Rc` use atomic reference counting?",
+                "id": "u2_l4_e4",
+                "is_true": false,
+                "media": null,
+                "misconception_note": "Always check threading requirements first! `Rc` and `RefCell` are strictly single-threaded tools.",
+                "prompt": "Boss Debugging Check: Spot any flaw in this architectural claim.",
+                "statement": "If you need to share mutable state across multiple background OS threads, wrapping it in Rc<RefCell<T>> is the safest idiomatic choice.",
+                "type": "true_false_spot"
+              },
+              {
+                "explanation": "Debugging `RefCell` panics always comes down to shortening guard lifetimes so `Drop` runs before the next borrow begins.",
+                "hint": "Find the overlapping guard -> shrink its scope -> verify exclusivity -> test.",
+                "id": "u2_l4_e5",
+                "items": [
+                  "Locate where a `Ref` or `RefMut` guard is stored in a variable whose scope overlaps a second `.borrow_mut()` call",
+                  "Extract the needed read value (or finish mutating) inside a smaller `{ ... }` block so the first guard drops early",
+                  "Verify no `borrow()` and `borrow_mut()` guards stay alive simultaneously on the same `RefCell`",
+                  "Run tests to confirm the runtime panic is gone and `Drop` releases each borrow deterministically"
+                ],
+                "media": null,
+                "misconception_note": "Even an immutable `borrow()` left alive across a `borrow_mut()` call causes a panic—not just two `borrow_mut()` calls!",
+                "prompt": "Order these refactoring steps to fix a function that panics with `BorrowMutError` on an `Rc<RefCell<State>>`.",
+                "type": "order_sequence"
+              }
+            ]
+          },
+          "difficulty": "hard",
+          "exercises": [],
+          "image_url": null,
+          "level_type": "boss_review",
+          "order_index": 4,
+          "subtitle": "Select and debug the right smart pointer",
+          "title": "Unit 2 Boss: Smart Pointer Architect",
+          "xp_reward": 40
+        }
+      ],
+      "order_index": 2,
+      "title": "Shared Worlds: Rc<T>, RefCell<T> & Architecture"
+    }
+  ]
+}
