@@ -214,7 +214,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": null,
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "Requests, latency, and bottlenecks",
@@ -227,6 +226,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_cfef871b",
+                    "url": "https://r2.raenardcruz.com/levels/33db717a-ad42-4128-92ea-b32a1e936edb.jpg",
+                    "alt": "Scaling Up vs. Out",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Vertical scaling (scaling up) means upgrading your existing server with a beefier CPU and more RAM. Horizontal scaling (scaling out) means adding more servers side-by-side to share the workload. Vertical scaling is simple but hits a hard hardware ceiling; horizontal scaling scales almost infinitely.",
                     "id": "blk_eb7c1349",
@@ -443,7 +449,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/33db717a-ad42-4128-92ea-b32a1e936edb.jpg",
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "Load balancers and stateless design",
@@ -610,7 +615,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": null,
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "Caching and architecture sketching",
@@ -808,7 +812,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "Unit 1 Boss Challenge",
@@ -835,6 +838,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_e1747513",
+                    "url": "https://r2.raenardcruz.com/levels/69b63bdb-5b31-47fb-9d88-12eafbd86581.jpg",
+                    "alt": "SQL vs. NoSQL",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "SQL databases store data in rigid tables with predefined columns and rows, just like interconnected spreadsheets. They use foreign keys to link tables together and guarantee ACID transactions so money transfers or inventory counts never end up half-finished.",
                     "id": "blk_3c90d3f6",
@@ -1046,7 +1056,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/69b63bdb-5b31-47fb-9d88-12eafbd86581.jpg",
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "Picking the right vault",
@@ -1059,6 +1068,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_daeb90f6",
+                    "url": "https://r2.raenardcruz.com/levels/0e2b689d-77c2-4378-b3a3-8a6ec73f1ad1.jpg",
+                    "alt": "Replicas & Shards",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Most apps read data far more often than they write it—think 100 people viewing a post for every 1 person editing it. With Primary-Replica replication, one Primary database handles all writes and copies changes to one or more Read Replicas, which absorb read traffic and act as hot backups if the Primary fails.",
                     "id": "blk_aa038dfe",
@@ -1265,7 +1281,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/0e2b689d-77c2-4378-b3a3-8a6ec73f1ad1.jpg",
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "Copying and splitting data",
@@ -1444,7 +1459,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": null,
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "Hands-on query & shard drills",
@@ -1596,7 +1610,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "Unit 2 Boss Challenge",
@@ -1623,6 +1636,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_8daa225d",
+                    "url": "https://r2.raenardcruz.com/levels/1b2df27d-9187-4455-94cb-58fbd9b80b9d.jpg",
+                    "alt": "Queues & Workers",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "In synchronous processing, the user waits staring at a loading spinner until every slow task finishes. With asynchronous processing, the API server acknowledges the request right away and hands the heavy work off to run in the background.",
                     "id": "blk_33408649",
@@ -1836,7 +1856,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/1b2df27d-9187-4455-94cb-58fbd9b80b9d.jpg",
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "Async processing power",
@@ -2060,7 +2079,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": null,
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "Edge speed and traffic shields",
@@ -2073,6 +2091,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_fcf2e006",
+                    "url": "https://r2.raenardcruz.com/levels/14dcbcf7-caed-48a6-83eb-2567281ec203.jpg",
+                    "alt": "Failure Mode Drills",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "When a network cable gets cut between two database nodes—a Partition (P)—they cannot talk to each other. At that moment, your distributed system must choose between Consistency (C: refuse writes so nobody sees stale or conflicting data) or Availability (A: keep answering requests even if nodes temporarily disagree).",
                     "id": "blk_04fd1867",
@@ -2239,7 +2264,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/14dcbcf7-caed-48a6-83eb-2567281ec203.jpg",
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "CAP theorem & circuit breakers",
@@ -2388,7 +2412,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "Unit 3 Boss Challenge",

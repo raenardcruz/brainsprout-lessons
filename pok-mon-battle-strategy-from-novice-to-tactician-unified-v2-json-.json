@@ -27,6 +27,13 @@
               {
                 "blocks": [
                   {
+                    "type": "image",
+                    "id": "img_b8762a1b",
+                    "url": "https://r2.raenardcruz.com/levels/7ed3cd7c-0d7b-431c-ae46-8cbc1bbd3610.jpg",
+                    "alt": "Type Matchups & Dual Typing",
+                    "caption": "AI Illustration"
+                  },
+                  {
                     "content": "Every attacking move has a type that compares against the defender's type. Super effective hits deal 2x damage, not very effective hits deal 0.5x damage, and immunities deal 0x damage regardless of how strong the move looks.",
                     "id": "blk_a32321e6",
                     "type": "text"
@@ -221,7 +228,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/7ed3cd7c-0d7b-431c-ae46-8cbc1bbd3610.jpg",
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "How multipliers stack and cancel",
@@ -234,6 +240,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_c86d2f76",
+                    "url": "https://r2.raenardcruz.com/levels/3ce70a85-de38-48b9-84f8-a0b9c7a060ae.jpg",
+                    "alt": "STAB & The Physical/Special Split",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Whenever a Pokémon uses an attacking move that shares one of its own types, the move receives a 1.5x power boost called STAB. A 80-power Water move used by a Water Pokémon effectively hits like a 120-power move before type matchups even apply.",
                     "id": "blk_189b5eeb",
@@ -431,7 +444,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/3ce70a85-de38-48b9-84f8-a0b9c7a060ae.jpg",
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "Matching moves to the right stats",
@@ -591,7 +603,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": null,
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "Playing around Speed and bad matchups",
@@ -777,7 +788,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "Combine math, typing, and tempo",
@@ -804,6 +814,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_4244ef0b",
+                    "url": "https://r2.raenardcruz.com/levels/23e53341-50cc-4001-a5aa-1311bc07e087.jpg",
+                    "alt": "Status Conditions & Hazards",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Status moves don't deal instant damage, yet they can neutralize a terrifying opponent for the rest of the match. Burn cuts a Pokemon's Physical Attack damage in half (while chipping 1/16 max HP per turn), and Paralysis cuts Speed in half with a 25% chance to skip a turn entirely.",
                     "id": "blk_13ad1a92",
@@ -1015,7 +1032,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/23e53341-50cc-4001-a5aa-1311bc07e087.jpg",
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "Winning battles without direct attacks",
@@ -1239,7 +1255,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": null,
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "When to power up vs attack immediately",
@@ -1252,6 +1267,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_aa443a7c",
+                    "url": "https://r2.raenardcruz.com/levels/af5c5d48-8e13-426c-9196-3e50a2509012.jpg",
+                    "alt": "Building Balanced Cores",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "A team core is a small group of teammates whose types cover each other's weaknesses. In a Fire-Water-Grass core, Water covers Fire's weakness to Water/Ground, Grass covers Water's weakness to Electric/Grass, and Fire covers Grass's weakness to Fire/Ice/Bug—creating reliable safe switch-ins.",
                     "id": "blk_5b959610",
@@ -1426,7 +1448,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/af5c5d48-8e13-426c-9196-3e50a2509012.jpg",
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "Covering weaknesses across teammates",
@@ -1576,7 +1597,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "Full-team tactical decision making",

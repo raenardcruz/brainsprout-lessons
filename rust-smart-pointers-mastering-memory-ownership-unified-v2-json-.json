@@ -244,7 +244,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": null,
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "Fixed-size pointers to dynamic heap data",
@@ -257,6 +256,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_8166696f",
+                    "url": "https://r2.raenardcruz.com/levels/5ce4ac00-6ff5-40f5-a668-87ef2e0a2594.jpg",
+                    "alt": "The Deref & Drop Lifecycle",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Implementing the Deref trait lets you use the `*` operator on a custom smart pointer just like a regular reference. Under the hood, when you write `*y`, Rust actually runs `*(y.deref())` so the trait returns a reference `&T` without moving ownership out of the smart pointer.",
                     "id": "blk_1235d4ba",
@@ -461,7 +467,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/5ce4ac00-6ff5-40f5-a668-87ef2e0a2594.jpg",
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "Ergonomic access and automatic cleanup",
@@ -638,7 +643,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": null,
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "Hands-on Rust coding drills",
@@ -814,7 +818,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "Prove your mastery of Box, Deref & Drop",
@@ -842,6 +845,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_dff5f1eb",
+                    "url": "https://r2.raenardcruz.com/levels/e68aa60e-7dc5-400b-af7a-1e536f78792f.jpg",
+                    "alt": "Sharing Ownership with Rc<T>",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Box<T> gives you a single owner, which breaks down when multiple parts of a program need to read the same heap data without knowing which part will finish last. Rc<T> (Reference Counted) solves this by keeping a count of how many owners point to a value on the heap, dropping the data only when the count hits zero.",
                     "id": "blk_4fc7a347",
@@ -1049,7 +1059,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/e68aa60e-7dc5-400b-af7a-1e536f78792f.jpg",
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "Reference counting for multiple readers",
@@ -1280,7 +1289,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": null,
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "Safe mutation behind immutable handles",
@@ -1293,6 +1301,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_e4a6b05d",
+                    "url": "https://r2.raenardcruz.com/levels/9d8f5f23-0d77-4f77-af23-26e38d5c36d7.jpg",
+                    "alt": "Shared State Workshop",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Individually, `Rc<T>` gives you multiple owners with read-only access, and `RefCell<T>` gives you single-owner interior mutability. Wrap `RefCell<T>` inside `Rc<T>` as `Rc<RefCell<T>>`, and suddenly multiple owners can safely share AND mutate the same piece of data in a single thread.",
                     "id": "blk_09254589",
@@ -1460,7 +1475,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/9d8f5f23-0d77-4f77-af23-26e38d5c36d7.jpg",
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "Combining Rc and RefCell in practice",
@@ -1612,7 +1626,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "Select and debug the right smart pointer",

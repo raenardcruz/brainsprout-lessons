@@ -247,7 +247,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": null,
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "Needs, wants, and real value propositions",
@@ -467,7 +466,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": null,
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "Segmentation, targeting, and positioning",
@@ -480,6 +478,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_2f0ab467",
+                    "url": "https://r2.raenardcruz.com/levels/2e6c40ff-6ca3-4315-8990-9428c8af704d.jpg",
+                    "alt": "The 4 Ps in Action",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Once STP sets your target and positioning, you bring it to life through the Marketing Mix—Product, Price, Place, and Promotion. Every 'P' silently signals your brand positioning: high price paired with luxury packaging and exclusive boutiques whispers prestige, while simple packaging in bulk warehouse clubs whispers smart value.",
                     "id": "blk_3d180f61",
@@ -660,7 +665,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/2e6c40ff-6ca3-4315-8990-9428c8af704d.jpg",
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "Hands-on positioning and mix drills",
@@ -848,7 +852,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "Diagnose and fix real launch plans",
@@ -875,6 +878,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_72797321",
+                    "url": "https://r2.raenardcruz.com/levels/1d5b65e6-c205-4008-aea9-4475c1deee61.jpg",
+                    "alt": "Features Tell, Outcomes Sell",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "A feature is what your product has or does, like a 12-hour battery. A benefit is what that feature enables, like working from a cafe without hunting for an outlet. The deepest level—transformation—is who the buyer becomes, such as a calm, location-free creator who never misses a deadline.",
                     "id": "blk_470f018c",
@@ -1082,7 +1092,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/1d5b65e6-c205-4008-aea9-4475c1deee61.jpg",
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "Storytelling and buyer psychology",
@@ -1095,6 +1104,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_a8d00cdc",
+                    "url": "https://r2.raenardcruz.com/levels/09e69005-9a55-495e-a5eb-c188209929bf.jpg",
+                    "alt": "The Media Trifecta",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Every marketing channel fits into three buckets. Paid media rents immediate attention through ads and sponsorships. Owned media consists of assets you control directly—like your website, email list, and podcast. Earned media is attention people give you freely through word-of-mouth, press, and organic shares.",
                     "id": "blk_45fd4327",
@@ -1308,7 +1324,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/09e69005-9a55-495e-a5eb-c188209929bf.jpg",
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "Owned, earned, and paid channels",
@@ -1488,7 +1503,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": null,
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "Rewrite weak ads into sharp hooks",
@@ -1638,7 +1652,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "Allocate a realistic launch budget",
@@ -1665,6 +1678,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_2ca658c5",
+                    "url": "https://r2.raenardcruz.com/levels/8bf60272-2697-478d-a2d8-047e680d4c74.jpg",
+                    "alt": "Signal vs. Vanity Metrics",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Vanity metrics look impressive on a slide—like raw page views, social followers, or ad impressions—but they do not tell you if your business is healthy or what action to take next. Actionable signals, such as conversion rate, trial-to-paid percentage, and repeat purchase rate, directly connect customer behavior to sustainable revenue.",
                     "id": "blk_6dc25fc7",
@@ -1881,7 +1901,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/8bf60272-2697-478d-a2d8-047e680d4c74.jpg",
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "CAC, LTV, and funnel math",
@@ -2099,7 +2118,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": null,
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "Hypotheses, A/B tests, and iteration",
@@ -2112,6 +2130,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_43a8e881",
+                    "url": "https://r2.raenardcruz.com/levels/ce06303e-376d-43ec-8d4e-e46325b3710f.jpg",
+                    "alt": "Funnel Rescue Drills",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "A marketing funnel multiplies stage by stage: Awareness -> Click -> Signup -> Activation -> Purchase -> Retention. Because stages multiply together, improving the stage with the steepest drop-off creates the biggest total lift with the least wasted effort. Fixing a 90% drop-off beats polishing a step that already converts at 70%.",
                     "id": "blk_0e0388df",
@@ -2293,7 +2318,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/ce06303e-376d-43ec-8d4e-e46325b3710f.jpg",
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "Pinpoint drop-offs and test fixes",
@@ -2443,7 +2467,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "Full-stack strategy, channels, and metrics",

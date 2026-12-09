@@ -29,6 +29,13 @@
               {
                 "blocks": [
                   {
+                    "type": "image",
+                    "id": "img_42b52073",
+                    "url": "https://r2.raenardcruz.com/levels/3e0f0a64-c303-466f-81fc-d9c4f5a08184.jpg",
+                    "alt": "Cargo & Your First Program",
+                    "caption": "AI Illustration"
+                  },
+                  {
                     "content": "Cargo is Rust's build system and package manager. Instead of invoking the compiler (rustc) manually, you use Cargo to create projects, check for errors in milliseconds, and build runnable executables.",
                     "id": "blk_0107b08c",
                     "type": "text"
@@ -175,7 +182,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/3e0f0a64-c303-466f-81fc-d9c4f5a08184.jpg",
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "Compile-time safety starts here",
@@ -188,6 +194,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_983fb4d2",
+                    "url": "https://r2.raenardcruz.com/levels/9066bc13-a328-42fa-af76-db5054d2defa.jpg",
+                    "alt": "Bindings, Mutability & Shadowing",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "In Rust, variables created with `let` cannot be reassigned once a value is bound. This prevents accidental mutations across large programs and signals clear intent to anyone reading your code.",
                     "id": "blk_e83aebbb",
@@ -400,7 +413,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/9066bc13-a328-42fa-af76-db5054d2defa.jpg",
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "Locking values by default",
@@ -588,7 +600,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": null,
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "The semicolon superpower",
@@ -776,7 +787,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "Loops, branches & unit mastery",
@@ -803,6 +813,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_a0031aad",
+                    "url": "https://r2.raenardcruz.com/levels/091c2512-2dec-48df-8b3a-78c1d1aea839.jpg",
+                    "alt": "Stack, Heap & Ownership Moves",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Fixed-size values like integers live on the fast Stack. Growable data like String stores its text buffer on the Heap, while a small pointer/length/capacity header sits on the Stack.",
                     "id": "blk_3ff789c2",
@@ -975,7 +992,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/091c2512-2dec-48df-8b3a-78c1d1aea839.jpg",
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "One owner at a time, with clear memory examples",
@@ -1198,7 +1214,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": null,
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "Share widely or mutate exclusively",
@@ -1211,6 +1226,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_53ba7b08",
+                    "url": "https://r2.raenardcruz.com/levels/abd7c4dc-ed43-44b2-b287-f9d58f5e984e.jpg",
+                    "alt": "Slices & Dangling Prevention",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "A slice lets you reference a contiguous sub-section of a String or array without copying any data. Under the hood, a slice is a fat pointer storing just a starting address and a length, tied to the original owner's borrow rules.",
                     "id": "blk_07e77b57",
@@ -1425,7 +1447,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/abd7c4dc-ed43-44b2-b287-f9d58f5e984e.jpg",
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "Safe windows into memory",
@@ -1578,7 +1599,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "Lifetimes & ownership synthesis",
@@ -1605,6 +1625,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_27a8d3a2",
+                    "url": "https://r2.raenardcruz.com/levels/2e393c38-91a2-4b85-9f3b-23e693ae4f74.jpg",
+                    "alt": "Structs & Methods",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Unlike a tuple where fields are accessed only by position (.0, .1), a struct groups related values under meaningful field names and its own custom type name. To update any field on an instance, the binding itself must be declared with `let mut`—Rust does not allow marking individual fields as mutable.",
                     "id": "blk_0cd53fb6",
@@ -1816,7 +1843,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/2e393c38-91a2-4b85-9f3b-23e693ae4f74.jpg",
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "Blueprints with behavior",
@@ -1829,6 +1855,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_1a4edc40",
+                    "url": "https://r2.raenardcruz.com/levels/54b95615-24b9-4156-a5aa-305928c1384c.jpg",
+                    "alt": "Enums & Exhaustive Match",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "While a struct says a value has Field A AND Field B, an enum says a value is Variant A OR Variant B. Even better, Rust enum variants can carry their own tailored data—different types and shapes per variant—so impossible combinations simply cannot exist in memory.",
                     "id": "blk_94f1fef6",
@@ -2040,7 +2073,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/54b95615-24b9-4156-a5aa-305928c1384c.jpg",
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "Making invalid states unrepresentable",
@@ -2223,7 +2255,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": null,
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "Practical error handling without null or exceptions",
@@ -2373,7 +2404,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "Types & matching under pressure",
@@ -2400,6 +2430,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_bf3853ad",
+                    "url": "https://r2.raenardcruz.com/levels/bfe9a85a-9a56-4353-b7dc-d9ff09499923.jpg",
+                    "alt": "Vectors, Strings & HashMaps",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Unlike fixed-size arrays, a Vec<T> stores elements next to each other on the heap so it can grow or shrink at runtime. All elements must share the same type T, and you can build one quickly with the vec! macro (remember the trailing ! from macros like println!).",
                     "id": "blk_489f332f",
@@ -2611,7 +2648,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/bfe9a85a-9a56-4353-b7dc-d9ff09499923.jpg",
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "Heap collections in action",
@@ -2835,7 +2871,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": null,
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "Zero-cost polymorphism",
@@ -2848,6 +2883,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_71cb5f2b",
+                    "url": "https://r2.raenardcruz.com/levels/6eedc4f0-7535-4f6d-affb-865e50193d05.jpg",
+                    "alt": "Trait Bounds & Smart Pointers",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Box<T> puts a value on the heap while keeping just a fixed-size pointer on the stack. It still follows Rust's strict single-owner rule, and it automatically frees the heap memory when the Box goes out of scope. Use it for large structs you don't want to copy on the stack or recursive types.",
                     "id": "blk_a3c89787",
@@ -3022,7 +3064,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/6eedc4f0-7535-4f6d-affb-865e50193d05.jpg",
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "Box, Rc & flexible ownership",
@@ -3172,7 +3213,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "Collections & traits combined",
@@ -3413,7 +3453,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": null,
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "Expressive zero-overhead chains",
@@ -3426,6 +3465,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_6d469dde",
+                    "url": "https://r2.raenardcruz.com/levels/24f0ec48-fe4f-49dd-a6c6-cda98045e42e.jpg",
+                    "alt": "Fearless Threads & Channels",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "`std::thread::spawn` starts a new OS thread and returns a `JoinHandle`. Because the spawned thread might outlive the current function, you usually add `move` before the closure (`move || { ... }`) so the thread takes ownership of the variables it uses.",
                     "id": "blk_2e3c37d5",
@@ -3640,7 +3686,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/24f0ec48-fe4f-49dd-a6c6-cda98045e42e.jpg",
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "Send, Sync & message passing",
@@ -3653,6 +3698,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_1d32ad32",
+                    "url": "https://r2.raenardcruz.com/levels/b8627c4d-82ff-4757-8438-096bf45e3ccc.jpg",
+                    "alt": "Shared State & Async Basics",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "When multiple threads truly must share and mutate the same data, combine `Arc<T>` (atomic reference counting for multi-threaded shared ownership) with `Mutex<T>` (mutual exclusion lock). Calling `.lock().unwrap()` returns a smart `MutexGuard` that unlocks automatically when dropped.",
                     "id": "blk_14507b36",
@@ -3867,7 +3919,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/b8627c4d-82ff-4757-8438-096bf45e3ccc.jpg",
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "Arc<Mutex<T>> and Future polling",
@@ -4020,7 +4071,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "End-to-end systems challenge",

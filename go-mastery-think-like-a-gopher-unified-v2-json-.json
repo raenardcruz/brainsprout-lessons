@@ -29,6 +29,13 @@
               {
                 "blocks": [
                   {
+                    "type": "image",
+                    "id": "img_03a51866",
+                    "url": "https://r2.raenardcruz.com/levels/6d08b59a-418b-42b9-a3c0-e7b0e2b00263.jpg",
+                    "alt": "Anatomy of a Go Program",
+                    "caption": "AI Illustration"
+                  },
+                  {
                     "content": "The very first non-comment line in every Go file declares its package. If you want to build an executable program that runs on its own, that package MUST be named main, and it MUST contain a function named main() as the entry point.",
                     "id": "blk_27b05f7d",
                     "type": "text"
@@ -237,7 +244,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/6d08b59a-418b-42b9-a3c0-e7b0e2b00263.jpg",
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "Packages, imports, and main()",
@@ -250,6 +256,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_017ecaeb",
+                    "url": "https://r2.raenardcruz.com/levels/f6bc3782-25bb-40d4-9c43-ce8f4f74a1cb.jpg",
+                    "alt": "Variables, Types & Zero Values",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Go is statically typed: every variable has one fixed type for its lifetime. Inside functions, you can use the short declaration operator `:=` (like `age := 25`), which declares the variable and infers its type automatically. Outside functions—or when you want to specify a type explicitly without an initial value—you use `var` (like `var count int`).",
                     "id": "blk_6b72564f",
@@ -467,7 +480,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/f6bc3782-25bb-40d4-9c43-ce8f4f74a1cb.jpg",
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "Static safety with zero surprises",
@@ -697,7 +709,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": null,
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "One loop to rule them all",
@@ -880,7 +891,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "Prove your foundational fluency",
@@ -907,6 +917,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_99b71be5",
+                    "url": "https://r2.raenardcruz.com/levels/b37890e1-bf3d-4302-9785-47beed49df0b.jpg",
+                    "alt": "Slices, Arrays & Maps",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "In Go, an array like [3]int has its length baked directly into its type—you can never resize it, and assigning it copies every element. A slice like []int is a lightweight 3-word header (pointer, length, capacity) acting as a flexible window over a hidden underlying array.",
                     "id": "blk_9cd83fa8",
@@ -1124,7 +1141,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/b37890e1-bf3d-4302-9785-47beed49df0b.jpg",
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "Length, capacity, and hash lookups",
@@ -1137,6 +1153,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_2d5352b1",
+                    "url": "https://r2.raenardcruz.com/levels/a1397ee9-d48a-4e95-a2a0-61748c75ef74.jpg",
+                    "alt": "Structs, Methods & Pointers",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Go has no classes or inheritance; instead, it uses structs to group related fields under one custom type. Just like variables, any uninitialized struct field automatically receives its safe zero value, and capitalized field names are exported outside the package.",
                     "id": "blk_8269a564",
@@ -1342,7 +1365,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/a1397ee9-d48a-4e95-a2a0-61748c75ef74.jpg",
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "Bundling data and mutating safely",
@@ -1537,7 +1559,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": null,
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "No hidden exceptions allowed",
@@ -1693,7 +1714,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "Build resilient Go structures",
@@ -1928,7 +1948,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": null,
           "level_type": "lesson",
           "order_index": 1,
           "subtitle": "Behavior over inheritance",
@@ -1941,6 +1960,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_978fb39a",
+                    "url": "https://r2.raenardcruz.com/levels/d1587bff-f7e6-4cc9-aa60-4e79217c0b9d.jpg",
+                    "alt": "Goroutines & Channels",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Prefixing any function call with the `go` keyword launches it as a goroutine—a lightweight execution thread managed by the Go runtime. Because a goroutine starts with only a couple kilobytes of stack, a single Go program can easily run tens of thousands concurrently.",
                     "id": "blk_090d2d8b",
@@ -2164,7 +2190,6 @@
           },
           "difficulty": "easy",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/d1587bff-f7e6-4cc9-aa60-4e79217c0b9d.jpg",
           "level_type": "lesson",
           "order_index": 2,
           "subtitle": "Share memory by communicating",
@@ -2177,6 +2202,13 @@
             "concept_cards": [
               {
                 "blocks": [
+                  {
+                    "type": "image",
+                    "id": "img_3f08f45b",
+                    "url": "https://r2.raenardcruz.com/levels/f9bf27a8-7b5e-4416-b840-86c829479829.jpg",
+                    "alt": "Concurrent Pipeline Lab",
+                    "caption": "AI Illustration"
+                  },
                   {
                     "content": "Instead of spawning a million goroutines at once, a worker pool spawns a fixed number of worker goroutines that all read from a shared `jobs` channel and write to a `results` channel. A `sync.WaitGroup` tracks how many workers are active so a coordinator can safely close `results` once every worker finishes.",
                     "id": "blk_72baf13b",
@@ -2397,7 +2429,6 @@
           },
           "difficulty": "medium",
           "exercises": [],
-          "image_url": "https://r2.raenardcruz.com/levels/f9bf27a8-7b5e-4416-b840-86c829479829.jpg",
           "level_type": "practice",
           "order_index": 3,
           "subtitle": "Build and test a mini worker pool",
@@ -2551,7 +2582,6 @@
           },
           "difficulty": "hard",
           "exercises": [],
-          "image_url": null,
           "level_type": "boss_review",
           "order_index": 4,
           "subtitle": "Final architecture & concurrency trial",
