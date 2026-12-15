@@ -84,9 +84,9 @@
                   {
                     "type": "image",
                     "id": "img_42b52073",
-                    "url": "https://r2.raenardcruz.com/levels/3e0f0a64-c303-466f-81fc-d9c4f5a08184.jpg",
+                    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Cargo_clippy_hello_world_example.png",
                     "alt": "Cargo & Your First Program",
-                    "caption": "AI Illustration"
+                    "caption": "Cargo & Clippy Output in a Rust Project (Wikimedia Commons)"
                   },
                   {
                     "content": "Cargo is Rust's build system and package manager. Instead of invoking the compiler (rustc) manually, you use Cargo to create projects, check for errors in milliseconds, and build runnable executables.",
@@ -266,9 +266,9 @@
                   {
                     "type": "image",
                     "id": "img_983fb4d2",
-                    "url": "https://r2.raenardcruz.com/levels/9066bc13-a328-42fa-af76-db5054d2defa.jpg",
+                    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Rustacean-orig-noshadow.svg/1280px-Rustacean-orig-noshadow.svg.png",
                     "alt": "Bindings, Mutability & Shadowing",
-                    "caption": "AI Illustration"
+                    "caption": "Ferris the Rustacean Mascot (Wikimedia Commons)"
                   },
                   {
                     "content": "In Rust, variables created with `let` cannot be reassigned once a value is bound. This prevents accidental mutations across large programs and signals clear intent to anyone reading your code.",
@@ -1122,9 +1122,9 @@
                   {
                     "type": "image",
                     "id": "img_a0031aad",
-                    "url": "https://r2.raenardcruz.com/levels/091c2512-2dec-48df-8b3a-78c1d1aea839.jpg",
+                    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Call_stack_layout.svg/1280px-Call_stack_layout.svg.png",
                     "alt": "Stack, Heap & Ownership Moves",
-                    "caption": "AI Illustration"
+                    "caption": "Call Stack Frames, Locals & Return Addresses (Wikimedia Commons)"
                   },
                   {
                     "content": "Fixed-size values like integers live on the fast Stack. Growable data like String stores its text buffer on the Heap, while a small pointer/length/capacity header sits on the Stack.",
@@ -1607,9 +1607,9 @@
                   {
                     "type": "image",
                     "id": "img_53ba7b08",
-                    "url": "https://r2.raenardcruz.com/levels/abd7c4dc-ed43-44b2-b287-f9d58f5e984e.jpg",
+                    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Dangling_Pointer_-_Releasing_the_memory_used_by_variable_i..svg/1280px-Dangling_Pointer_-_Releasing_the_memory_used_by_variable_i..svg.png",
                     "alt": "Slices & Dangling Prevention",
-                    "caption": "AI Illustration"
+                    "caption": "Dangling Pointer Hazard After Memory Free (Wikimedia Commons)"
                   },
                   {
                     "content": "A slice lets you reference a contiguous sub-section of a String or array without copying any data. Under the hood, a slice is a fat pointer storing just a starting address and a length, tied to the original owner's borrow rules.",
@@ -2282,9 +2282,9 @@
                   {
                     "type": "image",
                     "id": "img_27a8d3a2",
-                    "url": "https://r2.raenardcruz.com/levels/2e393c38-91a2-4b85-9f3b-23e693ae4f74.jpg",
+                    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/UML_class_diagram_Rust_stdio.svg/1280px-UML_class_diagram_Rust_stdio.svg.png",
                     "alt": "Structs & Methods",
-                    "caption": "AI Illustration"
+                    "caption": "Rust std::io Structs and Traits Diagram (Wikimedia Commons)"
                   },
                   {
                     "content": "Unlike a tuple where fields are accessed only by position (.0, .1), a struct groups related values under meaningful field names and its own custom type name. To update any field on an instance, the binding itself must be declared with `let mut`—Rust does not allow marking individual fields as mutable.",
@@ -2563,9 +2563,9 @@
                   {
                     "type": "image",
                     "id": "img_1a4edc40",
-                    "url": "https://r2.raenardcruz.com/levels/54b95615-24b9-4156-a5aa-305928c1384c.jpg",
+                    "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Gumball_machine_finite-state_automaton.png",
                     "alt": "Enums & Exhaustive Match",
-                    "caption": "AI Illustration"
+                    "caption": "Finite-State Variants and Exhaustive Transitions (Wikimedia Commons)"
                   },
                   {
                     "content": "While a struct says a value has Field A AND Field B, an enum says a value is Variant A OR Variant B. Even better, Rust enum variants can carry their own tailored data—different types and shapes per variant—so impossible combinations simply cannot exist in memory.",
@@ -3493,9 +3493,9 @@
                   {
                     "type": "image",
                     "id": "img_bf3853ad",
-                    "url": "https://r2.raenardcruz.com/levels/bfe9a85a-9a56-4353-b7dc-d9ff09499923.jpg",
+                    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Dynamic_array.svg/1280px-Dynamic_array.svg.png",
                     "alt": "Vectors, Strings & HashMaps",
-                    "caption": "AI Illustration"
+                    "caption": "Dynamic Array Growth: Logical Size vs. Capacity (Wikimedia Commons)"
                   },
                   {
                     "content": "Unlike fixed-size arrays, a Vec<T> stores elements next to each other on the heap so it can grow or shrink at runtime. All elements must share the same type T, and you can build one quickly with the vec! macro (remember the trailing ! from macros like println!).",
@@ -4700,9 +4700,9 @@
                   {
                     "type": "image",
                     "id": "img_8166696f",
-                    "url": "https://r2.raenardcruz.com/levels/5ce4ac00-6ff5-40f5-a668-87ef2e0a2594.jpg",
+                    "url": "https://doc.rust-lang.org/book/img/trpl04-06.svg",
                     "alt": "The Deref & Drop Lifecycle",
-                    "caption": "AI Illustration"
+                    "caption": "Reference &String Pointing to String Data on the Heap (The Rust Book)"
                   },
                   {
                     "content": "Implementing the Deref trait lets you use the `*` operator on a custom smart pointer just like a regular reference. Under the hood, when you write `*y`, Rust actually runs `*(y.deref())` so the trait returns a reference `&T` without moving ownership out of the smart pointer.",
@@ -5099,9 +5099,9 @@
                   {
                     "type": "image",
                     "id": "img_dff5f1eb",
-                    "url": "https://r2.raenardcruz.com/levels/e68aa60e-7dc5-400b-af7a-1e536f78792f.jpg",
+                    "url": "https://doc.rust-lang.org/book/img/trpl15-03.svg",
                     "alt": "Sharing Ownership with Rc<T>",
-                    "caption": "AI Illustration"
+                    "caption": "Shared Ownership with Rc<T> Across Two Lists (The Rust Book)"
                   },
                   {
                     "content": "Box<T> gives you a single owner, which breaks down when multiple parts of a program need to read the same heap data without knowing which part will finish last. Rc<T> (Reference Counted) solves this by keeping a count of how many owners point to a value on the heap, dropping the data only when the count hits zero.",
@@ -5555,9 +5555,9 @@
                   {
                     "type": "image",
                     "id": "img_e4a6b05d",
-                    "url": "https://r2.raenardcruz.com/levels/9d8f5f23-0d77-4f77-af23-26e38d5c36d7.jpg",
+                    "url": "https://doc.rust-lang.org/book/img/trpl15-04.svg",
                     "alt": "Shared State Workshop",
-                    "caption": "AI Illustration"
+                    "caption": "Reference Cycle Between Rc<RefCell<T>> Nodes (The Rust Book)"
                   },
                   {
                     "content": "Individually, `Rc<T>` gives you multiple owners with read-only access, and `RefCell<T>` gives you single-owner interior mutability. Wrap `RefCell<T>` inside `Rc<T>` as `Rc<RefCell<T>>`, and suddenly multiple owners can safely share AND mutate the same piece of data in a single thread.",
@@ -5967,9 +5967,9 @@
                   {
                     "type": "image",
                     "id": "img_6d469dde",
-                    "url": "https://r2.raenardcruz.com/levels/24f0ec48-fe4f-49dd-a6c6-cda98045e42e.jpg",
+                    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Multithreaded_process.svg/1280px-Multithreaded_process.svg.png",
                     "alt": "Fearless Threads & Channels",
-                    "caption": "AI Illustration"
+                    "caption": "Multithreaded Execution Within a Process (Wikimedia Commons)"
                   },
                   {
                     "content": "`std::thread::spawn` starts a new OS thread and returns a `JoinHandle`. Because the spawned thread might outlive the current function, you usually add `move` before the closure (`move || { ... }`) so the thread takes ownership of the variables it uses.",
@@ -6251,9 +6251,9 @@
                   {
                     "type": "image",
                     "id": "img_1d32ad32",
-                    "url": "https://r2.raenardcruz.com/levels/b8627c4d-82ff-4757-8438-096bf45e3ccc.jpg",
+                    "url": "https://doc.rust-lang.org/book/img/trpl17-01.svg",
                     "alt": "Shared State & Async Basics",
-                    "caption": "AI Illustration"
+                    "caption": "Interleaved Concurrent Tasks State Diagram (The Rust Book)"
                   },
                   {
                     "content": "When multiple threads truly must share and mutate the same data, combine `Arc<T>` (atomic reference counting for multi-threaded shared ownership) with `Mutex<T>` (mutual exclusion lock). Calling `.lock().unwrap()` returns a smart `MutexGuard` that unlocks automatically when dropped.",

@@ -31,9 +31,9 @@
                   {
                     "type": "image",
                     "id": "img_03a51866",
-                    "url": "https://r2.raenardcruz.com/levels/6d08b59a-418b-42b9-a3c0-e7b0e2b00263.jpg",
+                    "url": "https://go.dev/blog/examples/pkgdoc.png",
                     "alt": "Anatomy of a Go Program",
-                    "caption": "AI Illustration"
+                    "caption": "Go Package Example & Documentation (go.dev)"
                   },
                   {
                     "content": "The very first non-comment line in every Go file declares its package. If you want to build an executable program that runs on its own, that package MUST be named main, and it MUST contain a function named main() as the entry point.",
@@ -259,9 +259,9 @@
                   {
                     "type": "image",
                     "id": "img_017ecaeb",
-                    "url": "https://r2.raenardcruz.com/levels/f6bc3782-25bb-40d4-9c43-ce8f4f74a1cb.jpg",
+                    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/A_02A_Data_type_symbols.svg/1280px-A_02A_Data_type_symbols.svg.png",
                     "alt": "Variables, Types & Zero Values",
-                    "caption": "AI Illustration"
+                    "caption": "Simple & Enumerated Data Type Symbols (Wikimedia Commons)"
                   },
                   {
                     "content": "Go is statically typed: every variable has one fixed type for its lifetime. Inside functions, you can use the short declaration operator `:=` (like `age := 25`), which declares the variable and infers its type automatically. Outside functions—or when you want to specify a type explicitly without an initial value—you use `var` (like `var count int`).",
@@ -920,9 +920,9 @@
                   {
                     "type": "image",
                     "id": "img_99b71be5",
-                    "url": "https://r2.raenardcruz.com/levels/b37890e1-bf3d-4302-9785-47beed49df0b.jpg",
+                    "url": "https://go.dev/blog/slices-intro/slice-1.png",
                     "alt": "Slices, Arrays & Maps",
-                    "caption": "AI Illustration"
+                    "caption": "Go Slice Header Pointing to an Array (go.dev)"
                   },
                   {
                     "content": "In Go, an array like [3]int has its length baked directly into its type—you can never resize it, and assigning it copies every element. A slice like []int is a lightweight 3-word header (pointer, length, capacity) acting as a flexible window over a hidden underlying array.",
@@ -1156,9 +1156,9 @@
                   {
                     "type": "image",
                     "id": "img_2d5352b1",
-                    "url": "https://r2.raenardcruz.com/levels/a1397ee9-d48a-4e95-a2a0-61748c75ef74.jpg",
+                    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Pointers.svg/1280px-Pointers.svg.png",
                     "alt": "Structs, Methods & Pointers",
-                    "caption": "AI Illustration"
+                    "caption": "Memory Addresses and Pointers Diagram (Wikimedia Commons)"
                   },
                   {
                     "content": "Go has no classes or inheritance; instead, it uses structs to group related fields under one custom type. Just like variables, any uninitialized struct field automatically receives its safe zero value, and capitalized field names are exported outside the package.",
@@ -1963,9 +1963,9 @@
                   {
                     "type": "image",
                     "id": "img_978fb39a",
-                    "url": "https://r2.raenardcruz.com/levels/d1587bff-f7e6-4cc9-aa60-4e79217c0b9d.jpg",
+                    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Coroutines.png",
                     "alt": "Goroutines & Channels",
-                    "caption": "AI Illustration"
+                    "caption": "Subroutines vs. Concurrent Coroutines Flow (Wikimedia Commons)"
                   },
                   {
                     "content": "Prefixing any function call with the `go` keyword launches it as a goroutine—a lightweight execution thread managed by the Go runtime. Because a goroutine starts with only a couple kilobytes of stack, a single Go program can easily run tens of thousands concurrently.",
@@ -2205,9 +2205,9 @@
                   {
                     "type": "image",
                     "id": "img_3f08f45b",
-                    "url": "https://r2.raenardcruz.com/levels/f9bf27a8-7b5e-4416-b840-86c829479829.jpg",
+                    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Thread_pool.svg/1280px-Thread_pool.svg.png",
                     "alt": "Concurrent Pipeline Lab",
-                    "caption": "AI Illustration"
+                    "caption": "Task Queue and Worker Pool Architecture (Wikimedia Commons)"
                   },
                   {
                     "content": "Instead of spawning a million goroutines at once, a worker pool spawns a fixed number of worker goroutines that all read from a shared `jobs` channel and write to a `results` channel. A `sync.WaitGroup` tracks how many workers are active so a coordinator can safely close `results` once every worker finishes.",
