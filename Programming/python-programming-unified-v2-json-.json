@@ -53,6 +53,7 @@
                 "body": "The print() function is how your Python program displays messages to the screen. Whatever you place inside its parentheses gets evaluated and shown in the output console. Think of it as your program's voice.",
                 "example": "print('Hello, Python!') displays Hello, Python! on the screen.",
                 "id": "c1",
+                "order": 1,
                 "key_takeaway": "Use print() with parentheses to display text or values on screen.",
                 "mnemonic": "Print puts pixels on the page.",
                 "title": "The print() Function"
@@ -90,6 +91,7 @@
                 "body": "Python treats different kinds of data differently so it knows what operations make sense. Text wrapped in quotes is called a string (str), whole numbers without decimals are integers (int), and numbers with decimal points are floats (float). Mixing them carelessly can cause errors unless you understand which type you are holding.",
                 "example": "'42' is a string, 42 is an integer, and 42.0 is a float.",
                 "id": "c2",
+                "order": 2,
                 "key_takeaway": "Quotes make strings, whole numbers are ints, and decimal numbers are floats.",
                 "mnemonic": "Quoted Strings speak, Integers count intact, Floats carry a dot that floats.",
                 "title": "Strings, Integers, and Floats"
@@ -101,6 +103,7 @@
                 "explanation": "Strings in Python must be enclosed in matching single or double quotes, like 'Hello World'.",
                 "hint": null,
                 "id": "ex1",
+                "order": 3,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -117,6 +120,7 @@
                 "explanation": "Any number written with a decimal point in Python is stored as a float.",
                 "hint": null,
                 "id": "ex2",
+                "order": 4,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -133,6 +137,7 @@
                 "explanation": "Because 5 and 3 are integers without quotes, Python adds them together before printing 8.",
                 "hint": null,
                 "id": "ex3",
+                "order": 5,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -191,6 +196,7 @@
                 "body": "A variable is a named label that points to a value stored in memory. You create one using a single equals sign (=), putting the variable name on the left and the value on the right. Reassigning a variable simply moves the label to a new value.",
                 "example": "score = 10 stores the integer 10 under the name score.",
                 "id": "c1",
+                "order": 1,
                 "key_takeaway": "Use = to assign a value on the right to a variable name on the left.",
                 "mnemonic": "Left is the Label, Right is the Result.",
                 "title": "Variables as Labeled Boxes"
@@ -228,6 +234,7 @@
                 "body": "Variable names can contain letters, numbers, and underscores, but they cannot start with a digit or contain spaces. Python programmers use snake_case, separating words with underscores for readability. You can also update a variable using its own current value.",
                 "example": "coins = 5 followed by coins = coins + 3 updates coins to 8.",
                 "id": "c2",
+                "order": 2,
                 "key_takeaway": "Use lowercase_with_underscores and never start variable names with a number.",
                 "mnemonic": "Pythons slither in snake_case, never leading with a digit.",
                 "title": "Clean Naming & Dynamic Reassignment"
@@ -239,6 +246,7 @@
                 "explanation": "Variable names can use letters, digits, and underscores, as long as they do not begin with a digit or include spaces or hyphens.",
                 "hint": null,
                 "id": "ex1",
+                "order": 3,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -255,6 +263,7 @@
                 "explanation": "The final line reassigns apples directly to 2, replacing the previous value of 10.",
                 "hint": null,
                 "id": "ex2",
+                "order": 4,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -271,6 +280,7 @@
                 "explanation": "Using + between two strings concatenates (joins) them together into '53'.",
                 "hint": null,
                 "id": "ex3",
+                "order": 5,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -329,6 +339,7 @@
                 "body": "The input() function pauses a program to ask the user for text, and it always returns a string—even if the user types digits. To do math with user input, you must convert it using int() or float(). Conversely, str() turns numbers back into text when needed.",
                 "example": "age = int(input('Age: ')) converts typed digits like '20' into the integer 20.",
                 "id": "c1",
+                "order": 1,
                 "key_takeaway": "input() always returns a string, so wrap it in int() or float() before doing math.",
                 "mnemonic": "Input Is Invariably text; cast it before you calculate.",
                 "title": "Converting Types with int(), float(), and str()"
@@ -366,6 +377,7 @@
                 "body": "Formatted string literals, or f-strings, let you embed variables and expressions directly inside text. Simply place the letter f right before the opening quote and wrap any variable name in curly braces {}. Python automatically converts those values into readable text.",
                 "example": "name = 'Ada'; print(f'Hi {name}, score: {5 + 5}') outputs Hi Ada, score: 10.",
                 "id": "c2",
+                "order": 2,
                 "key_takeaway": "Prefix a string with f and put variables inside {} to build clean messages.",
                 "mnemonic": "f-strings Fill in the curly-brace Frames.",
                 "title": "Readable Output with f-Strings"
@@ -377,6 +389,7 @@
                 "explanation": "input() returns the string '7', and multiplying a string by 2 repeats it twice to produce '77'.",
                 "hint": null,
                 "id": "ex1",
+                "order": 3,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -393,6 +406,7 @@
                 "explanation": "An f-string requires both the leading f before the quote and curly braces {} around the variable name.",
                 "hint": null,
                 "id": "ex2",
+                "order": 4,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -409,6 +423,7 @@
                 "explanation": "int(9.8) truncates the decimal to 9, float('2') becomes 2.0, and 9 + 2.0 evaluates to 11.0.",
                 "hint": null,
                 "id": "ex3",
+                "order": 5,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -477,6 +492,7 @@
                 "body": "A boolean (bool) represents one of only two states: True or False. Notice that in Python both words must start with a capital letter and do not have quotes around them. Booleans act as the yes-or-no switches that steer program decisions.",
                 "example": "is_raining = False stores a boolean value indicating no rain.",
                 "id": "c1",
+                "order": 1,
                 "key_takeaway": "Booleans are strictly True or False, capitalized and unquoted.",
                 "mnemonic": "Booleans are Binary: True or False, Capitalized and Clean.",
                 "title": "The Boolean Type"
@@ -514,6 +530,7 @@
                 "body": "You create boolean results by comparing values with operators like == (equal to), != (not equal to), > (greater than), < (less than), >=, and <=. Be careful not to confuse = (assignment) with == (equality check). Every comparison asks a yes-or-no question and returns True or False.",
                 "example": "10 >= 10 evaluates to True, while 5 != 5 evaluates to False.",
                 "id": "c2",
+                "order": 2,
                 "key_takeaway": "Use == to compare two values and = to assign a variable.",
                 "mnemonic": "Single = Sets it; Double == Sees if they match.",
                 "title": "Comparison Operators"
@@ -525,6 +542,7 @@
                 "explanation": "Python booleans are case-sensitive and unquoted: only True and False are valid.",
                 "hint": null,
                 "id": "ex1",
+                "order": 3,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -541,6 +559,7 @@
                 "explanation": "3 * 2 is 6, and since 8 is not equal to 6, 8 != 6 evaluates to True.",
                 "hint": null,
                 "id": "ex2",
+                "order": 4,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -557,6 +576,7 @@
                 "explanation": "The double equals sign (==) tests equality, whereas single = assigns a value.",
                 "hint": null,
                 "id": "ex3",
+                "order": 5,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -615,6 +635,7 @@
                 "body": "An if statement runs a block of code only when its condition is True. Python uses a colon (:) at the end of the if line and 4 spaces of indentation to show which lines belong inside that block. Without proper indentation, Python raises an IndentationError.",
                 "example": "if temp > 30:\n    print('Hot day!') only prints when temp exceeds 30.",
                 "id": "c1",
+                "order": 1,
                 "key_takeaway": "End an if line with a colon and indent the controlled lines beneath it.",
                 "mnemonic": "Colon opens the gate; Indentation puts code Inside.",
                 "title": "if Statements and Indentation"
@@ -652,6 +673,7 @@
                 "body": "When you have multiple mutually exclusive paths, add elif (short for 'else if') and a final fallback else. Python checks conditions from top to bottom and executes ONLY the first branch that evaluates to True. Once one branch runs, the rest of the chain is skipped.",
                 "example": "With score = 85, if score >= 90 gives 'A', elif score >= 80 gives 'B', else gives 'C'.",
                 "id": "c2",
+                "order": 2,
                 "key_takeaway": "In an if/elif/else chain, only the first True branch executes.",
                 "mnemonic": "First True Wins; elif Checks Next, else Catches the Rest.",
                 "title": "Chaining Choices with elif and else"
@@ -663,6 +685,7 @@
                 "explanation": "Python marks the start of an indented code block with a colon (:).",
                 "hint": null,
                 "id": "ex1",
+                "order": 3,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -679,6 +702,7 @@
                 "explanation": "Because the first condition (75 >= 50) is True, Python prints 'Pass' and skips the remaining elif and else branches.",
                 "hint": null,
                 "id": "ex2",
+                "order": 4,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -695,6 +719,7 @@
                 "explanation": "Python requires an indented block after a colon; missing indentation causes an IndentationError.",
                 "hint": null,
                 "id": "ex3",
+                "order": 5,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -753,6 +778,7 @@
                 "body": "You can combine multiple conditions using logical operators. 'and' requires BOTH sides to be True, 'or' requires AT LEAST ONE side to be True, and 'not' flips True to False and vice versa. Keep each side of 'and' or 'or' as a complete comparison.",
                 "example": "age >= 18 and has_ticket checks that both requirements are satisfied.",
                 "id": "c1",
+                "order": 1,
                 "key_takeaway": "and needs both True, or needs one True, and not reverses truth.",
                 "mnemonic": "AND is strict (all), OR is generous (one), NOT flips the switch.",
                 "title": "Compound Logic: and, or, not"
@@ -790,6 +816,7 @@
                 "body": "When logical operators mix, Python evaluates 'not' first, then 'and', then 'or'. Using parentheses makes complex rules crystal clear and prevents subtle bugs. You can also place an if statement inside another if statement (nesting) to test secondary details only after a primary condition passes.",
                 "example": "not False or False and False evaluates as True because 'not' and 'and' run before 'or'.",
                 "id": "c2",
+                "order": 2,
                 "key_takeaway": "Use parentheses to clarify complex boolean expressions and avoid precedence surprises.",
                 "mnemonic": "NOT before AND before OR—or use Parentheses to be sure.",
                 "title": "Operator Precedence & Nested Decisions"
@@ -801,6 +828,7 @@
                 "explanation": "5 > 3 and 2 > 10 is False, but False or (4 == 4) is False or True, which evaluates to True.",
                 "hint": null,
                 "id": "ex1",
+                "order": 3,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -817,6 +845,7 @@
                 "explanation": "A number cannot be both less than 1 and greater than 10 simultaneously, so 'or' correctly catches values outside 1..10.",
                 "hint": null,
                 "id": "ex2",
+                "order": 4,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -833,6 +862,7 @@
                 "explanation": "a > 5 is True, entering the outer if. Inside, b > 8 is False, so the inner else branch prints 'Two'.",
                 "hint": null,
                 "id": "ex3",
+                "order": 5,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -901,6 +931,7 @@
                 "body": "A list stores an ordered collection of items inside square brackets [], separated by commas. Python counts positions starting at 0, so the first item is at index 0, the second at index 1, and so on. Negative indices count backward from the end, with -1 always grabbing the last item.",
                 "example": "fruits = ['apple', 'pear', 'plum']; fruits[0] is 'apple' and fruits[-1] is 'plum'.",
                 "id": "c1",
+                "order": 1,
                 "key_takeaway": "Lists use square brackets and start indexing at 0.",
                 "mnemonic": "Zero starts the list; Minus one grabs the caboose.",
                 "title": "Creating & Indexing Lists"
@@ -938,6 +969,7 @@
                 "body": "Lists are mutable, meaning you can change them after creation. Use .append(item) to add an element to the end, assign to an index to replace an element, and call len(my_list) to count how many items are inside.",
                 "example": "nums = [10, 20]; nums.append(30) makes nums equal to [10, 20, 30], with len(nums) == 3.",
                 "id": "c2",
+                "order": 2,
                 "key_takeaway": "Use .append() to add to a list and len() to find its size.",
                 "mnemonic": "Append adds to the End; len counts the Length.",
                 "title": "Modifying Lists & Measuring Length"
@@ -949,6 +981,7 @@
                 "explanation": "Index 0 is 'red', index 1 is 'green', and index 2 is 'blue'.",
                 "hint": null,
                 "id": "ex1",
+                "order": 3,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -965,6 +998,7 @@
                 "explanation": "Index -1 accesses the final element of a list, which is 16.",
                 "hint": null,
                 "id": "ex2",
+                "order": 4,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -981,6 +1015,7 @@
                 "explanation": "The list method .append() adds a single new item to the end of the list; assigning to an out-of-range index pets[2] raises an IndexError.",
                 "hint": null,
                 "id": "ex3",
+                "order": 5,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -1039,6 +1074,7 @@
                 "body": "A for loop visits each item in a collection one by one, running its indented body once per item. On each pass, the loop variable automatically takes the value of the current item. This eliminates repetitive copy-pasting of code.",
                 "example": "for pet in ['dog', 'cat']:\n    print(pet) prints 'dog' then 'cat'.",
                 "id": "c1",
+                "order": 1,
                 "key_takeaway": "A for loop runs an indented block once for every element in a sequence.",
                 "mnemonic": "For Each item in the list, Run the indented gist.",
                 "title": "Looping Over Sequences"
@@ -1076,6 +1112,7 @@
                 "body": "To loop a specific number of times, pair a for loop with range(). Calling range(n) generates integers from 0 up to n - 1 (stopping right before n). Calling range(start, stop) starts at 'start' and still stops right before 'stop'.",
                 "example": "for i in range(1, 4): prints 1, 2, and 3 (never 4).",
                 "id": "c2",
+                "order": 2,
                 "key_takeaway": "range(stop) produces numbers from 0 up to stop - 1.",
                 "mnemonic": "Range stops right Before the ceiling.",
                 "title": "Counting with range()"
@@ -1087,6 +1124,7 @@
                 "explanation": "range(5) yields 0, 1, 2, 3, 4—a total of 5 numbers, so the loop runs 5 times.",
                 "hint": null,
                 "id": "ex1",
+                "order": 3,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -1103,6 +1141,7 @@
                 "explanation": "total starts at 0 and adds 2, then 4, then 6, ending at 12.",
                 "hint": null,
                 "id": "ex2",
+                "order": 4,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -1119,6 +1158,7 @@
                 "explanation": "range(2, 6) starts at 2 (inclusive) and stops before 6 (exclusive), producing 2, 3, 4, 5.",
                 "hint": null,
                 "id": "ex3",
+                "order": 5,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -1177,6 +1217,7 @@
                 "body": "A while loop keeps repeating as long as its condition stays True. Unlike a for loop over a fixed list, you are responsible for updating the condition variable inside the loop so it eventually becomes False. You can also use 'break' to exit a loop immediately when a goal is met.",
                 "example": "count = 3\nwhile count > 0:\n    print(count)\n    count -= 1 counts down 3, 2, 1 and stops.",
                 "id": "c1",
+                "order": 1,
                 "key_takeaway": "Always ensure a while loop progresses toward making its condition False (or hits a break).",
                 "mnemonic": "While it's True, keep spinning; change the state to stop the beginning.",
                 "title": "while Loops and Avoiding Infinite Loops"
@@ -1214,6 +1255,7 @@
                 "body": "A dictionary stores data as key: value pairs inside curly braces {}. Instead of looking up items by numeric position, you look them up by a meaningful key, such as a word or username. Assigning a value to a new key adds it, while assigning to an existing key updates it.",
                 "example": "prices = {'tea': 3, 'cake': 5}; prices['tea'] returns 3.",
                 "id": "c2",
+                "order": 2,
                 "key_takeaway": "Dictionaries use curly braces {} to map unique keys to values.",
                 "mnemonic": "Keys unlock Values in curly Dictionary vaults.",
                 "title": "Dictionaries: Key-Value Pairs"
@@ -1225,6 +1267,7 @@
                 "explanation": "x starts at 1 (< 5) -> becomes 3 (< 5) -> becomes 5 (not < 5), so the loop exits and prints 5.",
                 "hint": null,
                 "id": "ex1",
+                "order": 3,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -1241,6 +1284,7 @@
                 "explanation": "Dictionary values are accessed and updated using square brackets with the key inside: hero['hp'] = 80.",
                 "hint": null,
                 "id": "ex2",
+                "order": 4,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -1257,6 +1301,7 @@
                 "explanation": "break exits the enclosing loop immediately, moving execution to the first line after the loop.",
                 "hint": null,
                 "id": "ex3",
+                "order": 5,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -1325,6 +1370,7 @@
                 "body": "You define a function using the def keyword, followed by the function name, parentheses (), and a colon (:). Defining a function only teaches Python the recipe—it does not run the code yet. To execute the recipe, you must call the function by writing its name followed by parentheses.",
                 "example": "def greet():\n    print('Welcome!') is called later by writing greet().",
                 "id": "c1",
+                "order": 1,
                 "key_takeaway": "def defines the function; writing name() actually runs it.",
                 "mnemonic": "Def Draws the blueprint; Parentheses Power it on.",
                 "title": "Creating Functions with def"
@@ -1362,6 +1408,7 @@
                 "body": "Functions become flexible when they accept inputs called parameters, listed inside the parentheses of the def line. When you call the function, the specific values you pass in are called arguments. Python matches arguments to parameters in order.",
                 "example": "def greet(name):\n    print(f'Hi {name}') prints Hi Sam when called as greet('Sam').",
                 "id": "c2",
+                "order": 2,
                 "key_takeaway": "Parameters are the placeholders in def; arguments are the values passed during the call.",
                 "mnemonic": "Parameters sit in the Definition; Arguments Arrive at the call.",
                 "title": "Parameters & Arguments"
@@ -1373,6 +1420,7 @@
                 "explanation": "Python uses the keyword def (short for define) to create a function.",
                 "hint": null,
                 "id": "ex1",
+                "order": 3,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -1389,6 +1437,7 @@
                 "explanation": "Defining a function stores it in memory; its body only executes when the function is explicitly called.",
                 "hint": null,
                 "id": "ex2",
+                "order": 4,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -1405,6 +1454,7 @@
                 "explanation": "a receives 3 and b receives 7, so print(a + b) outputs 10.",
                 "hint": null,
                 "id": "ex3",
+                "order": 5,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -1463,6 +1513,7 @@
                 "body": "While print() only shows text to a human on screen, the return statement hands a value back to the code that called the function so you can store or reuse it. Once a return statement runs, the function exits immediately. A function without a return statement gives back None by default.",
                 "example": "def double(n):\n    return n * 2 lets you write result = double(5) + 1 to get 11.",
                 "id": "c1",
+                "order": 1,
                 "key_takeaway": "Use return to send a usable result back from a function; print only displays it.",
                 "mnemonic": "Print is for People; Return is for your Program.",
                 "title": "return vs. print"
@@ -1500,6 +1551,7 @@
                 "body": "Variables created inside a function live in local scope and disappear as soon as the function finishes running. Outside code cannot see local variables directly, which keeps functions self-contained and prevents accidental name clashes. To share a computed value outside, return it.",
                 "example": "If temp = 5 is created inside test(), trying to print(temp) outside test() causes a NameError.",
                 "id": "c2",
+                "order": 2,
                 "key_takeaway": "Variables made inside a function are local and invisible outside that function.",
                 "mnemonic": "What happens in a Function's local room stays in that room—unless Returned.",
                 "title": "Local vs. Global Scope"
@@ -1511,6 +1563,7 @@
                 "explanation": "add_one prints 5 to the screen, but because it has no return statement, it returns None.",
                 "hint": null,
                 "id": "ex1",
+                "order": 3,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -1527,6 +1580,7 @@
                 "explanation": "Since 12 > 10 is True, return 'Big' runs and immediately exits the function before reaching return 'Small'.",
                 "hint": null,
                 "id": "ex2",
+                "order": 4,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -1543,6 +1597,7 @@
                 "explanation": "Variables assigned inside a function belong to its local scope and are not accessible outside.",
                 "hint": null,
                 "id": "ex3",
+                "order": 5,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -1601,6 +1656,7 @@
                 "body": "You can give a parameter a default value right in the def line using =. If the caller skips that argument, Python uses the default; if the caller provides one, it overrides the default. Parameters with defaults must always come after parameters without defaults.",
                 "example": "def power(base, exp=2): return base ** exp gives power(3) -> 9 and power(3, 3) -> 27.",
                 "id": "c1",
+                "order": 1,
                 "key_takeaway": "Default parameters make arguments optional while keeping functions flexible.",
                 "mnemonic": "Defaults wait at the Back of the line in case no argument arrives.",
                 "title": "Default Parameters"
@@ -1638,6 +1694,7 @@
                 "body": "Real Python mastery comes from snapping pieces together: functions that accept lists, loop over items, apply if conditions, and return summarized results. Always initialize accumulator variables (like count = 0 or filtered = []) inside the function before the loop starts, and return them after the loop finishes.",
                 "example": "Counting passing scores loops through scores, increments count if s >= 60, and returns count after the loop.",
                 "id": "c2",
+                "order": 2,
                 "key_takeaway": "Initialize accumulators before the loop, update inside, and return after the loop ends.",
                 "mnemonic": "Setup before, Step inside, Send back after.",
                 "title": "Composing Functions with Loops and Logic"
@@ -1649,6 +1706,7 @@
                 "explanation": "Because no second argument was passed, greeting uses its default value 'Hello', returning 'Hello, Maya!'.",
                 "hint": null,
                 "id": "ex1",
+                "order": 3,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -1665,6 +1723,7 @@
                 "explanation": "The modulo operator % gives the remainder; 2, 4, and 6 have remainder 0 when divided by 2, so count reaches 3.",
                 "hint": null,
                 "id": "ex2",
+                "order": 4,
                 "media": null,
                 "misconception_note": "",
                 "options": [
@@ -1681,6 +1740,7 @@
                 "explanation": "A return statement immediately ends the entire function, so placing it inside a loop causes the function to exit on the first pass.",
                 "hint": null,
                 "id": "ex3",
+                "order": 5,
                 "media": null,
                 "misconception_note": "",
                 "options": [
