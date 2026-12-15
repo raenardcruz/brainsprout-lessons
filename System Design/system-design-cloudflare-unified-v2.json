@@ -1,0 +1,2324 @@
+{
+  "schema_version": 2,
+  "title": "System Design on Cloudflare",
+  "description": "Master how modern apps serve millions of users from the edge without crashing. Build rock-solid mental models for global routing, serverless compute, edge data, and resilience using Cloudflare services.",
+  "difficulty": "beginner",
+  "icon_emoji": "⚡",
+  "accent_color": "#F38020",
+  "biome": "meadow",
+  "learning_goal": "Design scalable, globally distributed, and fault-tolerant systems using Cloudflare's edge and developer platform",
+  "activity_mode": "auto",
+  "tags": [
+    "cloudflare",
+    "system design",
+    "edge computing",
+    "serverless",
+    "architecture"
+  ],
+  "units": [
+    {
+      "order_index": 1,
+      "title": "Edge Foundations & Global Scale",
+      "description": "Understand how requests travel across Cloudflare's Anycast network, why single origin servers break, and how Workers, Load Balancing, and Edge Caching keep apps fast.",
+      "color_theme": "green",
+      "building_type": "hut",
+      "learning_objectives": [
+        "Trace the Anycast DNS and edge request lifecycle and eliminate origin single points of failure",
+        "Distinguish between traditional server scaling and stateless Cloudflare Workers (V8 isolates)",
+        "Apply Cloudflare Load Balancing, CDN caching, and Workers KV to handle sudden traffic spikes"
+      ],
+      "levels": [
+        {
+          "order_index": 1,
+          "title": "The Edge Request Dance",
+          "subtitle": "Anycast DNS, latency, and origin SPOFs",
+          "level_type": "lesson",
+          "difficulty": "easy",
+          "xp_reward": 20,
+          "concept_cards": [],
+          "exercises": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "id": "u1_l1_c1",
+                "title": "Cloudflare DNS & Anycast Routing",
+                "body": "Every web request starts with DNS translating a domain name into an IP address. With Cloudflare's authoritative DNS and Anycast network, every user's request is automatically routed to the nearest Cloudflare data center (Point of Presence) out of 330+ cities worldwide—before ever touching your origin server.",
+                "key_takeaway": "Cloudflare DNS and Anycast route users to the closest edge data center automatically, cutting round-trip distance.",
+                "mnemonic": "Anycast = Calling a single 1-800 number that rings the store branch right down your street.",
+                "example": "A user in Manila and a user in London both visit myapp.com, but Anycast sends Manila traffic to the Manila edge and London traffic to the London edge.",
+                "blocks": [
+                  {
+                    "id": "u1_l1_c1_b1",
+                    "type": "text",
+                    "content": "Every web request starts with DNS translating a domain name into an IP address. With Cloudflare's authoritative DNS and Anycast network, every user's request is automatically routed to the nearest Cloudflare data center (Point of Presence) out of 330+ cities worldwide—before ever touching your origin server."
+                  },
+                  {
+                    "id": "u1_l1_c1_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Cloudflare DNS and Anycast route users to the closest edge data center automatically, cutting round-trip distance."
+                  },
+                  {
+                    "id": "u1_l1_c1_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Anycast = Calling a single 1-800 number that rings the store branch right down your street."
+                  },
+                  {
+                    "id": "u1_l1_c1_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "A user in Manila and a user in London both visit myapp.com, but Anycast sends Manila traffic to the Manila edge and London traffic to the London edge."
+                  }
+                ]
+              },
+              {
+                "id": "u1_l1_c2",
+                "title": "Edge Latency vs. Origin Throughput",
+                "body": "Latency is how long one request takes (measured in milliseconds), while throughput is how many requests per second (RPS) your system can handle. Terminating TLS and running logic at Cloudflare's edge slashes network latency, while lightweight V8 isolates in Cloudflare Workers let you absorb huge concurrent throughput without booting slow virtual machines.",
+                "key_takeaway": "Edge POPs lower per-request latency; lightweight Workers isolates scale concurrent throughput.",
+                "mnemonic": "Latency = How fast one coffee is handed to you; Throughput = How many baristas are pouring at once.",
+                "example": "A single API call completes in 18ms from a nearby edge POP (low latency), while Cloudflare's network handles 50,000 concurrent requests/sec (high throughput).",
+                "blocks": [
+                  {
+                    "id": "u1_l1_c2_b1",
+                    "type": "text",
+                    "content": "Latency is how long one request takes (measured in milliseconds), while throughput is how many requests per second (RPS) your system can handle. Terminating TLS and running logic at Cloudflare's edge slashes network latency, while lightweight V8 isolates in Cloudflare Workers let you absorb huge concurrent throughput without booting slow virtual machines."
+                  },
+                  {
+                    "id": "u1_l1_c2_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Edge POPs lower per-request latency; lightweight Workers isolates scale concurrent throughput."
+                  },
+                  {
+                    "id": "u1_l1_c2_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Latency = How fast one coffee is handed to you; Throughput = How many baristas are pouring at once."
+                  },
+                  {
+                    "id": "u1_l1_c2_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "A single API call completes in 18ms from a nearby edge POP (low latency), while Cloudflare's network handles 50,000 concurrent requests/sec (high throughput)."
+                  }
+                ]
+              },
+              {
+                "id": "u1_l1_c3",
+                "title": "Origin SPOFs & Cloudflare Tunnel",
+                "body": "If your app relies on a single origin server in one data center, that machine is a Single Point of Failure (SPOF): one hardware crash or DDoS flood takes your entire app offline. Placing Cloudflare in front—and connecting private origins via Cloudflare Tunnel (cloudflared) plus redundant origin pools—hides your origin IP and removes single-machine SPOFs.",
+                "key_takeaway": "Eliminate origin SPOFs by hiding origin IPs behind Cloudflare Tunnel and backing them with redundant pools.",
+                "mnemonic": "One unguarded bridge = one storm cuts everyone off; Cloudflare Tunnel = an armored underground subway.",
+                "example": "Instead of opening port 443 on a home or cloud VM to the public internet, cloudflared opens an outbound encrypted tunnel to Cloudflare's edge.",
+                "blocks": [
+                  {
+                    "id": "u1_l1_c3_b1",
+                    "type": "text",
+                    "content": "If your app relies on a single origin server in one data center, that machine is a Single Point of Failure (SPOF): one hardware crash or DDoS flood takes your entire app offline. Placing Cloudflare in front—and connecting private origins via Cloudflare Tunnel (cloudflared) plus redundant origin pools—hides your origin IP and removes single-machine SPOFs."
+                  },
+                  {
+                    "id": "u1_l1_c3_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Eliminate origin SPOFs by hiding origin IPs behind Cloudflare Tunnel and backing them with redundant pools."
+                  },
+                  {
+                    "id": "u1_l1_c3_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "One unguarded bridge = one storm cuts everyone off; Cloudflare Tunnel = an armored underground subway."
+                  },
+                  {
+                    "id": "u1_l1_c3_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "Instead of opening port 443 on a home or cloud VM to the public internet, cloudflared opens an outbound encrypted tunnel to Cloudflare's edge."
+                  }
+                ]
+              }
+            ],
+            "exercises": [
+              {
+                "id": "u1_l1_e1",
+                "type": "multiple_choice",
+                "prompt": "An API responds in 15ms for a single user via Cloudflare's edge, but your single origin database server crashes as soon as 800 uncached users click 'Buy' in the same second. Which metric is failing at the origin?",
+                "options": [
+                  "Anycast DNS resolution speed",
+                  "Throughput capacity",
+                  "Single-request edge latency",
+                  "Client browser rendering time"
+                ],
+                "correct_index": 1,
+                "explanation": "15ms for one user shows great latency, but crashing under 800 simultaneous requests/sec means the origin lacks sufficient concurrent throughput.",
+                "hint": "Check whether the failure happens for one user or many simultaneous users.",
+                "misconception_note": "Low edge latency for one request does not guarantee your origin can handle high concurrent throughput."
+              },
+              {
+                "id": "u1_l1_e2",
+                "type": "order_sequence",
+                "prompt": "Order the steps of a proxied web request through Cloudflare from user click to response:",
+                "items": [
+                  "User enters myapp.com in the browser",
+                  "Client queries Cloudflare DNS and receives an Anycast edge IP",
+                  "Anycast routes the request to the nearest Cloudflare edge data center",
+                  "Edge Worker processes the request (or fetches from origin) and returns a response"
+                ],
+                "explanation": "The browser must resolve DNS to get Cloudflare's Anycast IP first; Anycast then routes to the nearest edge POP, where Workers or cache handle the request.",
+                "hint": "You need an IP address from DNS before packets can travel to the nearest edge.",
+                "misconception_note": "A common mistake is thinking the origin server triggers DNS; the client resolves DNS before connecting to Cloudflare's edge."
+              },
+              {
+                "id": "u1_l1_e3",
+                "type": "fill_blank",
+                "prompt": "Complete the Cloudflare reliability principle:",
+                "sentence_parts": [
+                  "A single origin server whose failure brings down the whole app is a ",
+                  ", which architects eliminate using ",
+                  " across multiple origins behind Cloudflare."
+                ],
+                "correct_answers": [
+                  "single point of failure",
+                  "redundancy"
+                ],
+                "word_bank": [
+                  "single point of failure",
+                  "redundancy",
+                  "latency spike",
+                  "Anycast"
+                ],
+                "explanation": "A single point of failure (SPOF) removes fault tolerance; adding redundant origin pools ensures Cloudflare can fail over if one server dies.",
+                "hint": "Think about what happens when you have one server versus backup servers.",
+                "misconception_note": "Anycast routes to the nearest Cloudflare edge, but you still need origin redundancy if requests must reach your backend."
+              },
+              {
+                "id": "u1_l1_e4",
+                "type": "true_false_spot",
+                "prompt": "Evaluate this Cloudflare architecture claim:",
+                "statement": "Proxying traffic through Cloudflare's Anycast network automatically guarantees that a single uncached origin server can handle 10x more concurrent database writes without upgrading.",
+                "is_true": false,
+                "flawed_segment": "automatically guarantees that a single uncached origin server can handle 10x more concurrent database writes",
+                "correction": "reduces network latency and blocks bad traffic, though uncached writes still hit the origin's CPU and database limits",
+                "explanation": "Anycast and edge caching slash latency and offload reads, but uncached write requests still pass through to your origin server and can saturate its CPU or disk.",
+                "hint": "Does a faster highway make a single tiny drive-thru window cook 10x faster?",
+                "misconception_note": "Learners often assume putting a CDN/proxy in front of an origin magically scales uncached database writes."
+              }
+            ]
+          }
+        },
+        {
+          "order_index": 2,
+          "title": "Scaling at the Edge",
+          "subtitle": "Workers, Load Balancing, and stateless design",
+          "level_type": "lesson",
+          "difficulty": "easy",
+          "xp_reward": 25,
+          "concept_cards": [],
+          "exercises": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "id": "u1_l2_c1",
+                "title": "Traditional Scaling vs. Cloudflare Workers",
+                "body": "In traditional clouds, vertical scaling upgrades one VM's CPU/RAM, while horizontal scaling boots extra VMs or containers. Cloudflare Workers skip managing VMs altogether: your code runs inside lightweight V8 isolates across Cloudflare's global network, scaling horizontally on demand in milliseconds with zero server provisioning.",
+                "key_takeaway": "Workers scale horizontally across the globe automatically using lightweight V8 isolates instead of heavy VMs.",
+                "mnemonic": "VMs = Shipping a whole food truck; Workers Isolates = Spinning up a blender in seconds at 330+ kitchens.",
+                "example": "When traffic jumps from 10 to 20,000 requests/sec, Cloudflare Workers spin up isolates across nearby edge POPs without you configuring auto-scaling groups.",
+                "blocks": [
+                  {
+                    "id": "u1_l2_c1_b1",
+                    "type": "text",
+                    "content": "In traditional clouds, vertical scaling upgrades one VM's CPU/RAM, while horizontal scaling boots extra VMs or containers. Cloudflare Workers skip managing VMs altogether: your code runs inside lightweight V8 isolates across Cloudflare's global network, scaling horizontally on demand in milliseconds with zero server provisioning."
+                  },
+                  {
+                    "id": "u1_l2_c1_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Workers scale horizontally across the globe automatically using lightweight V8 isolates instead of heavy VMs."
+                  },
+                  {
+                    "id": "u1_l2_c1_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "VMs = Shipping a whole food truck; Workers Isolates = Spinning up a blender in seconds at 330+ kitchens."
+                  },
+                  {
+                    "id": "u1_l2_c1_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "When traffic jumps from 10 to 20,000 requests/sec, Cloudflare Workers spin up isolates across nearby edge POPs without you configuring auto-scaling groups."
+                  }
+                ]
+              },
+              {
+                "id": "u1_l2_c2",
+                "title": "Cloudflare Load Balancing",
+                "body": "When you run backend origin servers across regions or clouds (AWS, GCP, or on-prem via Cloudflare Tunnel), Cloudflare Load Balancing acts as your global traffic cop. It distributes requests across origin pools, runs distributed active health checks from multiple edge locations, and automatically fails over if an origin goes down.",
+                "key_takeaway": "Cloudflare Load Balancing monitors origin health globally and steers traffic away from failing servers or regions.",
+                "mnemonic": "Load Balancer = Air traffic controller routing planes only to open, clear runways.",
+                "example": "With Geo-Steering enabled, European users hit your Frankfurt pool and Asian users hit your Singapore pool—and if Singapore fails a health check, traffic seamlessly fails over.",
+                "blocks": [
+                  {
+                    "id": "u1_l2_c2_b1",
+                    "type": "text",
+                    "content": "When you run backend origin servers across regions or clouds (AWS, GCP, or on-prem via Cloudflare Tunnel), Cloudflare Load Balancing acts as your global traffic cop. It distributes requests across origin pools, runs distributed active health checks from multiple edge locations, and automatically fails over if an origin goes down."
+                  },
+                  {
+                    "id": "u1_l2_c2_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Cloudflare Load Balancing monitors origin health globally and steers traffic away from failing servers or regions."
+                  },
+                  {
+                    "id": "u1_l2_c2_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Load Balancer = Air traffic controller routing planes only to open, clear runways."
+                  },
+                  {
+                    "id": "u1_l2_c2_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "With Geo-Steering enabled, European users hit your Frankfurt pool and Asian users hit your Singapore pool—and if Singapore fails a health check, traffic seamlessly fails over."
+                  }
+                ]
+              },
+              {
+                "id": "u1_l2_c3",
+                "title": "Stateless Workers & External State",
+                "body": "Because Cloudflare Workers can run a user's first request in one isolate and their next request in a completely different isolate or city, Workers are stateless. Never store login sessions or shopping carts in an in-memory JavaScript variable—store them externally in Workers KV, D1, or Durable Objects.",
+                "key_takeaway": "Keep Workers stateless by storing user sessions in external stores like Workers KV or D1, never local isolate memory.",
+                "mnemonic": "Stateless Worker = A helpful cashier with amnesia who checks the shared cloud ledger every time.",
+                "example": "User logs in via an Edge Worker in Tokyo, which writes a session token to Workers KV; milliseconds later, another Worker isolate verifies that token cleanly.",
+                "blocks": [
+                  {
+                    "id": "u1_l2_c3_b1",
+                    "type": "text",
+                    "content": "Because Cloudflare Workers can run a user's first request in one isolate and their next request in a completely different isolate or city, Workers are stateless. Never store login sessions or shopping carts in an in-memory JavaScript variable—store them externally in Workers KV, D1, or Durable Objects."
+                  },
+                  {
+                    "id": "u1_l2_c3_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Keep Workers stateless by storing user sessions in external stores like Workers KV or D1, never local isolate memory."
+                  },
+                  {
+                    "id": "u1_l2_c3_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Stateless Worker = A helpful cashier with amnesia who checks the shared cloud ledger every time."
+                  },
+                  {
+                    "id": "u1_l2_c3_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "User logs in via an Edge Worker in Tokyo, which writes a session token to Workers KV; milliseconds later, another Worker isolate verifies that token cleanly."
+                  }
+                ]
+              }
+            ],
+            "exercises": [
+              {
+                "id": "u1_l2_e1",
+                "type": "match_pairs",
+                "prompt": "Match each Cloudflare scaling concept to its defining role:",
+                "pairs": [
+                  {
+                    "left": "Cloudflare Workers (V8 Isolates)",
+                    "right": "Runs stateless serverless code globally without managing VMs"
+                  },
+                  {
+                    "left": "Cloudflare Load Balancing",
+                    "right": "Steers traffic across origin pools and runs global health checks"
+                  },
+                  {
+                    "left": "Cloudflare Tunnel",
+                    "right": "Connects private origins securely to the edge without public IPs"
+                  },
+                  {
+                    "left": "Stateless Design",
+                    "right": "Stores session data externally in KV or D1 so any isolate can reply"
+                  }
+                ],
+                "explanation": "Workers provide serverless edge compute, Load Balancing distributes and health-checks origins, Tunnel secures private links, and statelessness keeps isolates interchangeable.",
+                "hint": "Think about which service handles compute, which checks origin health, and where state lives.",
+                "misconception_note": "Learners sometimes confuse Cloudflare Tunnel (private origin connectivity) with Load Balancing (multi-origin routing and failover)."
+              },
+              {
+                "id": "u1_l2_e2",
+                "type": "multiple_choice",
+                "prompt": "Users report randomly getting logged out right after you deploy your auth API to Cloudflare Workers. You inspect the code and see `const activeSessions = new Map();` at the top of `index.ts`. What is the bug?",
+                "options": [
+                  "Anycast DNS TTL is set too low",
+                  "Workers are stateless and ephemeral, so in-memory Maps are not shared across isolates",
+                  "Cloudflare Load Balancing is using Geo-Steering",
+                  "The Worker exceeded its V8 vertical RAM ceiling"
+                ],
+                "correct_index": 1,
+                "explanation": "Each Worker isolate has its own isolated memory and can be evicted at any time. Storing sessions in a global JS Map loses them when requests hit different isolates or POPs.",
+                "hint": "Does an isolate in Manila share JavaScript memory with another isolate?",
+                "misconception_note": "In single-server Node.js apps, an in-memory Map works locally—which tricks developers when moving to distributed Workers."
+              },
+              {
+                "id": "u1_l2_e3",
+                "type": "fill_blank",
+                "prompt": "Complete how Cloudflare Load Balancing handles dead origin servers:",
+                "sentence_parts": [
+                  "Cloudflare Load Balancing periodically pings origin pools with ",
+                  " from multiple edge locations so it can automatically fail over away from a ",
+                  " server."
+                ],
+                "correct_answers": [
+                  "health checks",
+                  "crashed"
+                ],
+                "word_bank": [
+                  "health checks",
+                  "crashed",
+                  "V8 isolates",
+                  "stateless"
+                ],
+                "explanation": "Distributed health checks let Cloudflare detect unreachable origins from multiple vantage points and route traffic only to healthy pools.",
+                "hint": "Think of a pulse check before sending user traffic to an origin.",
+                "misconception_note": "Without active health checks, a load balancer would keep sending traffic to a dead origin until requests time out."
+              },
+              {
+                "id": "u1_l2_e4",
+                "type": "true_false_spot",
+                "prompt": "Check this Cloudflare Workers statement for accuracy:",
+                "statement": "Writing uploaded user files to a local `/tmp` directory inside a Cloudflare Worker automatically syncs those files across all 330+ Cloudflare edge locations.",
+                "is_true": false,
+                "flawed_segment": "automatically syncs those files across all 330+ Cloudflare edge locations",
+                "correction": "is unsupported for persistent shared state; files must be stored in shared object storage like Cloudflare R2",
+                "explanation": "Workers do not share a persistent local filesystem across edge locations. Uploaded files belong in shared object storage such as Cloudflare R2.",
+                "hint": "If one edge server in Tokyo had a temp file, would Sao Paulo see it?",
+                "misconception_note": "Developers used to stateful monoliths often assume local disk writes are globally visible."
+              },
+              {
+                "id": "u1_l2_e5",
+                "type": "guided_activity",
+                "category": "practice",
+                "estimated_minutes": 4,
+                "prompt": "Sketch a Stateless Cloudflare Edge Request Flow",
+                "instruction": "Grab paper or a scratchpad and trace a user login + profile view across a globally distributed Cloudflare setup. Complete every step below.",
+                "steps": [
+                  "Draw 1 Client connected to Cloudflare Anycast Edge.",
+                  "Draw 2 Stateless Worker Isolates (W1 in Manila, W2 in Singapore) both bound to 1 shared Workers KV namespace.",
+                  "Trace Request 1 (Login): Client -> Edge -> W1 -> writes session token to Workers KV.",
+                  "Trace Request 2 (View Profile): Client -> Edge -> W2 -> reads session token from Workers KV and returns profile."
+                ],
+                "expected_output": "A clear flow showing W1 and W2 never talk directly to each other, sharing session state only through Workers KV.",
+                "explanation": "Tracing the split path proves why stateless Workers rely on shared bindings like Workers KV rather than local isolate memory.",
+                "hint": "Keep W1 and W2 completely independent; only Workers KV bridges them.",
+                "misconception_note": "Do not draw an arrow directly between W1 and W2—stateless isolates communicate via shared storage, not peer-to-peer."
+              }
+            ]
+          }
+        },
+        {
+          "order_index": 3,
+          "title": "Edge Caching & Speed Drills",
+          "subtitle": "Cloudflare CDN, Cache API, and Workers KV",
+          "level_type": "practice",
+          "difficulty": "medium",
+          "xp_reward": 30,
+          "concept_cards": [],
+          "exercises": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "id": "u1_l3_c1",
+                "title": "Cloudflare CDN & Workers Cache API",
+                "body": "Fetching data from an origin server or database across an ocean takes tens or hundreds of milliseconds. Cloudflare's CDN and Workers Cache API (`caches.default`) keep responses in fast edge cache right in the user's city. On a Cache Hit, the edge replies immediately; on a Cache Miss, the Worker fetches from origin/D1 and stores a copy with `ctx.waitUntil(cache.put(...))`.",
+                "key_takeaway": "Edge caching serves repeat reads in milliseconds from the user's local city without waking your origin.",
+                "mnemonic": "Edge Cache = Keeping bestselling books on the front counter instead of ordering from the central warehouse.",
+                "example": "Caching a `/api/trending` JSON response at the edge with `Cache-Control: max-age=60` serves 100,000 readers with just 1 origin query per minute.",
+                "blocks": [
+                  {
+                    "id": "u1_l3_c1_b1",
+                    "type": "text",
+                    "content": "Fetching data from an origin server or database across an ocean takes tens or hundreds of milliseconds. Cloudflare's CDN and Workers Cache API (`caches.default`) keep responses in fast edge cache right in the user's city. On a Cache Hit, the edge replies immediately; on a Cache Miss, the Worker fetches from origin/D1 and stores a copy with `ctx.waitUntil(cache.put(...))`."
+                  },
+                  {
+                    "id": "u1_l3_c1_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Edge caching serves repeat reads in milliseconds from the user's local city without waking your origin."
+                  },
+                  {
+                    "id": "u1_l3_c1_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Edge Cache = Keeping bestselling books on the front counter instead of ordering from the central warehouse."
+                  },
+                  {
+                    "id": "u1_l3_c1_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "Caching a `/api/trending` JSON response at the edge with `Cache-Control: max-age=60` serves 100,000 readers with just 1 origin query per minute."
+                  }
+                ]
+              },
+              {
+                "id": "u1_l3_c2",
+                "title": "Workers KV & TTL Invalidation",
+                "body": "Workers KV is Cloudflare's globally distributed, eventually consistent key-value store optimized for high-read, low-write workloads. Because cached values can go stale when data updates, you can pass `expirationTtl` (Time-To-Live) on writes so keys expire automatically—and rely on Cloudflare's automatic LRU eviction for hot-key caching.",
+                "key_takeaway": "Workers KV pairs global edge reads with `expirationTtl` so stale entries expire automatically.",
+                "mnemonic": "TTL = Expiration date on milk; LRU = Keeping only the freshest, most-ordered items at the front of the fridge.",
+                "example": "await env.SESSION_KV.put('sess_123', userJson, { expirationTtl: 3600 }); keeps a session valid for 1 hour without manual cleanup.",
+                "blocks": [
+                  {
+                    "id": "u1_l3_c2_b1",
+                    "type": "text",
+                    "content": "Workers KV is Cloudflare's globally distributed, eventually consistent key-value store optimized for high-read, low-write workloads. Because cached values can go stale when data updates, you can pass `expirationTtl` (Time-To-Live) on writes so keys expire automatically—and rely on Cloudflare's automatic LRU eviction for hot-key caching."
+                  },
+                  {
+                    "id": "u1_l3_c2_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Workers KV pairs global edge reads with `expirationTtl` so stale entries expire automatically."
+                  },
+                  {
+                    "id": "u1_l3_c2_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "TTL = Expiration date on milk; LRU = Keeping only the freshest, most-ordered items at the front of the fridge."
+                  },
+                  {
+                    "id": "u1_l3_c2_b4",
+                    "type": "code",
+                    "language": "javascript",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "await env.SESSION_KV.put('sess_123', userJson, { expirationTtl: 3600 }); keeps a session valid for 1 hour without manual cleanup."
+                  }
+                ]
+              }
+            ],
+            "exercises": [
+              {
+                "id": "u1_l3_e1",
+                "type": "order_sequence",
+                "prompt": "Put the Cache-Aside steps in order inside a Cloudflare Worker when a product page is NOT yet cached:",
+                "items": [
+                  "Worker checks `caches.default.match(request)` at the edge",
+                  "Edge Cache reports a Cache Miss",
+                  "Worker fetches the product data from the origin or D1 database",
+                  "Worker saves the response in edge cache with a `Cache-Control` TTL and returns it to the user"
+                ],
+                "explanation": "On a cache miss, the Worker falls back to the origin/database and populates the edge cache asynchronously so the next nearby user gets a fast Cache Hit.",
+                "hint": "Check fast edge cache first, fall back to origin, then save for later.",
+                "misconception_note": "You cannot call `cache.put()` before fetching the response from the origin or database."
+              },
+              {
+                "id": "u1_l3_e2",
+                "type": "multiple_choice",
+                "prompt": "You want to store feature flags and redirect rules so Cloudflare Workers in 330+ cities can read them in a few milliseconds, and a ~60-second propagation delay after an admin edits a flag is totally fine. Which Cloudflare service fits best?",
+                "options": [
+                  "Disable caching and query an origin SQL server on every request",
+                  "Workers KV",
+                  "Cloudflare Tunnel with zero caching",
+                  "Storing flags in a local JS array inside one Worker"
+                ],
+                "correct_index": 1,
+                "explanation": "Workers KV is built specifically for read-heavy, rarely changing configuration, feature flags, and redirect maps where eventual consistency (~60s) is acceptable.",
+                "hint": "Look for Cloudflare's globally cached key-value store designed for read-heavy config.",
+                "misconception_note": "Using a single origin database for global feature flags adds unnecessary cross-ocean latency on every single request."
+              },
+              {
+                "id": "u1_l3_e3",
+                "type": "fill_blank",
+                "prompt": "Complete the edge caching trade-off statement:",
+                "sentence_parts": [
+                  "To prevent users from seeing outdated edge data forever, engineers attach a ",
+                  " via `Cache-Control` or `expirationTtl`, accepting brief ",
+                  " in exchange for blazing edge speed."
+                ],
+                "correct_answers": [
+                  "TTL",
+                  "staleness"
+                ],
+                "word_bank": [
+                  "TTL",
+                  "staleness",
+                  "SPOF",
+                  "Tunnel"
+                ],
+                "explanation": "Time-To-Live (TTL) bounds how stale cached edge data can become while shielding your origin from repeated queries.",
+                "hint": "Think of the acronym for how long an item stays valid in cache.",
+                "misconception_note": "Unless you explicitly purge the cache on every write, a short TTL is a deliberate speed-vs-freshness trade-off."
+              },
+              {
+                "id": "u1_l3_e4",
+                "type": "guided_activity",
+                "category": "practice",
+                "estimated_minutes": 5,
+                "prompt": "Back-of-the-Envelope Edge Capacity Drill",
+                "instruction": "System architects estimate scale with quick mental math before deploying. Calculate the numbers below to see how Cloudflare's edge shields your origin.",
+                "steps": [
+                  "Assume 1 million Daily Active Users (DAU), and each user loads the home feed 10 times per day.",
+                  "Calculate total daily requests: 1,000,000 x 10 = 10,000,000 requests/day.",
+                  "Divide by ~100,000 seconds/day (rounded from 86,400) to estimate average Requests Per Second: ~100 RPS.",
+                  "Multiply average RPS by 3x for peak traffic: ~300 RPS. Now calculate how many requests actually hit your origin if Cloudflare CDN + Workers KV achieve a 90% cache hit rate (hint: only 10% miss!)."
+                ],
+                "expected_output": "Average ~100 RPS, Peak ~300 RPS, and with a 90% edge cache hit rate only ~30 RPS ever reach your origin.",
+                "explanation": "Rounding 86,400 seconds to 100,000 lets you estimate RPS rapidly and shows how a 90% edge cache hit rate cuts origin load by 10x.",
+                "hint": "10% of 300 RPS = 30 RPS.",
+                "misconception_note": "Always size for Peak RPS (3x–5x average), not daily average, because traffic clusters during waking hours and viral spikes."
+              }
+            ]
+          }
+        },
+        {
+          "order_index": 4,
+          "title": "Surviving Viral Edge Traffic",
+          "subtitle": "Unit 1 Boss Challenge",
+          "level_type": "boss_review",
+          "difficulty": "hard",
+          "xp_reward": 50,
+          "concept_cards": [],
+          "exercises": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "id": "u1_l4_c1",
+                "title": "The Complete Cloudflare Edge Blueprint",
+                "body": "A resilient Cloudflare web architecture layers these blocks together: Clients resolve Cloudflare Anycast DNS to hit the global Edge (CDN + Workers), which checks Cache API or Workers KV before forwarding cache misses through Cloudflare Load Balancing (with health checks) to redundant Origins connected via Cloudflare Tunnel.",
+                "key_takeaway": "Anycast DNS -> Edge Cache / Stateless Workers -> KV -> Load Balancer -> Redundant Origins is the Cloudflare scalability backbone.",
+                "mnemonic": "A-W-K-L-O: Always Win, Keep Latency Out.",
+                "example": "When a celebrity shares a product link, Cloudflare CDN + Workers KV absorb 95% of reads at the edge while Load Balancing distributes the remaining 5% across healthy origin pools.",
+                "blocks": [
+                  {
+                    "id": "u1_l4_c1_b1",
+                    "type": "text",
+                    "content": "A resilient Cloudflare web architecture layers these blocks together: Clients resolve Cloudflare Anycast DNS to hit the global Edge (CDN + Workers), which checks Cache API or Workers KV before forwarding cache misses through Cloudflare Load Balancing (with health checks) to redundant Origins connected via Cloudflare Tunnel."
+                  },
+                  {
+                    "id": "u1_l4_c1_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Anycast DNS -> Edge Cache / Stateless Workers -> KV -> Load Balancer -> Redundant Origins is the Cloudflare scalability backbone."
+                  },
+                  {
+                    "id": "u1_l4_c1_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "A-W-K-L-O: Always Win, Keep Latency Out."
+                  },
+                  {
+                    "id": "u1_l4_c1_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "When a celebrity shares a product link, Cloudflare CDN + Workers KV absorb 95% of reads at the edge while Load Balancing distributes the remaining 5% across healthy origin pools."
+                  }
+                ]
+              },
+              {
+                "id": "u1_l4_c2",
+                "title": "Watch for Moving Origin Bottlenecks",
+                "body": "Fixing one bottleneck exposes the next one downstream. Cloudflare Workers can effortlessly scale to 50,000 RPS at the edge—but if every Worker request bypasses the cache and hammers one origin database, that database becomes your new bottleneck and SPOF.",
+                "key_takeaway": "Scaling edge Workers without caching or connection protection just floods your origin database faster.",
+                "mnemonic": "Widening the highway into a one-lane tollbooth only creates a bigger traffic jam.",
+                "example": "Deploying an uncached Worker API that queries a single Postgres server on every page load will crash Postgres during a flash sale.",
+                "blocks": [
+                  {
+                    "id": "u1_l4_c2_b1",
+                    "type": "text",
+                    "content": "Fixing one bottleneck exposes the next one downstream. Cloudflare Workers can effortlessly scale to 50,000 RPS at the edge—but if every Worker request bypasses the cache and hammers one origin database, that database becomes your new bottleneck and SPOF."
+                  },
+                  {
+                    "id": "u1_l4_c2_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Scaling edge Workers without caching or connection protection just floods your origin database faster."
+                  },
+                  {
+                    "id": "u1_l4_c2_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Widening the highway into a one-lane tollbooth only creates a bigger traffic jam."
+                  },
+                  {
+                    "id": "u1_l4_c2_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "Deploying an uncached Worker API that queries a single Postgres server on every page load will crash Postgres during a flash sale."
+                  }
+                ]
+              }
+            ],
+            "exercises": [
+              {
+                "id": "u1_l4_e1",
+                "type": "multiple_choice",
+                "prompt": "A viral post sends 20,000 requests/sec to your app's homepage. Your Cloudflare Worker scales cleanly at the edge, yet latency spikes to 15 seconds and your origin database hits 100% CPU. What is the fastest high-impact fix?",
+                "options": [
+                  "Deploy more origin web servers without caching",
+                  "Cache the homepage response at the edge with Cloudflare Cache API or Workers KV",
+                  "Switch DNS to point directly to Origin #1 without proxying",
+                  "Store user sessions in a global JavaScript variable inside the Worker"
+                ],
+                "correct_index": 1,
+                "explanation": "Adding more origin web servers still hammers the overloaded database. Caching the homepage at Cloudflare's edge absorbs repeated reads before they ever leave the user's city.",
+                "hint": "Look at which layer is choking at 100% CPU and how to shield it.",
+                "misconception_note": "Scaling compute without caching repeated identical reads only opens more concurrent connections to the dying database."
+              },
+              {
+                "id": "u1_l4_e2",
+                "type": "true_false_spot",
+                "prompt": "Spot the flaw in this boss-level architecture claim:",
+                "statement": "Running 5 origin servers behind Cloudflare Load Balancing with zero health checks guarantees that users will never be routed to a crashed origin server.",
+                "is_true": false,
+                "flawed_segment": "with zero health checks guarantees that users will never be routed to a crashed origin server",
+                "correction": "still sends 20% of traffic to a dead server unless active health checks are enabled to trigger failover",
+                "explanation": "Without active health checks, a load balancer has no way to know one of the 5 origin servers crashed and will keep routing traffic to it.",
+                "hint": "How does the load balancer know an origin server passed out?",
+                "misconception_note": "Adding multiple servers only creates true failover when paired with active health checks."
+              },
+              {
+                "id": "u1_l4_e3",
+                "type": "match_pairs",
+                "prompt": "Match each crisis symptom to the Cloudflare solution:",
+                "pairs": [
+                  {
+                    "left": "Single origin VM exposed to public IP attacks",
+                    "right": "Connect privately via Cloudflare Tunnel"
+                  },
+                  {
+                    "left": "Users logged out across different Worker requests",
+                    "right": "Move session state to Workers KV"
+                  },
+                  {
+                    "left": "Identical read queries hammering the origin",
+                    "right": "Add Edge Cache API / CDN with TTL"
+                  },
+                  {
+                    "left": "Traffic still routed to a dead regional server",
+                    "right": "Enable Cloudflare Load Balancing health checks"
+                  }
+                ],
+                "explanation": "Each failure mode maps to a core Unit 1 Cloudflare service: Tunnel for private origins, KV for external state, Cache API for read offload, and Load Balancing health checks for failover.",
+                "hint": "Match state, security, read load, and failover to their exact tools.",
+                "misconception_note": "Avoid throwing one tool at every symptom—match the Cloudflare service to the specific bottleneck."
+              },
+              {
+                "id": "u1_l4_e4",
+                "type": "fill_blank",
+                "prompt": "Assemble the end-to-end scalable Cloudflare read flow:",
+                "sentence_parts": [
+                  "A client resolves ",
+                  " to reach the nearest edge ",
+                  ", where a ",
+                  " Worker checks ",
+                  " before querying the origin."
+                ],
+                "correct_answers": [
+                  "Anycast DNS",
+                  "data center",
+                  "stateless",
+                  "Workers KV"
+                ],
+                "word_bank": [
+                  "Anycast DNS",
+                  "data center",
+                  "stateless",
+                  "Workers KV",
+                  "stateful",
+                  "local RAM"
+                ],
+                "explanation": "This four-step pipeline gives global discovery (Anycast DNS), proximity (edge data center), horizontal elasticity (stateless Worker), and fast reads (Workers KV).",
+                "hint": "Follow the packet from domain lookup to edge storage.",
+                "misconception_note": "Workers must remain stateless so any edge data center can serve any user."
+              },
+              {
+                "id": "u1_l4_e5",
+                "type": "guided_activity",
+                "category": "practice",
+                "estimated_minutes": 5,
+                "prompt": "Boss Audit: Rescue a Fragile Startup on Cloudflare",
+                "instruction": "A friend shows you this setup: '1 cloud VM running both the web app and database on a public IP, storing sessions in local RAM, with no CDN.' Write your 4-step Cloudflare upgrade plan.",
+                "steps": [
+                  "Identify at least 2 Single Points of Failure in the original setup.",
+                  "Put Cloudflare Anycast DNS + CDN in front, and connect the origin privately using Cloudflare Tunnel.",
+                  "Move web API logic into stateless Cloudflare Workers and store user sessions in Workers KV.",
+                  "Add a second origin behind Cloudflare Load Balancing with active health checks and a 60s edge cache TTL for public reads."
+                ],
+                "expected_output": "A 4-step migration plan removing public IP exposure, local session state, and single-origin SPOFs using Cloudflare services.",
+                "explanation": "Auditing fragile setups cements how Anycast DNS, Tunnel, Workers, KV, and Load Balancing eliminate SPOFs together.",
+                "hint": "Check every Unit 1 layer: DNS, Tunnel, stateless Workers, KV, and Load Balancing.",
+                "misconception_note": "Don't forget to externalize sessions into KV—moving code to Workers without moving sessions out of RAM breaks logins."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "order_index": 2,
+      "title": "Edge Data & Storage",
+      "description": "Choose the right Cloudflare storage engine—D1, KV, R2, Durable Objects, or Hyperdrive—speed up queries with indexes, and shard state cleanly.",
+      "color_theme": "blue",
+      "building_type": "atelier",
+      "learning_objectives": [
+        "Select between Cloudflare D1 (SQL), Workers KV, R2 (object storage), and Durable Objects",
+        "Use D1 indexes, read replication, and Cloudflare Hyperdrive to eliminate database read bottlenecks",
+        "Design conflict-free sharded state using Durable Objects and balanced partition keys"
+      ],
+      "levels": [
+        {
+          "order_index": 1,
+          "title": "Picking Your Cloudflare Store",
+          "subtitle": "D1, KV, R2, and database indexing",
+          "level_type": "lesson",
+          "difficulty": "easy",
+          "xp_reward": 20,
+          "concept_cards": [],
+          "exercises": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "id": "u2_l1_c1",
+                "title": "Cloudflare D1 (Serverless SQL)",
+                "body": "Cloudflare D1 is a native serverless relational database built on SQLite. Like traditional SQL databases, D1 organizes data into structured tables with schemas, foreign keys, joins, and ACID transactions—making it ideal for users, orders, and structured app data.",
+                "key_takeaway": "Choose D1 when your edge app needs SQL queries, relational joins, and ACID transactions.",
+                "mnemonic": "D1 = Edge Data in 1 tidy SQLite ledger.",
+                "example": "An e-commerce Worker uses D1 to store Users and Orders tables so creating an order atomically updates inventory and order history.",
+                "blocks": [
+                  {
+                    "id": "u2_l1_c1_b1",
+                    "type": "text",
+                    "content": "Cloudflare D1 is a native serverless relational database built on SQLite. Like traditional SQL databases, D1 organizes data into structured tables with schemas, foreign keys, joins, and ACID transactions—making it ideal for users, orders, and structured app data."
+                  },
+                  {
+                    "id": "u2_l1_c1_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Choose D1 when your edge app needs SQL queries, relational joins, and ACID transactions."
+                  },
+                  {
+                    "id": "u2_l1_c1_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "D1 = Edge Data in 1 tidy SQLite ledger."
+                  },
+                  {
+                    "id": "u2_l1_c1_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "An e-commerce Worker uses D1 to store Users and Orders tables so creating an order atomically updates inventory and order history."
+                  }
+                ]
+              },
+              {
+                "id": "u2_l1_c2",
+                "title": "Workers KV vs. Cloudflare R2",
+                "body": "Not everything belongs in a SQL table. Workers KV stores small, read-heavy key-value pairs (like JSON configs or session tokens) cached globally. Cloudflare R2 is S3-compatible object storage built for large unstructured files—like images, videos, PDFs, and backups—with zero egress bandwidth fees.",
+                "key_takeaway": "Use Workers KV for fast small key-value lookups, and R2 for large files with zero egress fees.",
+                "mnemonic": "KV = Sticky notes on the edge fridge; R2 = Unlimited warehouse with free shipping out (zero egress).",
+                "example": "A learning platform stores lesson JSON and user-uploaded images in R2, while caching active feature flags in Workers KV.",
+                "blocks": [
+                  {
+                    "id": "u2_l1_c2_b1",
+                    "type": "text",
+                    "content": "Not everything belongs in a SQL table. Workers KV stores small, read-heavy key-value pairs (like JSON configs or session tokens) cached globally. Cloudflare R2 is S3-compatible object storage built for large unstructured files—like images, videos, PDFs, and backups—with zero egress bandwidth fees."
+                  },
+                  {
+                    "id": "u2_l1_c2_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Use Workers KV for fast small key-value lookups, and R2 for large files with zero egress fees."
+                  },
+                  {
+                    "id": "u2_l1_c2_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "KV = Sticky notes on the edge fridge; R2 = Unlimited warehouse with free shipping out (zero egress)."
+                  },
+                  {
+                    "id": "u2_l1_c2_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "A learning platform stores lesson JSON and user-uploaded images in R2, while caching active feature flags in Workers KV."
+                  }
+                ]
+              },
+              {
+                "id": "u2_l1_c3",
+                "title": "D1 Indexing: The Edge Book Index",
+                "body": "Without an index, D1 has to scan every row in a table from top to bottom to find a matching record—a slow full-table scan. Adding a SQL index builds a sorted B-Tree lookup on that column so reads jump straight to the row, at the cost of slightly slower writes and extra storage.",
+                "key_takeaway": "Indexes make D1 read queries dramatically faster while adding slight overhead to writes.",
+                "mnemonic": "Index = Back-of-the-book glossary: instant jump for readers, extra work for the editor on writes.",
+                "example": "CREATE INDEX idx_users_email ON users(email); turns a slow scan of 1 million D1 rows into a sub-millisecond lookup.",
+                "blocks": [
+                  {
+                    "id": "u2_l1_c3_b1",
+                    "type": "text",
+                    "content": "Without an index, D1 has to scan every row in a table from top to bottom to find a matching record—a slow full-table scan. Adding a SQL index builds a sorted B-Tree lookup on that column so reads jump straight to the row, at the cost of slightly slower writes and extra storage."
+                  },
+                  {
+                    "id": "u2_l1_c3_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Indexes make D1 read queries dramatically faster while adding slight overhead to writes."
+                  },
+                  {
+                    "id": "u2_l1_c3_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Index = Back-of-the-book glossary: instant jump for readers, extra work for the editor on writes."
+                  },
+                  {
+                    "id": "u2_l1_c3_b4",
+                    "type": "code",
+                    "language": "sql",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "CREATE INDEX idx_users_email ON users(email); turns a slow scan of 1 million D1 rows into a sub-millisecond lookup."
+                  }
+                ]
+              }
+            ],
+            "exercises": [
+              {
+                "id": "u2_l1_e1",
+                "type": "multiple_choice",
+                "prompt": "You are building a media-sharing app on Cloudflare where users upload 50MB video clips and download them thousands of times a day. You also want to avoid paying per-GB data transfer fees when users stream videos. Which Cloudflare service should store the video files?",
+                "options": [
+                  "Workers KV",
+                  "Cloudflare R2",
+                  "Cloudflare D1 BLOB columns for every 50MB video",
+                  "Cloudflare Tunnel local memory"
+                ],
+                "correct_index": 1,
+                "explanation": "Cloudflare R2 is S3-compatible object storage designed for large unstructured files like videos and images, and it charges zero egress fees.",
+                "hint": "Which Cloudflare storage service specializes in large files and zero egress bandwidth fees?",
+                "misconception_note": "Workers KV has a small value size limit and is for metadata/config, while storing 50MB blobs in D1 bloats relational storage."
+              },
+              {
+                "id": "u2_l1_e2",
+                "type": "fill_blank",
+                "prompt": "Complete the rule about indexing in Cloudflare D1:",
+                "sentence_parts": [
+                  "Adding an index in D1 speeds up ",
+                  " queries by avoiding a full-table scan, but adds overhead to ",
+                  " operations because the index must also be updated."
+                ],
+                "correct_answers": [
+                  "read",
+                  "write"
+                ],
+                "word_bank": [
+                  "read",
+                  "write",
+                  "DNS",
+                  "egress"
+                ],
+                "explanation": "Indexes accelerate SELECT (read) lookups using a sorted structure, while INSERT/UPDATE/DELETE (write) operations must update both the table and the index.",
+                "hint": "Compare looking up a word in a dictionary versus inserting a new word into it.",
+                "misconception_note": "Learners sometimes add indexes to every column, which slows down write-heavy D1 tables."
+              },
+              {
+                "id": "u2_l1_e3",
+                "type": "match_pairs",
+                "prompt": "Match each data workload to the best Cloudflare storage service:",
+                "pairs": [
+                  {
+                    "left": "Structured relational tables with SQL joins and orders",
+                    "right": "Cloudflare D1"
+                  },
+                  {
+                    "left": "Global feature flags and read-heavy redirect maps",
+                    "right": "Workers KV"
+                  },
+                  {
+                    "left": "User-uploaded photos, PDFs, and backups with zero egress fees",
+                    "right": "Cloudflare R2"
+                  }
+                ],
+                "explanation": "D1 handles relational SQL, KV handles fast eventually-consistent key-value reads, and R2 handles large binary objects without egress charges.",
+                "hint": "Separate SQL tables, small global keys, and large files.",
+                "misconception_note": "Choosing one store for everything leads to awkward workarounds; Cloudflare's platform is meant to mix KV, D1, and R2."
+              },
+              {
+                "id": "u2_l1_e4",
+                "type": "true_false_spot",
+                "prompt": "Evaluate this D1 database claim:",
+                "statement": "To make a write-heavy analytics logging table in D1 as fast as possible, engineers should create a separate index on every single column.",
+                "is_true": false,
+                "flawed_segment": "create a separate index on every single column",
+                "correction": "only index the specific columns frequently queried in WHERE or JOIN clauses",
+                "explanation": "Every index adds extra write work on every INSERT. Indexing every column on a write-heavy logging table slows down ingestion significantly.",
+                "hint": "What happens during an INSERT if 12 indexes have to be updated?",
+                "misconception_note": "Because indexes speed up reads, beginners often assume more indexes always equal a faster database."
+              },
+              {
+                "id": "u2_l1_e5",
+                "type": "guided_activity",
+                "category": "programming",
+                "language": "sql",
+                "estimated_minutes": 4,
+                "prompt": "Fix a Slow Cloudflare D1 Query",
+                "instruction": "Inspect the D1 SQLite schema and query below, then write the missing `CREATE INDEX` statement to eliminate the full-table scan.",
+                "starter_code": "CREATE TABLE orders (\n  id INTEGER PRIMARY KEY,\n  customer_email TEXT,\n  total_cents INTEGER,\n  created_at TEXT\n);\n\n-- Slow query run 5,000 times per minute from a Worker:\nSELECT id, total_cents FROM orders WHERE customer_email = 'sam@example.com';",
+                "steps": [
+                  "Identify which column the SELECT query filters on in the WHERE clause.",
+                  "Write a `CREATE INDEX` statement targeting that exact lookup column.",
+                  "Note one write/storage trade-off of adding this index to D1."
+                ],
+                "expected_output": "CREATE INDEX idx_orders_customer_email ON orders (customer_email); — speeds up email lookups at a small write/storage cost.",
+                "explanation": "Indexing `customer_email` lets D1 jump directly to Sam's rows instead of scanning the entire `orders` table on every Worker call.",
+                "hint": "Look right after `WHERE` in the SELECT statement.",
+                "misconception_note": "Do not index `total_cents` when the filter is on `customer_email`."
+              }
+            ]
+          }
+        },
+        {
+          "order_index": 2,
+          "title": "Replicas, Hyperdrive & Durable Objects",
+          "subtitle": "Scaling reads and sharding state cleanly",
+          "level_type": "lesson",
+          "difficulty": "easy",
+          "xp_reward": 25,
+          "concept_cards": [],
+          "exercises": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "id": "u2_l2_c1",
+                "title": "D1 Read Replication & Cloudflare Hyperdrive",
+                "body": "Most apps read far more than they write. D1 supports global read replication—routing writes to the primary while serving reads from nearby replicas. If you already run an external PostgreSQL or MySQL database, Cloudflare Hyperdrive accelerates it from Workers by providing global connection pooling and built-in query caching.",
+                "key_takeaway": "Use D1 read replication or Hyperdrive (for existing Postgres/MySQL) to scale reads and eliminate connection overhead.",
+                "mnemonic": "Hyperdrive = An express carpool lane from every edge city straight to your existing Postgres database.",
+                "example": "A Worker in Sydney queries a Virginia Postgres database through Hyperdrive; connection pooling and cached results cut latency from 300ms to under 5ms on hits.",
+                "blocks": [
+                  {
+                    "id": "u2_l2_c1_b1",
+                    "type": "text",
+                    "content": "Most apps read far more than they write. D1 supports global read replication—routing writes to the primary while serving reads from nearby replicas. If you already run an external PostgreSQL or MySQL database, Cloudflare Hyperdrive accelerates it from Workers by providing global connection pooling and built-in query caching."
+                  },
+                  {
+                    "id": "u2_l2_c1_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Use D1 read replication or Hyperdrive (for existing Postgres/MySQL) to scale reads and eliminate connection overhead."
+                  },
+                  {
+                    "id": "u2_l2_c1_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Hyperdrive = An express carpool lane from every edge city straight to your existing Postgres database."
+                  },
+                  {
+                    "id": "u2_l2_c1_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "A Worker in Sydney queries a Virginia Postgres database through Hyperdrive; connection pooling and cached results cut latency from 300ms to under 5ms on hits."
+                  }
+                ]
+              },
+              {
+                "id": "u2_l2_c2",
+                "title": "Durable Objects: Stateful Sharding at the Edge",
+                "body": "When you need strongly consistent, single-writer coordination—like a live chat room, multiplayer game, or booking lock—a single global database can bottleneck. Cloudflare Durable Objects combine stateful serverless compute with private SQLite storage: each Object ID routes globally to one single-threaded instance, naturally sharding your data horizontally.",
+                "key_takeaway": "Durable Objects shard state by unique ID, giving each entity its own strongly consistent compute and SQLite storage.",
+                "mnemonic": "Durable Object = A private office with one locked filing cabinet for each room, user, or tenant.",
+                "example": "A collaborative whiteboard app creates one Durable Object per `board_id`, so 10,000 active boards run in parallel across the globe without stepping on each other.",
+                "blocks": [
+                  {
+                    "id": "u2_l2_c2_b1",
+                    "type": "text",
+                    "content": "When you need strongly consistent, single-writer coordination—like a live chat room, multiplayer game, or booking lock—a single global database can bottleneck. Cloudflare Durable Objects combine stateful serverless compute with private SQLite storage: each Object ID routes globally to one single-threaded instance, naturally sharding your data horizontally."
+                  },
+                  {
+                    "id": "u2_l2_c2_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Durable Objects shard state by unique ID, giving each entity its own strongly consistent compute and SQLite storage."
+                  },
+                  {
+                    "id": "u2_l2_c2_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Durable Object = A private office with one locked filing cabinet for each room, user, or tenant."
+                  },
+                  {
+                    "id": "u2_l2_c2_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "A collaborative whiteboard app creates one Durable Object per `board_id`, so 10,000 active boards run in parallel across the globe without stepping on each other."
+                  }
+                ]
+              },
+              {
+                "id": "u2_l2_c3",
+                "title": "Partition Keys & Avoiding Hotspots",
+                "body": "Routing to Durable Objects requires choosing an ID key (`idFromName(key)`). A bad key—like putting all users in one `global-chat` object—creates a hotspot where one instance melts while everything else sits idle. Picking a high-cardinality key like `room_id` or `user_id` spreads load evenly.",
+                "key_takeaway": "Choose a granular key like `user_id` or `room_id` for Durable Objects to prevent single-instance hotspots.",
+                "mnemonic": "Hotspot = Squeezing every concertgoer through one turnstile instead of opening 100 gates.",
+                "example": "Routing all likes across your site to `env.COUNTER.idFromName('global')` bottlenecks on one object; sharding by `post_id` scales smoothly.",
+                "blocks": [
+                  {
+                    "id": "u2_l2_c3_b1",
+                    "type": "text",
+                    "content": "Routing to Durable Objects requires choosing an ID key (`idFromName(key)`). A bad key—like putting all users in one `global-chat` object—creates a hotspot where one instance melts while everything else sits idle. Picking a high-cardinality key like `room_id` or `user_id` spreads load evenly."
+                  },
+                  {
+                    "id": "u2_l2_c3_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Choose a granular key like `user_id` or `room_id` for Durable Objects to prevent single-instance hotspots."
+                  },
+                  {
+                    "id": "u2_l2_c3_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Hotspot = Squeezing every concertgoer through one turnstile instead of opening 100 gates."
+                  },
+                  {
+                    "id": "u2_l2_c3_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "Routing all likes across your site to `env.COUNTER.idFromName('global')` bottlenecks on one object; sharding by `post_id` scales smoothly."
+                  }
+                ]
+              }
+            ],
+            "exercises": [
+              {
+                "id": "u2_l2_e1",
+                "type": "multiple_choice",
+                "prompt": "Your company already runs a large PostgreSQL database on AWS RDS and cannot migrate to D1 right now. However, your Cloudflare Workers keep hitting Postgres connection limits and high TCP/TLS handshake latency. Which Cloudflare service solves this with minimal code changes?",
+                "options": [
+                  "Cloudflare Hyperdrive",
+                  "Cloudflare R2",
+                  "Removing all indexes from PostgreSQL",
+                  "Moving the entire database into browser cookies"
+                ],
+                "correct_index": 0,
+                "explanation": "Cloudflare Hyperdrive sits in front of your existing PostgreSQL or MySQL database, pooling connections at the edge and caching frequent read queries.",
+                "hint": "Which Cloudflare product accelerates existing Postgres and MySQL databases?",
+                "misconception_note": "You don't have to abandon Postgres to use Workers—Hyperdrive bridges edge Workers to regional SQL databases."
+              },
+              {
+                "id": "u2_l2_e2",
+                "type": "order_sequence",
+                "prompt": "Order the lifecycle of a request routed to a Cloudflare Durable Object:",
+                "items": [
+                  "Client sends a WebSocket or HTTP request for `room_42` to a nearby Worker",
+                  "Stateless Worker computes `env.ROOMS.idFromName('room_42')`",
+                  "Cloudflare routes the request to the single active Durable Object instance for `room_42`",
+                  "The Durable Object updates its private transactional SQLite storage and replies"
+                ],
+                "explanation": "The stateless Worker acts as the entry point, derives the deterministic Durable Object ID, and forwards the request to the single authoritative instance.",
+                "hint": "Start at the edge Worker and end inside the Durable Object's private storage.",
+                "misconception_note": "Clients do not connect directly to Durable Object storage without a Worker deriving the ID and routing the request."
+              },
+              {
+                "id": "u2_l2_e3",
+                "type": "fill_blank",
+                "prompt": "Complete the comparison between Hyperdrive and Durable Objects:",
+                "sentence_parts": [
+                  "Cloudflare ",
+                  " accelerates an existing regional Postgres or MySQL database with connection pooling, whereas ",
+                  " shard strongly consistent per-entity state across the edge."
+                ],
+                "correct_answers": [
+                  "Hyperdrive",
+                  "Durable Objects"
+                ],
+                "word_bank": [
+                  "Hyperdrive",
+                  "Durable Objects",
+                  "R2",
+                  "Turnstile"
+                ],
+                "explanation": "Hyperdrive optimizes connections and read caching for external SQL databases, while Durable Objects provide sharded, strongly consistent edge compute + storage.",
+                "hint": "One bridges to external SQL; the other is native sharded edge state.",
+                "misconception_note": "Don't confuse Hyperdrive (a proxy/pooler for Postgres/MySQL) with D1 or Durable Objects (native Cloudflare storage)."
+              },
+              {
+                "id": "u2_l2_e4",
+                "type": "true_false_spot",
+                "prompt": "Check this Durable Objects architecture decision:",
+                "statement": "Routing every single user's analytics events into one Durable Object named `idFromName('all-users')` guarantees infinite horizontal write scaling.",
+                "is_true": false,
+                "flawed_segment": "guarantees infinite horizontal write scaling",
+                "correction": "creates a single-instance hotspot because one Durable Object processes requests sequentially",
+                "explanation": "Each Durable Object ID maps to one single-threaded instance. Funneling all global traffic into `'all-users'` creates a severe bottleneck; you must shard by `user_id` or `tenant_id`.",
+                "hint": "How many instances exist for a single Durable Object ID?",
+                "misconception_note": "Durable Objects scale horizontally ONLY when you create many distinct IDs (one per user, room, or shard)."
+              },
+              {
+                "id": "u2_l2_e5",
+                "type": "match_pairs",
+                "prompt": "Match each Cloudflare data symptom to its architectural concept:",
+                "pairs": [
+                  {
+                    "left": "One Durable Object hits 100% CPU while others are idle",
+                    "right": "Hotspot Partition Key"
+                  },
+                  {
+                    "left": "Workers open too many slow TCP connections to AWS Postgres",
+                    "right": "Need Cloudflare Hyperdrive"
+                  },
+                  {
+                    "left": "Cross-table reporting joins across all users are awkward in isolated objects",
+                    "right": "Use D1 or Postgres for global SQL queries"
+                  }
+                ],
+                "explanation": "Hotspot keys overload one Durable Object, Hyperdrive solves connection overhead to external Postgres, and D1/Postgres handle cross-entity SQL joins.",
+                "hint": "Match connection pooling, single-key overload, and global SQL joins.",
+                "misconception_note": "Durable Objects are great for per-entity state, not ad-hoc SQL joins across millions of different users."
+              }
+            ]
+          }
+        },
+        {
+          "order_index": 3,
+          "title": "Cloudflare Data Triage Lab",
+          "subtitle": "Hands-on routing & read-scaling drills",
+          "level_type": "practice",
+          "difficulty": "medium",
+          "xp_reward": 30,
+          "concept_cards": [],
+          "exercises": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "id": "u2_l3_c1",
+                "title": "The Cloudflare Read-Scaling Ladder",
+                "body": "When database reads slow down, climb the ladder from simplest to heaviest: first add an index in D1, next cache hot responses in Workers Cache API or Workers KV, then enable D1 Read Replication (or Hyperdrive caching for Postgres), and finally shard per-entity hot state into Durable Objects.",
+                "key_takeaway": "Climb the Cloudflare read-scaling ladder: D1 Index -> Edge Cache / KV -> Replicas / Hyperdrive -> Durable Objects.",
+                "mnemonic": "I Keep Replicating Smartly = Index, KV/Cache, Replicas/Hyperdrive, Shard with DOs.",
+                "example": "An API cuts D1 CPU by 85% simply by adding one index on `slug` and caching the top-10 leaderboard in `caches.default` for 60 seconds.",
+                "blocks": [
+                  {
+                    "id": "u2_l3_c1_b1",
+                    "type": "text",
+                    "content": "When database reads slow down, climb the ladder from simplest to heaviest: first add an index in D1, next cache hot responses in Workers Cache API or Workers KV, then enable D1 Read Replication (or Hyperdrive caching for Postgres), and finally shard per-entity hot state into Durable Objects."
+                  },
+                  {
+                    "id": "u2_l3_c1_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Climb the Cloudflare read-scaling ladder: D1 Index -> Edge Cache / KV -> Replicas / Hyperdrive -> Durable Objects."
+                  },
+                  {
+                    "id": "u2_l3_c1_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "I Keep Replicating Smartly = Index, KV/Cache, Replicas/Hyperdrive, Shard with DOs."
+                  },
+                  {
+                    "id": "u2_l3_c1_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "An API cuts D1 CPU by 85% simply by adding one index on `slug` and caching the top-10 leaderboard in `caches.default` for 60 seconds."
+                  }
+                ]
+              },
+              {
+                "id": "u2_l3_c2",
+                "title": "Deterministic Routing with idFromName",
+                "body": "In a stateless Cloudflare Worker, any edge location can route directly to the right shard without a lookup table by calling `env.SHARD.idFromName(key)` (or hashing `user_id` into N shard buckets). Every Worker computes the exact same Durable Object ID deterministically.",
+                "key_takeaway": "Deterministic hashing or `idFromName` lets any stateless Worker locate the exact owning shard without central state.",
+                "mnemonic": "idFromName = A GPS coordinate formula that sends every driver to the exact same house.",
+                "example": "const shardBucket = hashUser(userId) % 16; const stub = env.USER_SHARD.get(env.USER_SHARD.idFromName(`shard-${shardBucket}`));",
+                "blocks": [
+                  {
+                    "id": "u2_l3_c2_b1",
+                    "type": "text",
+                    "content": "In a stateless Cloudflare Worker, any edge location can route directly to the right shard without a lookup table by calling `env.SHARD.idFromName(key)` (or hashing `user_id` into N shard buckets). Every Worker computes the exact same Durable Object ID deterministically."
+                  },
+                  {
+                    "id": "u2_l3_c2_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Deterministic hashing or `idFromName` lets any stateless Worker locate the exact owning shard without central state."
+                  },
+                  {
+                    "id": "u2_l3_c2_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "idFromName = A GPS coordinate formula that sends every driver to the exact same house."
+                  },
+                  {
+                    "id": "u2_l3_c2_b4",
+                    "type": "code",
+                    "language": "javascript",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "const shardBucket = hashUser(userId) % 16; const stub = env.USER_SHARD.get(env.USER_SHARD.idFromName(`shard-${shardBucket}`));"
+                  }
+                ]
+              }
+            ],
+            "exercises": [
+              {
+                "id": "u2_l3_e1",
+                "type": "guided_activity",
+                "category": "programming",
+                "language": "javascript",
+                "estimated_minutes": 5,
+                "prompt": "Trace a Deterministic Durable Object Shard Router",
+                "instruction": "Read or run this lightweight JavaScript shard-routing snippet to verify how hashing distributes sequential user IDs across 4 Durable Object shards.",
+                "starter_code": "function shardNameForUser(userId, numShards = 4) {\n  let hash = 0;\n  for (let i = 0; i < userId.length; i++) {\n    hash = (hash * 31 + userId.charCodeAt(i)) >>> 0;\n  }\n  return `shard-${hash % numShards}`;\n}\n\nfor (const uid of ['user_101', 'user_102', 'user_103', 'user_104', 'user_105']) {\n  console.log(uid, '->', shardNameForUser(uid));\n}",
+                "steps": [
+                  "Inspect how `shardNameForUser` deterministically maps a `userId` to `shard-0` through `shard-3`.",
+                  "Verify that calling `shardNameForUser('user_101')` twice always returns the identical shard name.",
+                  "Note why determinism matters: any Worker in any of Cloudflare's 330+ cities must compute the exact same Durable Object shard."
+                ],
+                "expected_output": "Each user ID maps deterministically to a shard bucket (0–3), spreading sequential users across multiple Durable Objects.",
+                "explanation": "Deterministic routing lets stateless Workers jump straight to the right Durable Object without storing a central routing table.",
+                "hint": "Notice there is no `Math.random()` anywhere in the function.",
+                "misconception_note": "Using `Math.random()` or non-deterministic IDs would send the same user to different shards on every request!"
+              },
+              {
+                "id": "u2_l3_e2",
+                "type": "multiple_choice",
+                "prompt": "Retrieval Callback: Your Cloudflare Worker API queries D1 on every request, and D1 is hitting its read limits because 10,000 users per second request the exact same 'Top 10 Trending Posts' list. What is your FIRST best move?",
+                "options": [
+                  "Shard D1 manually across 16 Durable Objects by post title",
+                  "Cache the 'Top 10 Trending Posts' response in Workers Cache API or KV with a short TTL",
+                  "Move user sessions into local Worker variables",
+                  "Turn off Cloudflare DNS proxying"
+                ],
+                "correct_index": 1,
+                "explanation": "When thousands of users request the exact same read result, caching it at the edge in `caches.default` or Workers KV absorbs 99% of reads in milliseconds.",
+                "hint": "Recall Unit 1's edge caching shortcut for repeated identical reads.",
+                "misconception_note": "Do not reach for complex sharding when a simple 30-second edge cache solves the hot-read spike."
+              },
+              {
+                "id": "u2_l3_e3",
+                "type": "order_sequence",
+                "prompt": "Order the Cloudflare Read-Scaling Ladder from simplest first fix to heaviest architectural shift:",
+                "items": [
+                  "Add a D1 index on the slow WHERE column",
+                  "Cache hot repeated responses in Workers Cache API or KV with a TTL",
+                  "Enable D1 Read Replication (or Hyperdrive query caching)",
+                  "Shard high-concurrency per-entity state into Durable Objects"
+                ],
+                "explanation": "Always capture low-complexity wins (indexes and edge caching) before introducing replication or sharded Durable Objects.",
+                "hint": "Index -> Edge Cache -> Replicas -> Sharded DOs.",
+                "misconception_note": "Over-engineering with Durable Object sharding on day one adds complexity when a missing D1 index was the real issue."
+              },
+              {
+                "id": "u2_l3_e4",
+                "type": "fill_blank",
+                "prompt": "Connect Cloudflare database availability back to Unit 1 reliability:",
+                "sentence_parts": [
+                  "Relying on a single un-replicated database instance creates a ",
+                  ", whereas enabling ",
+                  " lets Cloudflare serve reads from nearby copies if one region slows down."
+                ],
+                "correct_answers": [
+                  "Single Point of Failure",
+                  "read replication"
+                ],
+                "word_bank": [
+                  "Single Point of Failure",
+                  "read replication",
+                  "full-table scan",
+                  "egress fee"
+                ],
+                "explanation": "A lone database creates a SPOF and regional bottleneck; read replication distributes read load and improves availability.",
+                "hint": "Combine Unit 1's SPOF concept with Unit 2's replica feature.",
+                "misconception_note": "Stateless Workers scale globally, so an un-replicated database behind them easily becomes the bottleneck."
+              },
+              {
+                "id": "u2_l3_e5",
+                "type": "true_false_spot",
+                "prompt": "Spot the flaw in this Workers KV caching claim:",
+                "statement": "Because Workers KV uses LRU eviction when edge POPs run low on cache space, setting an `expirationTtl` is completely unnecessary for changing data.",
+                "is_true": false,
+                "flawed_segment": "setting an `expirationTtl` is completely unnecessary",
+                "correction": "still requires `expirationTtl` or explicit updates so stale values expire on schedule",
+                "explanation": "LRU only evicts items when cache capacity is full. Without `expirationTtl` (or overwriting the key), outdated data can remain in KV indefinitely.",
+                "hint": "What happens if KV isn't full, yet the underlying price or token expired?",
+                "misconception_note": "LRU manages cache capacity; TTL manages data freshness—they solve two different problems."
+              }
+            ]
+          }
+        },
+        {
+          "order_index": 4,
+          "title": "The Petabyte & Edge Crunch",
+          "subtitle": "Unit 2 Boss Challenge",
+          "level_type": "boss_review",
+          "difficulty": "hard",
+          "xp_reward": 45,
+          "concept_cards": [],
+          "exercises": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "id": "u2_l4_c1",
+                "title": "The Full Cloudflare Data Blueprint",
+                "body": "Great Cloudflare architectures match each workload to the right storage primitive: R2 stores large blobs with zero egress fees, Workers KV serves global read-heavy config, D1 handles relational SQL with indexes and read replicas, Hyperdrive accelerates existing Postgres/MySQL, and Durable Objects manage strongly consistent per-entity state.",
+                "key_takeaway": "Match the Cloudflare store to the workload: R2 for blobs, KV for config, D1/Hyperdrive for SQL, and Durable Objects for sharded strong consistency.",
+                "mnemonic": "R2 Blobs, KV Speed, D1 Relations, DO Locks, Hyperdrive Bridges.",
+                "example": "A global SaaS app stores user avatars in R2, feature flags in KV, billing tables in D1 (or Postgres via Hyperdrive), and live multiplayer rooms in Durable Objects.",
+                "blocks": [
+                  {
+                    "id": "u2_l4_c1_b1",
+                    "type": "text",
+                    "content": "Great Cloudflare architectures match each workload to the right storage primitive: R2 stores large blobs with zero egress fees, Workers KV serves global read-heavy config, D1 handles relational SQL with indexes and read replicas, Hyperdrive accelerates existing Postgres/MySQL, and Durable Objects manage strongly consistent per-entity state."
+                  },
+                  {
+                    "id": "u2_l4_c1_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Match the Cloudflare store to the workload: R2 for blobs, KV for config, D1/Hyperdrive for SQL, and Durable Objects for sharded strong consistency."
+                  },
+                  {
+                    "id": "u2_l4_c1_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "R2 Blobs, KV Speed, D1 Relations, DO Locks, Hyperdrive Bridges."
+                  },
+                  {
+                    "id": "u2_l4_c1_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "A global SaaS app stores user avatars in R2, feature flags in KV, billing tables in D1 (or Postgres via Hyperdrive), and live multiplayer rooms in Durable Objects."
+                  }
+                ]
+              }
+            ],
+            "exercises": [
+              {
+                "id": "u2_l4_e1",
+                "type": "multiple_choice",
+                "prompt": "Boss Scenario: You are designing a real-time collaborative whiteboard platform on Cloudflare. Each board has up to 50 simultaneous editors sending cursor updates, and users also export 20MB PDF snapshots. Which combination fits best?",
+                "options": [
+                  "Store cursor state in Workers KV and PDFs in D1",
+                  "Use one Durable Object per `board_id` for real-time state, D1 for board metadata/users, and R2 for PDF exports",
+                  "Store all 20MB PDFs inside Cloudflare Workers local `/tmp`",
+                  "Put every whiteboard in a single global Durable Object named `'all-boards'`"
+                ],
+                "correct_index": 1,
+                "explanation": "Durable Objects sharded by `board_id` give each room strongly consistent single-threaded coordination, D1 handles relational user/board queries, and R2 stores 20MB PDFs with zero egress fees.",
+                "hint": "Match real-time per-room state, relational metadata, and 20MB files to their exact Cloudflare primitives.",
+                "misconception_note": "Workers KV is eventually consistent (~60s) and unsuitable for live 50-user cursor coordination, while a single global Durable Object would create a hotspot."
+              },
+              {
+                "id": "u2_l4_e2",
+                "type": "order_sequence",
+                "prompt": "Trace a cache-miss read request end-to-end across Unit 1 and Unit 2 Cloudflare components:",
+                "items": [
+                  "Client resolves domain via Cloudflare Anycast DNS to the nearest edge POP",
+                  "Stateless Worker checks Edge Cache / KV and gets a cache miss",
+                  "Worker queries an indexed D1 Read Replica (or Hyperdrive) for the row",
+                  "Worker writes the result to Edge Cache with a TTL and replies to the Client"
+                ],
+                "explanation": "Traffic flows from Anycast DNS -> Stateless Worker -> Cache Miss -> Indexed D1 Replica/Hyperdrive -> Edge Cache backfill -> Client.",
+                "hint": "Start at Anycast DNS and end with caching the fresh response at the edge.",
+                "misconception_note": "Never skip backfilling the edge cache after a miss, or every future request will keep hitting D1."
+              },
+              {
+                "id": "u2_l4_e3",
+                "type": "match_pairs",
+                "prompt": "Boss Triage: Match each production alert to its exact Cloudflare root cause:",
+                "pairs": [
+                  {
+                    "left": "D1 query takes 3s on `WHERE email = ?` despite low traffic",
+                    "right": "Missing D1 Database Index"
+                  },
+                  {
+                    "left": "One Durable Object melts at 100% CPU while others sit idle",
+                    "right": "Hotspot Partition Key"
+                  },
+                  {
+                    "left": "Users briefly see an old feature flag for 45s after toggling it",
+                    "right": "Workers KV Eventual Consistency"
+                  },
+                  {
+                    "left": "Huge cloud bill from users downloading 10TB of images/month",
+                    "right": "Not using Cloudflare R2 (zero egress fees)"
+                  }
+                ],
+                "explanation": "Slow filters indicate missing indexes, uneven DO load points to a hotspot key, 45s flag delay is normal KV propagation, and egress bills are solved by R2.",
+                "hint": "Connect each symptom to D1, DO, KV, or R2.",
+                "misconception_note": "Seeing a 45s delay in KV isn't a bug—it's how KV trades write propagation speed for ultra-fast global edge reads."
+              },
+              {
+                "id": "u2_l4_e4",
+                "type": "true_false_spot",
+                "prompt": "Boss Verification: Audit this architecture statement:",
+                "statement": "Adding D1 read replicas or Hyperdrive read caching multiplies how many concurrent SQL writes per second a single primary SQLite/Postgres instance can execute.",
+                "is_true": false,
+                "flawed_segment": "multiplies how many concurrent SQL writes per second a single primary SQLite/Postgres instance can execute",
+                "correction": "scales read throughput while writes still funnel through the single primary database",
+                "explanation": "Read replicas and Hyperdrive query caching offload SELECT reads, but INSERT/UPDATE/DELETE writes still go through the primary database.",
+                "hint": "Which node actually processes writes in a primary-replica database?",
+                "misconception_note": "Confusing read scaling (replicas/caching) with write scaling (sharding into Durable Objects) is a classic design pitfall."
+              },
+              {
+                "id": "u2_l4_e5",
+                "type": "fill_blank",
+                "prompt": "Complete the final Unit 2 Cloudflare data summary:",
+                "sentence_parts": [
+                  "Use ",
+                  " when relational SQL and ACID transactions matter, add ",
+                  " to eliminate full-table scans, and shard hot per-entity state across ",
+                  " when one primary cannot hold the write load."
+                ],
+                "correct_answers": [
+                  "D1",
+                  "indexes",
+                  "Durable Objects"
+                ],
+                "word_bank": [
+                  "D1",
+                  "indexes",
+                  "Durable Objects",
+                  "Workers KV",
+                  "R2"
+                ],
+                "explanation": "D1 provides relational SQLite transactions, indexes speed up targeted lookups, and Durable Objects shard hot state horizontally.",
+                "hint": "Think: SQL store -> lookup speedup -> sharded state.",
+                "misconception_note": "Workers KV is for read-heavy key-value pairs, not ACID relational transactions or high-contention writes."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "order_index": 3,
+      "title": "Resilience, Queues & Edge Security",
+      "description": "Decouple heavy tasks with Cloudflare Queues and Workflows, shield APIs with WAF and Rate Limiting, and survive partial failures at the edge.",
+      "color_theme": "purple",
+      "building_type": "workshop",
+      "learning_objectives": [
+        "Decouple slow background tasks using Cloudflare Queues, DLQs, and Workflows",
+        "Protect edge APIs from abuse using Cloudflare WAF, Rate Limiting, and Turnstile",
+        "Reason about CAP theorem trade-offs (KV vs. Durable Objects) and circuit breakers under failure"
+      ],
+      "levels": [
+        {
+          "order_index": 1,
+          "title": "Cloudflare Queues & Workflows",
+          "subtitle": "Async edge processing and DLQs",
+          "level_type": "lesson",
+          "difficulty": "easy",
+          "xp_reward": 20,
+          "concept_cards": [],
+          "exercises": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "id": "u3_l1_c1",
+                "title": "Sync Workers vs. Async Offloading",
+                "body": "Edge Workers are built for fast request-response cycles. If a user uploads a photo or triggers a heavy AI/PDF job and you make the Worker wait synchronously, the user stares at a spinner and you risk hitting Worker CPU/timeout limits. Async processing acknowledges the request immediately and finishes heavy work in the background.",
+                "key_takeaway": "Keep user-facing Workers fast by offloading slow, non-blocking tasks to run asynchronously.",
+                "mnemonic": "Drive-Thru vs. Sit-Down: Pay at the window and pull forward for your custom meal instead of blocking the lane.",
+                "example": "When a user uploads an invoice PDF to R2, the Worker immediately returns '202 Accepted: Processing' instead of blocking while AI extracts the text.",
+                "blocks": [
+                  {
+                    "id": "u3_l1_c1_b1",
+                    "type": "text",
+                    "content": "Edge Workers are built for fast request-response cycles. If a user uploads a photo or triggers a heavy AI/PDF job and you make the Worker wait synchronously, the user stares at a spinner and you risk hitting Worker CPU/timeout limits. Async processing acknowledges the request immediately and finishes heavy work in the background."
+                  },
+                  {
+                    "id": "u3_l1_c1_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Keep user-facing Workers fast by offloading slow, non-blocking tasks to run asynchronously."
+                  },
+                  {
+                    "id": "u3_l1_c1_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Drive-Thru vs. Sit-Down: Pay at the window and pull forward for your custom meal instead of blocking the lane."
+                  },
+                  {
+                    "id": "u3_l1_c1_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "When a user uploads an invoice PDF to R2, the Worker immediately returns '202 Accepted: Processing' instead of blocking while AI extracts the text."
+                  }
+                ]
+              },
+              {
+                "id": "u3_l1_c2",
+                "title": "Cloudflare Queues: Producers & Consumers",
+                "body": "Cloudflare Queues is a serverless message queue integrated directly with Workers (with zero egress fees). A Producer Worker calls `await env.MY_QUEUE.send(job)` to enqueue a task; Consumer Workers pull batches of messages at a steady pace with guaranteed at-least-once delivery—absorbing sudden traffic bursts safely.",
+                "key_takeaway": "Cloudflare Queues decouple fast Producer Workers from batch-processing Consumer Workers.",
+                "mnemonic": "Restaurant Ticket Rail: Waiters (Producers) clip orders onto the rail (Queue) so Chefs (Consumers) cook at a steady pace.",
+                "example": "During a flash sale, checkout Workers push receipt-email jobs into `env.EMAIL_QUEUE.send(...)` so Consumer Workers send emails steadily without slowing checkouts.",
+                "blocks": [
+                  {
+                    "id": "u3_l1_c2_b1",
+                    "type": "text",
+                    "content": "Cloudflare Queues is a serverless message queue integrated directly with Workers (with zero egress fees). A Producer Worker calls `await env.MY_QUEUE.send(job)` to enqueue a task; Consumer Workers pull batches of messages at a steady pace with guaranteed at-least-once delivery—absorbing sudden traffic bursts safely."
+                  },
+                  {
+                    "id": "u3_l1_c2_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Cloudflare Queues decouple fast Producer Workers from batch-processing Consumer Workers."
+                  },
+                  {
+                    "id": "u3_l1_c2_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Restaurant Ticket Rail: Waiters (Producers) clip orders onto the rail (Queue) so Chefs (Consumers) cook at a steady pace."
+                  },
+                  {
+                    "id": "u3_l1_c2_b4",
+                    "type": "code",
+                    "language": "javascript",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "During a flash sale, checkout Workers push receipt-email jobs into `env.EMAIL_QUEUE.send(...)` so Consumer Workers send emails steadily without slowing checkouts."
+                  }
+                ]
+              },
+              {
+                "id": "u3_l1_c3",
+                "title": "Retries, DLQs & Cloudflare Workflows",
+                "body": "If a Consumer Worker fails to process a message (e.g., a third-party webhook is down), Cloudflare Queues automatically retries with backoff. After max retries, it routes the poisoned message to a Dead-Letter Queue (DLQ) so healthy jobs keep moving. For multi-step durable jobs with sleeps and branching, Cloudflare Workflows persist state across every step.",
+                "key_takeaway": "Dead-Letter Queues isolate poisoned messages, while Cloudflare Workflows orchestrate durable multi-step pipelines.",
+                "mnemonic": "Airport Lost-and-Found: Damaged bags move off the main carousel (DLQ) so everyone else's luggage keeps moving.",
+                "example": "A billing Consumer fails 5 times on a corrupted payload and moves it to `billing-dlq` for inspection, while an onboarding Workflow sleeps 3 days before sending a follow-up.",
+                "blocks": [
+                  {
+                    "id": "u3_l1_c3_b1",
+                    "type": "text",
+                    "content": "If a Consumer Worker fails to process a message (e.g., a third-party webhook is down), Cloudflare Queues automatically retries with backoff. After max retries, it routes the poisoned message to a Dead-Letter Queue (DLQ) so healthy jobs keep moving. For multi-step durable jobs with sleeps and branching, Cloudflare Workflows persist state across every step."
+                  },
+                  {
+                    "id": "u3_l1_c3_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Dead-Letter Queues isolate poisoned messages, while Cloudflare Workflows orchestrate durable multi-step pipelines."
+                  },
+                  {
+                    "id": "u3_l1_c3_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Airport Lost-and-Found: Damaged bags move off the main carousel (DLQ) so everyone else's luggage keeps moving."
+                  },
+                  {
+                    "id": "u3_l1_c3_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "A billing Consumer fails 5 times on a corrupted payload and moves it to `billing-dlq` for inspection, while an onboarding Workflow sleeps 3 days before sending a follow-up."
+                  }
+                ]
+              }
+            ],
+            "exercises": [
+              {
+                "id": "u3_l1_e1",
+                "type": "multiple_choice",
+                "prompt": "An app lets users upload high-res images to Cloudflare R2 and generates 5 resized thumbnails + AI alt-text for each upload. Users complain uploads time out during traffic spikes. What is the best Cloudflare architecture fix?",
+                "options": [
+                  "Force the user's browser to wait until all 5 thumbnails and AI calls finish synchronously",
+                  "Save the image to R2, push a job via `env.IMG_QUEUE.send()`, return 202 immediately, and process in a Consumer Worker",
+                  "Store the raw 20MB images inside Workers KV",
+                  "Disable Cloudflare Anycast DNS during peak hours"
+                ],
+                "correct_index": 1,
+                "explanation": "Saving to R2 and enqueueing a job in Cloudflare Queues lets the Worker reply immediately while Consumer Workers handle resizing and AI inference in batches.",
+                "hint": "Separate the fast upload acknowledgment from the slow image processing.",
+                "misconception_note": "Trying to cram heavy multi-step processing into a single synchronous HTTP request causes timeouts under burst load."
+              },
+              {
+                "id": "u3_l1_e2",
+                "type": "fill_blank",
+                "prompt": "Complete the Cloudflare Queues architecture roles:",
+                "sentence_parts": [
+                  "In Cloudflare Queues, the API Worker acts as a ",
+                  " calling `.send()`, while background ",
+                  " Workers pull message batches and execute the work."
+                ],
+                "correct_answers": [
+                  "producer",
+                  "consumer"
+                ],
+                "word_bank": [
+                  "producer",
+                  "consumer",
+                  "DNS",
+                  "Hyperdrive"
+                ],
+                "explanation": "Producer Workers enqueue messages into the queue, and Consumer Workers pull batches to process them asynchronously.",
+                "hint": "One produces the job ticket; the other consumes it.",
+                "misconception_note": "Unlike Load Balancing (which forwards live HTTP traffic immediately), a Queue buffers messages until a Consumer is ready."
+              },
+              {
+                "id": "u3_l1_e3",
+                "type": "match_pairs",
+                "prompt": "Match each Cloudflare async primitive to its primary responsibility:",
+                "pairs": [
+                  {
+                    "left": "Cloudflare Queues",
+                    "right": "Buffers jobs and smooths traffic bursts between Workers"
+                  },
+                  {
+                    "left": "Dead-Letter Queue (DLQ)",
+                    "right": "Quarantines poisoned messages after max retries fail"
+                  },
+                  {
+                    "left": "Cloudflare Workflows",
+                    "right": "Orchestrates durable multi-step jobs with sleeps and retries"
+                  }
+                ],
+                "explanation": "Queues buffer and decouple, DLQs isolate repeated failures, and Workflows manage long-running multi-step state.",
+                "hint": "Pair the quarantine zone with max-retry failures.",
+                "misconception_note": "A DLQ does not automatically repair broken payloads—it isolates them so healthy queued messages aren't blocked."
+              },
+              {
+                "id": "u3_l1_e4",
+                "type": "order_sequence",
+                "prompt": "Order the steps of an asynchronous PDF-export request on Cloudflare:",
+                "items": [
+                  "User clicks 'Export Report' and hits an edge Worker",
+                  "Producer Worker calls `env.EXPORT_QUEUE.send({ userId, reportId })`",
+                  "Worker immediately returns '202 Accepted: Generating your PDF'",
+                  "Consumer Worker builds the PDF, saves it to R2, and emails the link"
+                ],
+                "explanation": "The key benefit of async processing is returning '202 Accepted' right after safely enqueueing the message, before slow PDF generation begins.",
+                "hint": "The Worker replies as soon as the job is safely in the Queue.",
+                "misconception_note": "If you wait for the Consumer Worker before returning HTTP 202, the request is still synchronous!"
+              },
+              {
+                "id": "u3_l1_e5",
+                "type": "guided_activity",
+                "category": "practice",
+                "estimated_minutes": 4,
+                "prompt": "Design a Cloudflare Async Order Pipeline",
+                "instruction": "Trace what happens when 1,000 users click 'Place Order' in the same second on a Cloudflare-hosted storefront.",
+                "steps": [
+                  "List 3 post-checkout tasks: (A) Charge payment card, (B) Send receipt email, (C) Notify warehouse webhook.",
+                  "Decide which task MUST stay synchronous in the checkout Worker (user needs instant pass/fail) and which 2 go into Cloudflare Queues.",
+                  "Trace what happens if the email provider goes down for 10 minutes: Queue retries with backoff -> moves failed email jobs to a Dead-Letter Queue without blocking checkouts."
+                ],
+                "expected_output": "Payment stays synchronous; Email and Warehouse webhooks move to Cloudflare Queues with retry + DLQ protection.",
+                "explanation": "Distinguishing critical synchronous feedback (payment) from deferrable side effects (emails, webhooks) keeps checkouts fast and resilient.",
+                "hint": "Ask: Does the user need to know this succeeded before leaving the checkout screen?",
+                "misconception_note": "Never put payment authorization into a fire-and-forget queue if the user needs immediate confirmation that their card worked."
+              }
+            ]
+          }
+        },
+        {
+          "order_index": 2,
+          "title": "Edge Shields: WAF, Rate Limiting & Turnstile",
+          "subtitle": "Blocking abuse before it hits compute",
+          "level_type": "lesson",
+          "difficulty": "easy",
+          "xp_reward": 25,
+          "concept_cards": [],
+          "exercises": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "id": "u3_l2_c1",
+                "title": "Cloudflare WAF & DDoS Protection",
+                "body": "Before a request ever reaches your Worker or origin, Cloudflare's Web Application Firewall (WAF) and automatic DDoS mitigation inspect traffic across 330+ edge cities. Malicious SQL injection attempts, bot floods, and volumetric attacks are dropped at the network perimeter—saving your compute and bandwidth.",
+                "key_takeaway": "Cloudflare WAF and DDoS mitigation block attacks at the edge before they consume Worker or origin resources.",
+                "mnemonic": "Castle Moat & Drawbridge: Stop invaders outside the walls instead of fighting them in the kitchen.",
+                "example": "A botnet launches a 500 Gbps flood at your API; Cloudflare absorbs and drops the attack at the edge while legitimate users keep browsing.",
+                "blocks": [
+                  {
+                    "id": "u3_l2_c1_b1",
+                    "type": "text",
+                    "content": "Before a request ever reaches your Worker or origin, Cloudflare's Web Application Firewall (WAF) and automatic DDoS mitigation inspect traffic across 330+ edge cities. Malicious SQL injection attempts, bot floods, and volumetric attacks are dropped at the network perimeter—saving your compute and bandwidth."
+                  },
+                  {
+                    "id": "u3_l2_c1_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Cloudflare WAF and DDoS mitigation block attacks at the edge before they consume Worker or origin resources."
+                  },
+                  {
+                    "id": "u3_l2_c1_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Castle Moat & Drawbridge: Stop invaders outside the walls instead of fighting them in the kitchen."
+                  },
+                  {
+                    "id": "u3_l2_c1_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "A botnet launches a 500 Gbps flood at your API; Cloudflare absorbs and drops the attack at the edge while legitimate users keep browsing."
+                  }
+                ]
+              },
+              {
+                "id": "u3_l2_c2",
+                "title": "Cloudflare Rate Limiting & Turnstile",
+                "body": "Cloudflare Rate Limiting caps how many requests an IP, API key, or session cookie can send in a time window—returning HTTP 429 (Too Many Requests) when exceeded. For human-facing forms like login or sign-up, Cloudflare Turnstile verifies real users silently without annoying puzzle CAPTCHAs.",
+                "key_takeaway": "Rate Limiting returns HTTP 429 to throttle API abuse, while Turnstile blocks automated form bots frictionlessly.",
+                "mnemonic": "Bouncer with a Clicker: Once one guest tries to cut the line 50 times a minute, hold them back with a 429.",
+                "example": "An auth endpoint enforces 5 failed login attempts per minute per IP via Cloudflare Rate Limiting, stopping password-spraying bots at the edge.",
+                "blocks": [
+                  {
+                    "id": "u3_l2_c2_b1",
+                    "type": "text",
+                    "content": "Cloudflare Rate Limiting caps how many requests an IP, API key, or session cookie can send in a time window—returning HTTP 429 (Too Many Requests) when exceeded. For human-facing forms like login or sign-up, Cloudflare Turnstile verifies real users silently without annoying puzzle CAPTCHAs."
+                  },
+                  {
+                    "id": "u3_l2_c2_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Rate Limiting returns HTTP 429 to throttle API abuse, while Turnstile blocks automated form bots frictionlessly."
+                  },
+                  {
+                    "id": "u3_l2_c2_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Bouncer with a Clicker: Once one guest tries to cut the line 50 times a minute, hold them back with a 429."
+                  },
+                  {
+                    "id": "u3_l2_c2_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "An auth endpoint enforces 5 failed login attempts per minute per IP via Cloudflare Rate Limiting, stopping password-spraying bots at the edge."
+                  }
+                ]
+              },
+              {
+                "id": "u3_l2_c3",
+                "title": "Token Bucket vs. Fixed Window Limiting",
+                "body": "A Fixed Window counter resets on the minute (e.g., 12:00:00 -> 12:01:00), which can accidentally allow a 2x burst right across the boundary (12:00:59 + 12:01:01). A Token Bucket (easy to implement in a Durable Object or Workers Rate Limiting) refills tokens steadily, allowing smooth short bursts without boundary spikes.",
+                "key_takeaway": "Token Bucket smooths legitimate bursts fairly and avoids the boundary-spike flaw of Fixed Windows.",
+                "mnemonic": "Arcade Token Jar: Tokens drip into your jar steadily; you can spend saved tokens in a quick burst, then wait for the next drip.",
+                "example": "An API allows a burst of 10 calls via a Token Bucket refilling at 2 tokens/sec, preventing double-rate spikes at minute boundaries.",
+                "blocks": [
+                  {
+                    "id": "u3_l2_c3_b1",
+                    "type": "text",
+                    "content": "A Fixed Window counter resets on the minute (e.g., 12:00:00 -> 12:01:00), which can accidentally allow a 2x burst right across the boundary (12:00:59 + 12:01:01). A Token Bucket (easy to implement in a Durable Object or Workers Rate Limiting) refills tokens steadily, allowing smooth short bursts without boundary spikes."
+                  },
+                  {
+                    "id": "u3_l2_c3_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Token Bucket smooths legitimate bursts fairly and avoids the boundary-spike flaw of Fixed Windows."
+                  },
+                  {
+                    "id": "u3_l2_c3_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Arcade Token Jar: Tokens drip into your jar steadily; you can spend saved tokens in a quick burst, then wait for the next drip."
+                  },
+                  {
+                    "id": "u3_l2_c3_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "An API allows a burst of 10 calls via a Token Bucket refilling at 2 tokens/sec, preventing double-rate spikes at minute boundaries."
+                  }
+                ]
+              }
+            ],
+            "exercises": [
+              {
+                "id": "u3_l2_e1",
+                "type": "multiple_choice",
+                "prompt": "Scrapers are hammering your `/api/search` Worker 500 times/second from a handful of IP addresses, driving up your D1 query volume. Which Cloudflare defense stops this traffic at the edge before it executes your Worker or queries D1?",
+                "options": [
+                  "Cloudflare Rate Limiting rules at the edge",
+                  "Adding more Read Replicas to D1",
+                  "Moving `/api/search` into a Dead-Letter Queue",
+                  "Disabling HTTPS on the domain"
+                ],
+                "correct_index": 0,
+                "explanation": "Cloudflare Edge Rate Limiting drops abusive request floods across 330+ cities before they ever invoke your Worker or hit D1.",
+                "hint": "Which service blocks excessive per-IP request rates at the network edge?",
+                "misconception_note": "Scaling D1 replicas doesn't stop scrapers—it just lets scrapers waste more of your database quota."
+              },
+              {
+                "id": "u3_l2_e2",
+                "type": "true_false_spot",
+                "prompt": "Evaluate this statement about Cloudflare Rate Limiting responses:",
+                "statement": "When a client exceeds a Cloudflare Rate Limiting threshold, the edge responds with HTTP status 404 Not Found to tell the client to slow down.",
+                "is_true": false,
+                "flawed_segment": "HTTP status 404 Not Found",
+                "correction": "HTTP status 429 Too Many Requests",
+                "explanation": "404 means a resource does not exist. Rate limiters return HTTP 429 Too Many Requests so clients know they were throttled.",
+                "hint": "Which 4xx status code specifically means 'too many requests'?",
+                "misconception_note": "Returning 404 misleads API clients into thinking the endpoint was deleted rather than temporarily rate-limited."
+              },
+              {
+                "id": "u3_l2_e3",
+                "type": "fill_blank",
+                "prompt": "Complete the comparison of rate-limiting algorithms:",
+                "sentence_parts": [
+                  "A ",
+                  " counter can accidentally allow twice the limit across a minute boundary, whereas a ",
+                  " refills tokens steadily and handles short bursts gracefully."
+                ],
+                "correct_answers": [
+                  "Fixed Window",
+                  "Token Bucket"
+                ],
+                "word_bank": [
+                  "Fixed Window",
+                  "Token Bucket",
+                  "Cloudflare Queue",
+                  "Dead-Letter Queue"
+                ],
+                "explanation": "Fixed Window resets abruptly on clock boundaries, allowing double bursts; Token Bucket refills continuously.",
+                "hint": "One resets on rigid clock intervals; the other refills like a dripping bucket.",
+                "misconception_note": "Fixed Window sounds stricter, but its boundary edge case lets abusive clients send 2x traffic in 2 seconds."
+              },
+              {
+                "id": "u3_l2_e4",
+                "type": "match_pairs",
+                "prompt": "Match each Cloudflare edge shield to the problem it solves:",
+                "pairs": [
+                  {
+                    "left": "Cloudflare WAF & DDoS Protection",
+                    "right": "Drops SQL injection and volumetric floods at the edge"
+                  },
+                  {
+                    "left": "Edge Rate Limiting",
+                    "right": "Stops a single IP or API key from abusing endpoints (HTTP 429)"
+                  },
+                  {
+                    "left": "Cloudflare Turnstile",
+                    "right": "Blocks automated form bots without frustrating CAPTCHA puzzles"
+                  }
+                ],
+                "explanation": "WAF/DDoS stops network and payload attacks, Rate Limiting throttles request rates, and Turnstile verifies real human users on forms.",
+                "hint": "Separate payload/flood protection, request-rate throttling, and bot-free form checks.",
+                "misconception_note": "Turnstile is for browser forms/logins, whereas Rate Limiting protects both web pages and machine-to-machine APIs."
+              },
+              {
+                "id": "u3_l2_e5",
+                "type": "guided_activity",
+                "category": "programming",
+                "language": "javascript",
+                "estimated_minutes": 4,
+                "prompt": "Simulate a Token Bucket in a Durable Object / Worker",
+                "instruction": "Read or trace this mini Token Bucket rate limiter (ideal inside a per-user Durable Object) to see how capacity, refill rate, and bursts interact.",
+                "starter_code": "const capacity = 5;\nlet tokens = 5;\nconst refillRate = 1; // tokens per second\n\nfunction allowRequest(secondsSinceLast) {\n  tokens = Math.min(capacity, tokens + secondsSinceLast * refillRate);\n  if (tokens >= 1) {\n    tokens -= 1;\n    return '200 OK';\n  }\n  return '429 Too Many Requests';\n}\n\nfor (let i = 1; i <= 7; i++) {\n  console.log(`Req ${i}:`, allowRequest(0));\n}\nconsole.log('After 2s:', allowRequest(2));",
+                "steps": [
+                  "Inspect how `tokens` starts at `capacity = 5` and refills at 1 token/sec.",
+                  "Trace 7 instant requests at t = 0s: the first 5 return '200 OK', and requests 6 and 7 return '429 Too Many Requests'.",
+                  "Wait 2 seconds (`allowRequest(2)`): verify 2 tokens refill so the next request returns '200 OK'."
+                ],
+                "expected_output": "Req 1–5 print '200 OK', Req 6–7 print '429 Too Many Requests', and 'After 2s' prints '200 OK'.",
+                "explanation": "`Math.min(capacity, ...)` prevents an idle user from hoarding unlimited tokens overnight while still allowing smooth bursts.",
+                "hint": "Watch what happens when `tokens` hits 0 on Request 6.",
+                "misconception_note": "Without `Math.min(capacity, ...)`, an idle account could accumulate millions of tokens and launch a huge burst."
+              }
+            ]
+          }
+        },
+        {
+          "order_index": 3,
+          "title": "Failure Modes on the Edge",
+          "subtitle": "CAP theorem (KV vs. DO) & circuit breakers",
+          "level_type": "practice",
+          "difficulty": "medium",
+          "xp_reward": 25,
+          "concept_cards": [],
+          "exercises": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "id": "u3_l3_c1",
+                "title": "CAP Theorem in Cloudflare Storage",
+                "body": "Under the CAP theorem, when a network Partition (P) splits distributed nodes, you must choose Consistency (C: refuse conflicting writes so data is always accurate) or Availability (A: keep answering even with slightly stale data). In Cloudflare, Workers KV chooses AP (always readable at the edge, eventually consistent), while Durable Objects choose CP (strictly serializable single-instance coordination).",
+                "key_takeaway": "Under network partitions, Workers KV favors Availability (AP) while Durable Objects favor Consistency (CP).",
+                "mnemonic": "KV = Always Open Newsstand (AP); Durable Object = Locked Bank Vault (CP).",
+                "example": "Use a Durable Object (CP) to prevent two fans from buying the exact same concert seat, and Workers KV (AP) to serve the band's bio and tour dates.",
+                "blocks": [
+                  {
+                    "id": "u3_l3_c1_b1",
+                    "type": "text",
+                    "content": "Under the CAP theorem, when a network Partition (P) splits distributed nodes, you must choose Consistency (C: refuse conflicting writes so data is always accurate) or Availability (A: keep answering even with slightly stale data). In Cloudflare, Workers KV chooses AP (always readable at the edge, eventually consistent), while Durable Objects choose CP (strictly serializable single-instance coordination)."
+                  },
+                  {
+                    "id": "u3_l3_c1_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Under network partitions, Workers KV favors Availability (AP) while Durable Objects favor Consistency (CP)."
+                  },
+                  {
+                    "id": "u3_l3_c1_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "KV = Always Open Newsstand (AP); Durable Object = Locked Bank Vault (CP)."
+                  },
+                  {
+                    "id": "u3_l3_c1_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "Use a Durable Object (CP) to prevent two fans from buying the exact same concert seat, and Workers KV (AP) to serve the band's bio and tour dates."
+                  }
+                ]
+              },
+              {
+                "id": "u3_l3_c2",
+                "title": "Circuit Breakers & Graceful Fallbacks",
+                "body": "If a third-party API hangs for 15 seconds, Worker requests pile up waiting on it, degrading user experience. Use `AbortSignal.timeout(3000)` to fail fast and pair it with a Circuit Breaker (state tracked in KV or a Durable Object): when errors spike, trip Open and immediately return a cached fallback response.",
+                "key_takeaway": "Short timeouts and Circuit Breakers fail fast so one broken external API never stalls your edge Workers.",
+                "mnemonic": "Home Electrical Breaker: When a toaster shorts out, the breaker trips Open so the whole house stays safe.",
+                "example": "If an external recommendations API times out repeatedly, the Worker trips the circuit Open and instantly serves a cached 'Top 10' list from Workers KV.",
+                "blocks": [
+                  {
+                    "id": "u3_l3_c2_b1",
+                    "type": "text",
+                    "content": "If a third-party API hangs for 15 seconds, Worker requests pile up waiting on it, degrading user experience. Use `AbortSignal.timeout(3000)` to fail fast and pair it with a Circuit Breaker (state tracked in KV or a Durable Object): when errors spike, trip Open and immediately return a cached fallback response."
+                  },
+                  {
+                    "id": "u3_l3_c2_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Short timeouts and Circuit Breakers fail fast so one broken external API never stalls your edge Workers."
+                  },
+                  {
+                    "id": "u3_l3_c2_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Home Electrical Breaker: When a toaster shorts out, the breaker trips Open so the whole house stays safe."
+                  },
+                  {
+                    "id": "u3_l3_c2_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "If an external recommendations API times out repeatedly, the Worker trips the circuit Open and instantly serves a cached 'Top 10' list from Workers KV."
+                  }
+                ]
+              }
+            ],
+            "exercises": [
+              {
+                "id": "u3_l3_e1",
+                "type": "multiple_choice",
+                "prompt": "Interleaved Recall + CAP: You are designing a ticket-booking system on Cloudflare. During a network partition, which trade-off describes refusing duplicate seat bookings in a Durable Object rather than letting two edge cities sell the same seat?",
+                "options": [
+                  "AP (Availability over Consistency) using Workers KV",
+                  "CP (Consistency over Availability) using Durable Objects",
+                  "CA (No Partition tolerance needed)",
+                  "Disabling DNS Anycast"
+                ],
+                "correct_index": 1,
+                "explanation": "Choosing strict accuracy (preventing double-booking) over serving stale writes during a partition is a CP choice—the exact strength of Durable Objects.",
+                "hint": "Did the system prioritize staying strictly accurate (C) or staying writable with stale data (A)?",
+                "misconception_note": "Distributed networks always face partitions (P), so you cannot pick 'CA'—you must choose between CP and AP."
+              },
+              {
+                "id": "u3_l3_e2",
+                "type": "order_sequence",
+                "prompt": "Order the lifecycle of a Circuit Breaker inside a Cloudflare Worker protecting a third-party shipping API:",
+                "items": [
+                  "Circuit is Closed: Worker forwards shipping requests normally",
+                  "Shipping API starts timing out on 60% of calls, crossing the failure threshold",
+                  "Circuit trips Open: Worker immediately returns a flat-rate fallback estimate",
+                  "After a cooldown timer, circuit enters Half-Open and sends test probes to check recovery"
+                ],
+                "explanation": "A Circuit Breaker starts Closed (normal flow), trips Open on high errors (fast-fail fallback), and tests recovery in Half-Open before closing again.",
+                "hint": "Start with normal traffic, then trip Open, then probe in Half-Open.",
+                "misconception_note": "In circuit terminology, 'Closed' means the switch is connected and traffic flows; 'Open' means traffic is cut off."
+              },
+              {
+                "id": "u3_l3_e3",
+                "type": "true_false_spot",
+                "prompt": "Check this claim about Worker timeouts and cascading failures:",
+                "statement": "Setting a 60-second timeout on external `fetch()` calls inside a Cloudflare Worker is better than failing fast because it guarantees slow third-party APIs never affect users.",
+                "is_true": false,
+                "flawed_segment": "Setting a 60-second timeout on external `fetch()` calls inside a Cloudflare Worker is better than failing fast",
+                "correction": "Using a short timeout (e.g., 3s) with a circuit breaker and cached fallback keeps user latency low",
+                "explanation": "Waiting 60 seconds per request leaves users staring at a frozen screen and wastes open connections. Failing fast with a cached fallback preserves responsiveness.",
+                "hint": "Would a user wait 60 seconds for a webpage, or prefer an instant fallback?",
+                "misconception_note": "Long timeouts amplify slowdowns across your entire request pipeline instead of containing them."
+              },
+              {
+                "id": "u3_l3_e4",
+                "type": "fill_blank",
+                "prompt": "Complete the edge resilience strategy combining KV and Circuit Breakers:",
+                "sentence_parts": [
+                  "When an external recommendation API trips the circuit breaker ",
+                  ", the Worker can serve ",
+                  " trending items from Workers KV so users still see a working storefront."
+                ],
+                "correct_answers": [
+                  "Open",
+                  "cached"
+                ],
+                "word_bank": [
+                  "Open",
+                  "Closed",
+                  "cached",
+                  "sharded"
+                ],
+                "explanation": "Graceful degradation pairs an Open circuit breaker with a fast fallback—such as cached trending items from Workers KV.",
+                "hint": "When the circuit cuts off the broken API, it is in the ___ state.",
+                "misconception_note": "Do not swap Open and Closed: when Open, calls to the broken service are bypassed."
+              },
+              {
+                "id": "u3_l3_e5",
+                "type": "guided_activity",
+                "category": "practice",
+                "estimated_minutes": 5,
+                "prompt": "Run a Cloudflare Failure Mode Triage Drill",
+                "instruction": "Act as the on-call Cloudflare Architect for a concert ticketing app. Choose the right Cloudflare service and CAP/resilience mode for three subsystems.",
+                "steps": [
+                  "Subsystem 1 — Seat Checkout Inventory (preventing two people from buying Seat A12): Choose CP or AP and name the Cloudflare primitive (Durable Objects vs. KV).",
+                  "Subsystem 2 — Concert Venue Map & Band Bios (static images/JSON): Name the Cloudflare edge tools that keep this online if the origin slows down.",
+                  "Subsystem 3 — External Fraud-Score API (hanging for 15s per call): Write down the two defenses (`AbortSignal.timeout` + Open circuit breaker fallback) that protect ticket checkouts."
+                ],
+                "expected_output": "Seat Checkout = CP via Durable Objects; Venue Map = R2 + Cloudflare CDN/KV; Fraud API = short timeout + Open circuit breaker falling back to Queues/rules.",
+                "explanation": "Good architects apply CP vs. AP per subsystem based on business risk rather than forcing one rule onto the whole app.",
+                "hint": "Would you rather double-sell a concert seat, or use a CP Durable Object?",
+                "misconception_note": "Never label an entire app 'AP' or 'CP'—split critical inventory (CP) from static/catalog reads (AP)."
+              }
+            ]
+          }
+        },
+        {
+          "order_index": 4,
+          "title": "Cloudflare Architect's Final Exam",
+          "subtitle": "Unit 3 Boss Challenge",
+          "level_type": "boss_review",
+          "difficulty": "hard",
+          "xp_reward": 40,
+          "concept_cards": [],
+          "exercises": [],
+          "content_json": {
+            "concept_cards": [
+              {
+                "id": "u3_l4_c1",
+                "title": "The End-to-End Cloudflare Architecture",
+                "body": "A production-ready Cloudflare system layers every piece we've learned: Anycast DNS, CDN, WAF, and Rate Limiting shield the perimeter; stateless Workers serve fast logic; Workers KV, D1 (with indexes and replicas), Hyperdrive, R2, and Durable Objects store data by consistency and size; and Queues, Workflows, and Circuit Breakers keep heavy or failing dependencies from taking the platform down.",
+                "key_takeaway": "Layer Cloudflare's edge shields, stateless compute, purpose-built storage, and async queues to build globally resilient apps.",
+                "mnemonic": "Edge Shield (DNS/CDN/WAF/Rate Limit) -> Stateless Compute (Workers) -> Right Store (KV/D1/R2/DO) -> Async & Firebreaks (Queues/Circuit Breakers).",
+                "example": "During a live sports final, Cloudflare CDN serves the UI, Rate Limiting blocks scrapers, Workers scale globally, Queues process analytics asynchronously, and Circuit Breakers fall back gracefully if a third-party API stalls.",
+                "blocks": [
+                  {
+                    "id": "u3_l4_c1_b1",
+                    "type": "text",
+                    "content": "A production-ready Cloudflare system layers every piece we've learned: Anycast DNS, CDN, WAF, and Rate Limiting shield the perimeter; stateless Workers serve fast logic; Workers KV, D1 (with indexes and replicas), Hyperdrive, R2, and Durable Objects store data by consistency and size; and Queues, Workflows, and Circuit Breakers keep heavy or failing dependencies from taking the platform down."
+                  },
+                  {
+                    "id": "u3_l4_c1_b2",
+                    "type": "callout",
+                    "variant": "takeaway",
+                    "title": "Key Takeaway",
+                    "content": "Layer Cloudflare's edge shields, stateless compute, purpose-built storage, and async queues to build globally resilient apps."
+                  },
+                  {
+                    "id": "u3_l4_c1_b3",
+                    "type": "callout",
+                    "variant": "mnemonic",
+                    "title": "Memory Hook",
+                    "content": "Edge Shield (DNS/CDN/WAF/Rate Limit) -> Stateless Compute (Workers) -> Right Store (KV/D1/R2/DO) -> Async & Firebreaks (Queues/Circuit Breakers)."
+                  },
+                  {
+                    "id": "u3_l4_c1_b4",
+                    "type": "code",
+                    "language": "text",
+                    "filename": null,
+                    "caption": "Example",
+                    "code": "During a live sports final, Cloudflare CDN serves the UI, Rate Limiting blocks scrapers, Workers scale globally, Queues process analytics asynchronously, and Circuit Breakers fall back gracefully if a third-party API stalls."
+                  }
+                ]
+              }
+            ],
+            "exercises": [
+              {
+                "id": "u3_l4_e1",
+                "type": "order_sequence",
+                "prompt": "Trace the path of a legitimate user's video upload through a resilient Cloudflare architecture from edge to background worker:",
+                "items": [
+                  "Client resolves the domain via Cloudflare Anycast DNS and loads the UI from CDN/Pages",
+                  "Upload request passes through Cloudflare WAF and Edge Rate Limiting",
+                  "Stateless Worker saves the raw video to R2, calls `env.VIDEO_QUEUE.send()`, and returns 202",
+                  "Consumer Worker pulls the job, transcodes metadata, and updates D1"
+                ],
+                "explanation": "Requests pass through Anycast DNS and edge security (WAF/Rate Limiting) before reaching Workers, R2, Queues, and finally D1.",
+                "hint": "Follow the request from browser DNS lookup inward to background Queue processing.",
+                "misconception_note": "WAF and Rate Limiting must sit at the front edge before Workers and D1—protecting only after the database is hit is too late."
+              },
+              {
+                "id": "u3_l4_e2",
+                "type": "multiple_choice",
+                "prompt": "A fast-growing social app on Cloudflare hits two problems during a viral event: (1) scrapers are hammering `/api/search` 500 times/second from a few IPs, and (2) sending welcome emails synchronously inside the signup Worker is causing timeouts. Which combination fixes BOTH cleanly?",
+                "options": [
+                  "Enable Cloudflare Edge Rate Limiting on `/api/search` and offload welcome emails to Cloudflare Queues with a Consumer Worker",
+                  "Move `/api/search` into a Dead-Letter Queue and turn off Anycast DNS",
+                  "Store user sessions in local Worker JS variables and delete D1 indexes",
+                  "Increase external fetch timeouts to 120 seconds and disable the CDN"
+                ],
+                "correct_index": 0,
+                "explanation": "Edge Rate Limiting stops per-IP scraper floods with HTTP 429 at the perimeter, while Cloudflare Queues decouple slow email delivery from the signup response.",
+                "hint": "Match the edge traffic shield to the scrapers, and the async buffer to the emails.",
+                "misconception_note": "Dead-Letter Queues quarantine failed background jobs—they do not serve live search queries."
+              },
+              {
+                "id": "u3_l4_e3",
+                "type": "true_false_spot",
+                "prompt": "Spot whether this final architectural diagnosis is accurate or flawed:",
+                "statement": "To eliminate every Single Point of Failure while keeping reads fast on Cloudflare, an architect should store all user sessions in local Worker isolate memory and route all traffic to a single un-replicated origin without health checks.",
+                "is_true": false,
+                "flawed_segment": "store all user sessions in local Worker isolate memory and route all traffic to a single un-replicated origin without health checks",
+                "correction": "keep Workers stateless (storing sessions in Workers KV or D1) and use Cloudflare Load Balancing with health checks across redundant origins",
+                "explanation": "This hits two SPOF traps: local Worker memory is ephemeral and unshared across isolates, and a single origin without health checks creates a hard SPOF.",
+                "hint": "Check both where sessions are stored and how origin redundancy works.",
+                "misconception_note": "Stateless edge compute requires externalized state (KV/D1) and health-checked origin redundancy."
+              },
+              {
+                "id": "u3_l4_e4",
+                "type": "match_pairs",
+                "prompt": "Match each system symptom to the best Cloudflare remedy across Units 1–3:",
+                "pairs": [
+                  {
+                    "left": "Global users wait 3s for static images and CSS",
+                    "right": "Cache static assets on Cloudflare CDN / R2"
+                  },
+                  {
+                    "left": "Slow PDF generation blocks signup Worker responses",
+                    "right": "Offload jobs to Cloudflare Queues + Consumer Workers"
+                  },
+                  {
+                    "left": "One hanging third-party API stalls your edge Worker",
+                    "right": "Enforce short timeout + Open Circuit Breaker fallback"
+                  },
+                  {
+                    "left": "D1 read CPU spikes on frequent profile lookups",
+                    "right": "Climb the ladder: D1 Index, Edge Cache/KV, or Read Replicas"
+                  }
+                ],
+                "explanation": "Match the bottleneck to the exact Cloudflare tool: CDN/R2 for static distance, Queues for slow jobs, Circuit Breakers for hanging dependencies, and Index/KV/Replicas for D1 reads.",
+                "hint": "Connect the Unit 2 Read-Scaling Ladder to the D1 profile lookup bottleneck.",
+                "misconception_note": "Avoid reaching for heavy solutions like sharding when a D1 index or short KV cache solves repetitive reads."
+              },
+              {
+                "id": "u3_l4_e5",
+                "type": "fill_blank",
+                "prompt": "Complete the final synthesis rule on consistency, resilience, and edge queues:",
+                "sentence_parts": [
+                  "During a network partition, a seat-booking system using Durable Objects chooses ",
+                  " to prevent double-booking, while a ",
+                  " isolates repeatedly crashing Queue jobs so healthy tasks keep flowing."
+                ],
+                "correct_answers": [
+                  "consistency",
+                  "Dead-Letter Queue"
+                ],
+                "word_bank": [
+                  "consistency",
+                  "Dead-Letter Queue",
+                  "Fixed Window",
+                  "Workers KV"
+                ],
+                "explanation": "Durable Objects prioritize strict consistency (CP) to protect critical state, while Dead-Letter Queues quarantine poisoned async jobs after retries exhaust.",
+                "hint": "Think CAP theorem for Durable Objects + poison-message quarantine for Queues.",
+                "misconception_note": "Do not confuse Workers KV (an AP key-value cache) with a Dead-Letter Queue (which holds failed Queue messages)."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
